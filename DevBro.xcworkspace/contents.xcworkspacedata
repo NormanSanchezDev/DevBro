@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:DBCore">
+   </FileRef>
+   <FileRef
+      location = "group:DBDomain">
+   </FileRef>
+   <FileRef
+      location = "group:DBData">
+   </FileRef>
+   <FileRef
+      location = "group:DBPresentation">
+   </FileRef>
+   <FileRef
+      location = "group:DBDesignSystem">
+   </FileRef>
+   <FileRef
+      location = "group:DevBro/DevBro.xcodeproj">
+   </FileRef>
+</Workspace>

@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Xcode build output and per-user settings
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+*.xcarchive/
+
+# Swift Package Manager build output
+.build/
+
+# Local AI tooling
+AI/
+/.claude/
+/.codex/
+/.serena/
+/graphify-out/
+/graphify/
+/rtk/
+/.rtk/
+/CLAUDE.md
