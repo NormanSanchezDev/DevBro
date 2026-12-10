@@ -1,0 +1,65 @@
+{
+  "settings": {
+    "migrated": 6,
+    "iconPacksPath": ".obsidian/icons",
+    "fontSize": 16,
+    "emojiStyle": "native",
+    "iconColor": null,
+    "recentlyUsedIcons": [
+      "LiNetwork",
+      "LiSquaresUnite",
+      "LiBriefcaseBusiness",
+      "LiCode",
+      "LiUser"
+    ],
+    "recentlyUsedIconsSize": 5,
+    "rules": [],
+    "extraMargin": {
+      "top": 0,
+      "right": 4,
+      "bottom": 0,
+      "left": 0
+    },
+    "iconInTabsEnabled": false,
+    "iconInTitleEnabled": false,
+    "iconInTitlePosition": "above",
+    "iconInFrontmatterEnabled": false,
+    "iconInFrontmatterFieldName": "icon",
+    "iconColorInFrontmatterFieldName": "iconColor",
+    "iconsBackgroundCheckEnabled": false,
+    "iconsInNotesEnabled": true,
+    "iconsInLinksEnabled": true,
+    "iconIdentifier": ":",
+    "lucideIconPackType": "native",
+    "debugMode": false,
+    "useInternalPlugins": false
+  },
+  "97 - Author": {
+    "iconName": "LiUser",
+    "iconColor": "#007bff"
+  },
+  "02 - Technical": {
+    "iconName": "LiCode",
+    "iconColor": "#ac75ff"
+  },
+  "98 - Inspiration": {
+    "iconName": "LiLightbulb",
+    "iconColor": "#fff700"
+  },
+  "98 - Inspiration/Prompts": {
+    "iconName": "LiBrainCircuit",
+    "iconColor": "#d400ff"
+  },
+  "01 - Business": {
+    "iconName": "LiBriefcaseBusiness",
+    "iconColor": "#ff0000"
+  },
+  "01 - Business/01 - Context": {
+    "iconName": "LiSquaresUnite",
+    "iconColor": "#9632fb"
+  },
+  "01 - Business/02 - Refainment process": {
+    "iconName": "LiNetwork",
+    "iconColor": "#00ffb3"
+  }
+}

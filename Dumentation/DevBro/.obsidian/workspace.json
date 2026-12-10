@@ -1,0 +1,250 @@
+{
+  "main": {
+    "id": "e2b7f148e048d161",
+    "type": "split",
+    "children": [
+      {
+        "id": "9e4eb36cc4ff2ca8",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "aa85d0a67f076620",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02 - The Story Behind the Bird"
+            }
+          }
+        ]
+      },
+      {
+        "id": "de24f3c70d9d0395",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bfe7287a997547c2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02 - The Story Behind the Bird"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "61d466d0097db802",
+    "type": "split",
+    "children": [
+      {
+        "id": "80e91a6543a91c09",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "02abdc178d3fcca0",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "fb6fcc5e74a69a8d",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "a05f26e51d951042",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "bea8334f957b15dd",
+    "type": "split",
+    "children": [
+      {
+        "id": "029c31d6229e3f7e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7d8639c3a15543e3",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          },
+          {
+            "id": "3eed688e5d12601e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "d6bc0adccbdc6995",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "68d042e5b3a47148",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "e548b17fb501ee52",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "33c8e6a92b726f91",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          },
+          {
+            "id": "c585a44b00d61922",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          }
+        ],
+        "currentTab": 6
+      }
+    ],
+    "direction": "horizontal",
+    "width": 629.484375
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false,
+      "graph:Abrir vista gráfica": false
+    }
+  },
+  "active": "bfe7287a997547c2",
+  "lastOpenFiles": [
+    "01 - Business/01 - Context/01 - Birth of DevBro.md",
+    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+    "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
+    "01 - Business/02 - Refainment process/03 - Design",
+    "98 - Inspiration/Prompts/Apple Intelligence - Create components.md",
+    "01 - Business/01 - Context",
+    "01 - Business/02 - Refainment process/05 - Change requests",
+    "01 - Business/02 - Refainment process/04 - User Stories",
+    "01 - Business/02 - Refainment process/01 - Ideas",
+    "01 - Business/02 - Refainment process/02 - User flows",
+    "01 - Business/02 - Refainment process",
+    "01 - Business/Ideas",
+    "01 - Business",
+    "02 - Technical",
+    "97 - Author/Norman Sanchez.md",
+    "README.md.md"
+  ]
+}

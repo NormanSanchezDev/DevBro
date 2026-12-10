@@ -7,11 +7,13 @@
 
 import SwiftUI
 import SwiftData
+import DBPresentation
 
 @main
 struct DevBroApp: App {
     var body: some Scene {
         WindowGroup {
+            ImageAnalyzerView()
         }
     }
 }

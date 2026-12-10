@@ -1,0 +1,12 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "created_at": "date",
+    "status": "multitext",
+    "type": "multitext",
+    "project": "multitext",
+    "platform": "multitext"
+  }
+}
