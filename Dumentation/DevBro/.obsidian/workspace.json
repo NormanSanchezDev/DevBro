@@ -33,12 +33,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "file": "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02 - The Story Behind the Bird"
+              "title": "DevBro - Design System"
             }
           }
         ]
@@ -129,7 +129,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "file": "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -148,7 +148,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "file": "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -191,7 +191,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "file": "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -230,9 +230,10 @@
   },
   "active": "bfe7287a997547c2",
   "lastOpenFiles": [
-    "01 - Business/01 - Context/01 - Birth of DevBro.md",
-    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
     "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
+    "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
+    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+    "01 - Business/01 - Context/01 - Birth of DevBro.md",
     "01 - Business/02 - Refainment process/03 - Design",
     "98 - Inspiration/Prompts/Apple Intelligence - Create components.md",
     "01 - Business/01 - Context",
