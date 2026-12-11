@@ -50,7 +50,7 @@ public struct CodeVisualizer: View {
     }
     
     private var cleanedCode: String {
-        stripCodeFences(from: code)
+        Self.stripCodeFences(from: code)
     }
     
     public var body: some View {
@@ -144,7 +144,7 @@ public struct CodeVisualizer: View {
     
     // MARK: - Code Cleaning
     
-    private func stripCodeFences(
+    static func stripCodeFences(
         from raw: String
     ) -> String {
         
@@ -156,7 +156,7 @@ public struct CodeVisualizer: View {
             return result
         }
         
-        if let newline = result.firstIndex(of: "\n") {
+        if let newline = result.firstIndex(where: \.isNewline) {
             result = String(result[result.index(after: newline)...])
         } else {
             return ""

@@ -29,7 +29,6 @@ public struct DBCardView<Content: View>: View {
             .background {
                 RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous)
                     .fill(theme.card.background)
-                    .glassEffect(in: RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous))
                     .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 5)
             }
             .overlay {

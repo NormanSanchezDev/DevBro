@@ -12,6 +12,26 @@ public struct DBText: View {
     }
 
     public var body: some View {
+        if let action = model.onTapClick {
+            Button(action: action) {
+                lineLimitedText
+            }
+            .buttonStyle(.plain)
+        } else {
+            lineLimitedText
+        }
+    }
+
+    @ViewBuilder
+    private var lineLimitedText: some View {
+        if let isMultiline = model.isMultiline {
+            styledText.lineLimit(isMultiline ? nil : 1)
+        } else {
+            styledText
+        }
+    }
+
+    private var styledText: some View {
         text
             .bold(model.isBold == true)
             .foregroundStyle(model.customColor ?? theme.colors.primaryText)
@@ -20,7 +40,10 @@ public struct DBText: View {
     }
 
     private var text: Text {
-        if let html = model.localizedHTML(locale: locale, bundle: model.bundle ?? .module) {
+        if var html = model.localizedHTML(locale: locale, bundle: model.bundle ?? .module) {
+            if model.onTapClick != nil {
+                html.link = nil
+            }
             return Text(html).underline(false)
         }
         return Text(model.text, bundle: model.bundle ?? .module)
@@ -46,6 +69,7 @@ extension DBTextModel {
 
     @MainActor
     func localizedHTML(locale: Locale, bundle: Bundle) -> AttributedString? {
+        guard isFromHtml != false else { return nil }
         // SwiftUI doesn't expose the underlying key. Round-trip it to keep
         // interpolated keys on the native Text localization path.
         guard let key = Mirror(reflecting: text).descendant("key") as? String,
@@ -54,7 +78,8 @@ extension DBTextModel {
         }
 
         let localized = String(localized: String.LocalizationValue(key), bundle: bundle, locale: locale)
-        guard localized.range(of: #"<(?:a|b|strong)(?=[\s>])"#, options: [.regularExpression, .caseInsensitive]) != nil,
+        guard isFromHtml == true ||
+                localized.range(of: #"<(?:a|b|strong)(?=[\s>])"#, options: [.regularExpression, .caseInsensitive]) != nil,
               let html = try? NSAttributedString(
                   data: Data(localized.utf8),
                   options: [.documentType: NSAttributedString.DocumentType.html, .characterEncoding: String.Encoding.utf8.rawValue],

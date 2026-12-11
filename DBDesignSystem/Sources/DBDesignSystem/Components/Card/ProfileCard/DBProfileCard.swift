@@ -9,6 +9,8 @@
 import SwiftUI
 
 public struct DBProfileCard: View {
+    @Environment(\.dbTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let model: DBProfileCardModel
     private let onAction: () -> Void
@@ -22,33 +24,23 @@ public struct DBProfileCard: View {
     }
 
     public var body: some View {
-        GeometryReader { geometry in
+        ZStack {
+            Color.clear.aspectRatio(0.73, contentMode: .fit)
+
+            VStack(spacing: DBSpacing.space12) {
+                header
+                Spacer(minLength: DBSpacing.space8)
+                footer
+            }
+            .padding(28)
+        }
+        .background {
             ZStack {
                 backgroundImage
-
                 ambientOverlay
-
-                VStack(spacing: 0) {
-                    header
-
-                    Spacer(minLength: 0)
-
-                    footer
-                }
-                .padding(28)
             }
-            .frame(
-                width: geometry.size.width,
-                height: geometry.size.height
-            )
-            .clipShape(
-                RoundedRectangle(
-                    cornerRadius: 44,
-                    style: .continuous
-                )
-            )
         }
-        .aspectRatio(0.73, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
     }
 
     // MARK: - Background
@@ -106,16 +98,10 @@ public struct DBProfileCard: View {
         VStack(spacing: 10) {
 
             Text(model.title, bundle: model.bundle ?? .module)
-                .font(
-                    .system(
-                        size: 30,
-                        weight: .semibold,
-                        design: .rounded
-                    )
-                )
+                .dbTypography(theme.typography.title)
                 .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 8) {
 
@@ -123,17 +109,22 @@ public struct DBProfileCard: View {
                     .tint(.white)
 
                 Text(model.status, bundle: model.bundle ?? .module)
-                    .font(.system(size: 15))
+                    .dbTypography(theme.typography.body)
                     .foregroundStyle(.white.opacity(0.9))
             }
         }
         .frame(maxWidth: .infinity)
+        .padding(DBSpacing.space12)
+        .background(.black.opacity(0.72), in: RoundedRectangle(cornerRadius: DBRadius.radius14))
     }
 
     // MARK: - Footer
 
     private var footer: some View {
-        HStack(alignment: .center, spacing: 12) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DBSpacing.space12))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: DBSpacing.space12))
+        return layout {
 
             DBImage(model: model.avatar)
                 .frame(width: 38, height: 38)
@@ -142,16 +133,18 @@ public struct DBProfileCard: View {
             VStack(alignment: .leading, spacing: 4) {
 
                 Text(model.username)
-                    .font(.system(size: 15, weight: .medium))
+                    .dbTypography(theme.typography.body)
                     .foregroundStyle(.white)
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Text(model.timestamp)
-                    .font(.system(size: 12))
+                    .dbTypography(theme.typography.label)
                     .foregroundStyle(.white.opacity(0.75))
             }
 
-            Spacer(minLength: 8)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Spacer(minLength: DBSpacing.space8)
+            }
 
             Button(action: onAction) {
                 Label(
@@ -162,10 +155,11 @@ public struct DBProfileCard: View {
                         Image(systemName: model.actionIcon)
                     }
                 )
-                .font(.system(size: 14, weight: .semibold))
+                .dbTypography(theme.typography.subtitle)
                 .foregroundStyle(.black)
                 .padding(.horizontal, 18)
-                .frame(height: 52)
+                .padding(.vertical, DBSpacing.space8)
+                .frame(minHeight: 52)
                 .background(
                     .white,
                     in: RoundedRectangle(
@@ -176,6 +170,8 @@ public struct DBProfileCard: View {
             }
             .buttonStyle(.plain)
         }
+        .padding(DBSpacing.space12)
+        .background(.black.opacity(0.72), in: RoundedRectangle(cornerRadius: DBRadius.radius14))
     }
 }
 

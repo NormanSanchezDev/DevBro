@@ -1,8 +1,9 @@
 import Testing
 @testable import DBDesignSystem
 
-@Test func example() async throws {
-    // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-    // Swift Testing Documentation
-    // https://developer.apple.com/documentation/testing
+@MainActor
+@Test(arguments: ["\n", "\r\n"])
+func fencedCodeSupportsUnixAndWindowsLineEndings(newline: String) {
+    let fenced = ["```swift", "let value = 1", "```"].joined(separator: newline)
+    #expect(CodeVisualizer.stripCodeFences(from: fenced) == "let value = 1")
 }

@@ -18,16 +18,21 @@ public struct DBTextModel {
     let textAlignment: TextAlignment
     let onTapClick: (() -> Void)?
     
+    /// Configures text and an optional whole-label button action.
+    ///
+    /// Pass `nil` for `isMultiline` to inherit the surrounding line limit,
+    /// or for `isFromHtml` to detect supported markup in localized strings.
+    /// An explicit action takes precedence over inline link activation.
     public init(
         _ text: LocalizedStringKey,
         type: DBTextType = .body,
         isBold: Bool? = false,
-        isMultiline: Bool? = false,
-        isFromHtml: Bool? = false,
+        isMultiline: Bool? = nil,
+        isFromHtml: Bool? = nil,
         customColor: Color? = nil,
         textAlignment: TextAlignment = .leading,
         bundle: Bundle? = nil,
-        onTapClick: @escaping (() -> Void) = {}
+        onTapClick: (() -> Void)? = nil
     ) {
         self.text = text
         self.bundle = bundle

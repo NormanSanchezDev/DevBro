@@ -79,7 +79,7 @@ public struct DBCard: View {
                 customColor: model.customColor ?? foregroundColor,
                 textAlignment: model.textAlignment,
                 bundle: model.bundle,
-                onTapClick: model.onTapClick ?? {}
+                onTapClick: model.onTapClick
             )
         )
     }

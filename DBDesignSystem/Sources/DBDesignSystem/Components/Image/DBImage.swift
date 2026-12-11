@@ -23,15 +23,26 @@ public struct DBImage: View {
     }
 
     public var body: some View {
-        imageContent
-            .frame(
-                maxWidth: .infinity,
-                maxHeight: .infinity
-            )
-            .onTapGesture {
-                guard let action = model.action else { return }
-                action()
+        if let action = model.action {
+            Button(action: action) {
+                framedImage
+                    .frame(minWidth: DBSize.minimumTouchTarget, minHeight: DBSize.minimumTouchTarget)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(
+                model.accessibilityActionLabel ?? model.accessibilityLabel ?? "Image action",
+                bundle: model.bundle ?? .module
+            ))
+        } else if let label = model.accessibilityLabel {
+            framedImage.accessibilityLabel(Text(label, bundle: model.bundle ?? .module))
+        } else {
+            framedImage
+        }
+    }
+
+    private var framedImage: some View {
+        imageContent.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     @ViewBuilder

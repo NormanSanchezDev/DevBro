@@ -22,7 +22,7 @@ public struct DBHeaderView: View {
                     model.title,
                     type: .title,
                     isBold: true,
-                    customColor: theme.colors.accent,
+                    customColor: model.color ?? theme.colors.accent,
                     bundle: model.bundle
                 )
             )

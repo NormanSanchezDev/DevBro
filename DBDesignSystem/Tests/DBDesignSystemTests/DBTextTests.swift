@@ -21,6 +21,10 @@ struct DBTextTests {
         let bundle = try #require(Bundle(url: folder))
         let locale = Locale(identifier: "es")
         let model = DBTextModel(LocalizedStringKey("text_example"), customColor: .black, bundle: bundle)
+        let plainModel = DBTextModel("text_example", isFromHtml: false, bundle: bundle)
+        #expect(plainModel.localizedHTML(locale: locale) == nil)
+        let richModel = DBTextModel("text_example", isFromHtml: true, bundle: bundle)
+        #expect(richModel.localizedHTML(locale: locale) != nil)
         let text = try #require(model.localizedHTML(locale: locale))
         #expect(String(text.characters) == "Texto Google")
 

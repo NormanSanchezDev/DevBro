@@ -21,6 +21,7 @@ public struct WelcomeUI {
         )
         self.buttonModel = .init(
             title: LocalizedStringKey("welcome_button_get_started"),
+            type: .disabled,
             bundle: .module
         )
         self.imageModel = .init(imageName: "DevBro", bundle: .module)

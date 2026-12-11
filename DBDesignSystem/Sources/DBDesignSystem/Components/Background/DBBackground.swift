@@ -8,7 +8,7 @@
 import SwiftUI
 
 public struct DBBackground<Content: View>: View {
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dbTheme) private var theme
     
     private let isAnimated: Bool
     private let content: Content
@@ -22,10 +22,10 @@ public struct DBBackground<Content: View>: View {
     
     public var body: some View {
         ZStack {
-            backgroundColor
+            theme.colors.background
                 .ignoresSafeArea()
             DBAmbientLines(
-                isDark: colorScheme == .dark,
+                isDark: theme.colorScheme == .dark,
                 isAnimated: isAnimated
             )
             .ignoresSafeArea()
@@ -33,20 +33,6 @@ public struct DBBackground<Content: View>: View {
             .accessibilityHidden(true)
             content
         }
-    }
-    
-    private var backgroundColor: Color {
-        colorScheme == .dark
-        ? Color(
-            red: 0.055,
-            green: 0.043,
-            blue: 0.105
-        )
-        : Color(
-            red: 0.980,
-            green: 0.976,
-            blue: 0.996
-        )
     }
     
 }

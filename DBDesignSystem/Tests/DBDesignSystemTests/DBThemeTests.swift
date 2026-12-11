@@ -66,6 +66,40 @@ struct DBThemeTests {
         #expect(accessibleSize.height > standardSize.height)
     }
 
+    @MainActor @Test func backgroundUsesTheOverriddenTheme() throws {
+        let view = DBBackground(isAnimated: false) {}
+            .frame(width: 16, height: 16)
+        let light = try renderedPixel(view.environment(\.colorScheme, .light))
+        let dark = try renderedPixel(view.environment(\.colorScheme, .dark))
+        let overridden = try renderedPixel(
+            view.environment(\.dbTheme, DBTheme(colorScheme: .dark))
+                .environment(\.colorScheme, .light)
+        )
+
+        #expect(light != dark)
+        #expect(overridden == dark)
+    }
+
+    @MainActor @Test func profileCardCanGrowAtAccessibilityTextSizes() throws {
+        let card = DBProfileCard(model: .init(
+            title: "Developer education and hands-on practice",
+            status: "Available now",
+            image: .init(systemImage: "photo"),
+            avatar: .init(systemImage: "person"),
+            username: "DevBro",
+            timestamp: "Today",
+            actionTitle: "Open profile"
+        ))
+        .frame(width: 280)
+
+        let standard = ImageRenderer(content: card.environment(\.dynamicTypeSize, .large))
+        let accessible = ImageRenderer(content: card.environment(\.dynamicTypeSize, .accessibility5))
+        let standardHeight = try #require(standard.uiImage).size.height
+        let accessibleHeight = try #require(accessible.uiImage).size.height
+
+        #expect(accessibleHeight > standardHeight)
+    }
+
     @MainActor
     private func renderedPixel(_ content: some View) throws -> [UInt8] {
         let image = try #require(ImageRenderer(content: content).cgImage)

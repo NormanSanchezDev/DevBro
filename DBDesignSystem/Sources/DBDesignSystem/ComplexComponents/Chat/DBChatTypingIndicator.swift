@@ -11,6 +11,7 @@ public struct DBChatTypingIndicator: View {
 
     @Environment(\.dbTheme)
     private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var isAnimating = false
 
@@ -23,9 +24,9 @@ public struct DBChatTypingIndicator: View {
                     Circle()
                         .fill(theme.colors.secondary)
                         .frame(width: 8, height: 8)
-                        .opacity(isAnimating ? 1 : 0.3)
+                        .opacity(reduceMotion || isAnimating ? 1 : 0.3)
                         .animation(
-                            .easeInOut(duration: 0.6)
+                            reduceMotion ? nil : .easeInOut(duration: 0.6)
                                 .repeatForever()
                                 .delay(Double(index) * 0.2),
                             value: isAnimating
@@ -38,7 +39,9 @@ public struct DBChatTypingIndicator: View {
 
             Spacer(minLength: DBSpacing.space48)
         }
-        .onAppear { isAnimating = true }
+        .onChange(of: reduceMotion, initial: true) { _, reduceMotion in
+            isAnimating = !reduceMotion
+        }
         .accessibilityLabel("SwiftBro está escribiendo")
     }
 }
