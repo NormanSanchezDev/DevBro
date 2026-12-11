@@ -70,3 +70,14 @@ rtk proxy sh -c 'cd DBDesignSystem && exec rtk proxy xcodebuild test -scheme DBD
 - Ejecuta las pruebas de `DBDesignSystem` desde el directorio del paquete, como en el tercer comando. En el workspace, el scheme se enumera pero actualmente carece de la acción Test.
 - Para un paquete iOS con SwiftUI o UIKit, elige un destino iOS. La presencia de un scheme en `-list` confirma que Xcode lo conoce. Su acción de pruebas se configura aparte.
 - Para cambios de documentación, valida enlaces y frontmatter de skills y revisa el diff. Para código, ejecuta la comprobación más cercana al cambio y registra el destino, el comando y las comprobaciones pendientes. Mide la cobertura unitaria de cada target de producción modificado con [el flujo de cobertura de DevBro](SWIFT.md#cobertura-unitaria-obligatoria).
+
+## Invocar los flujos de desarrollo
+
+Menciona `$devbro-code-review`, `$devbro-scoped-change`, `$devbro-feature-planning` o `$devbro-implement-feature` en la petición y precisa el alcance. Para autorizar una corrección durante una revisión, pide explícitamente que se corrijan los defectos confirmados. [Flujo de DevBro](../AGENTS.md#flujo-de-desarrollo-con-codex)
+
+En la CLI local, solicita una delegación por nombre para usar `bro-technical-expert` o `bro-design-expert`. Los TOML de `.codex/agents/` describen roles nativos y heredan los permisos de la sesión. Para una revisión de solo lectura usa el modo Read Only o el sandbox de la CLI. El ejemplo siguiente ejecuta una revisión secuencial. Al delegar en Codex CLI 0.175.0 con el backend V1, usa una sesión persistente. La ejecución con `--ephemeral` falló al buscar el historial del hilo padre.
+
+```sh
+rtk proxy codex exec --ephemeral --sandbox read-only \
+  'Usa $devbro-code-review para revisar DBImage. Reporta hallazgos con ubicación y evidencia.'
+```

@@ -15,7 +15,12 @@ xcuserdata/
 # Local AI tooling
 AI/
 /.claude/
-/.codex/
+/.codex/*
+!/.codex/config.toml
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/bro-design-expert.toml
+!/.codex/agents/bro-technical-expert.toml
 /.serena/
 /graphify-out/
 /graphify/
