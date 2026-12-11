@@ -11,9 +11,16 @@ import DBPresentation
 
 @main
 struct DevBroApp: App {
+    
+    private let dependencies: AppDependencies
+    
+    init() {
+        self.dependencies = .init(splashIcon: Image("AppIcon", bundle: .main))
+    }
+    
     var body: some Scene {
         WindowGroup {
-            WelcomeView()
+            RootView(dependencies: dependencies)
         }
     }
 }

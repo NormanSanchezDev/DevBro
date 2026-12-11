@@ -10,9 +10,9 @@ import DBDesignSystem
 
 public struct WelcomeView: View {
     
-    @State var viewModel: WelcomeViewModel
-    
-    public init(viewModel: WelcomeViewModel = WelcomeViewModel()) {
+    @State private var viewModel: WelcomeViewModel
+
+    public init(viewModel: WelcomeViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
     
@@ -32,5 +32,5 @@ public struct WelcomeView: View {
 }
 
 #Preview {
-    WelcomeView()
+    WelcomeView(viewModel: WelcomeViewModel(router: AppRouter()))
 }

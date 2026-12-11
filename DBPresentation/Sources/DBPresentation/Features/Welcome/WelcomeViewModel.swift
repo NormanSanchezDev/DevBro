@@ -8,11 +8,13 @@
 import Foundation
 import Observation
 
+@MainActor
 @Observable
 public final class WelcomeViewModel {
     public private(set) var uiState: WelcomeUI = .init()
+    let router: AppRouter
     
-    public init() {
-        
+    public init(router: AppRouter) {
+        self.router = router
     }
 }

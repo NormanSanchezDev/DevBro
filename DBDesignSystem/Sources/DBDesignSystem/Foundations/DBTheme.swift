@@ -19,7 +19,7 @@ public struct DBTheme: Sendable {
 
     /// The Figma primary button aliases for action, foreground, and radius.
     public var primaryButton: PrimaryButton {
-        PrimaryButton(background: colors.action, foreground: colors.onAction)
+        PrimaryButton(background: colors.primary, foreground: colors.onPrimary)
     }
 
     public struct Card: Sendable {

@@ -34,15 +34,14 @@ public struct DBButton: View {
         case .primary:
             button
                 .buttonStyle(.glassProminent)
-                .tint(DBColor.Violet.indigo)
+                .tint(theme.colors.primary)
         case .secondary:
             button
                 .buttonStyle(.glass)
-                .tint(DBColor.Violet.indigo)
         case .tertiary:
             button
                 .buttonStyle(.plain)
-                .tint(DBColor.Violet.indigo)
+                .tint(theme.colors.tertiary)
         case .disabled:
             button
                 .buttonStyle(.glass)

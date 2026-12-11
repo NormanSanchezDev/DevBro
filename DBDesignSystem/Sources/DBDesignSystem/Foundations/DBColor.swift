@@ -52,6 +52,15 @@ public struct DBColor: Sendable {
     public var border: Color { resolve(light: Neutral.divider, dark: Neutral.border) }
     public var primaryText: Color { resolve(light: Neutral.surface, dark: Neutral.ice) }
     public var secondaryText: Color { resolve(light: Neutral.graphite, dark: Neutral.secondary) }
+    /// Main brand action and emphasis color.
+    public var primary: Color { resolve(light: Violet.intense, dark: Violet.indigo) }
+    /// Supporting brand color for secondary controls and assistant content.
+    public var secondary: Color { resolve(light: Violet.indigo, dark: Violet.accent) }
+    /// Quiet brand color for tertiary controls and subtle emphasis.
+    public var tertiary: Color { resolve(light: Violet.intense, dark: Violet.lilac) }
+    public var onPrimary: Color { Neutral.white }
+    public var onSecondary: Color { resolve(light: Neutral.white, dark: Neutral.white) }
+    public var onTertiary: Color { resolve(light: Violet.ink, dark: Neutral.ice) }
     public var accent: Color { resolve(light: Violet.intense, dark: Violet.lilac) }
     public var action: Color { resolve(light: Violet.intense, dark: Violet.action) }
     public var onAction: Color { resolve(light: Neutral.white, dark: Violet.deep) }

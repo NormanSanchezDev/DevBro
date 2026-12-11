@@ -1,0 +1,44 @@
+//
+//  DBChatTypingIndicator.swift
+//  DBDesignSystem
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
+import SwiftUI
+
+public struct DBChatTypingIndicator: View {
+
+    @Environment(\.dbTheme)
+    private var theme
+
+    @State private var isAnimating = false
+
+    public init() {}
+
+    public var body: some View {
+        HStack {
+            HStack(spacing: DBSpacing.space8) {
+                ForEach(0..<3, id: \.self) { index in
+                    Circle()
+                        .fill(theme.colors.secondary)
+                        .frame(width: 8, height: 8)
+                        .opacity(isAnimating ? 1 : 0.3)
+                        .animation(
+                            .easeInOut(duration: 0.6)
+                                .repeatForever()
+                                .delay(Double(index) * 0.2),
+                            value: isAnimating
+                        )
+                }
+            }
+            .padding(.horizontal, DBSpacing.space16)
+            .padding(.vertical, DBSpacing.space12)
+            .background(theme.colors.elevatedSurface, in: Capsule())
+
+            Spacer(minLength: DBSpacing.space48)
+        }
+        .onAppear { isAnimating = true }
+        .accessibilityLabel("SwiftBro está escribiendo")
+    }
+}
