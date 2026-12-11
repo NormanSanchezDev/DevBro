@@ -20,8 +20,8 @@ public struct DBProfileCardModel {
 
     public let actionTitle: LocalizedStringKey
     public let actionIcon: String
-    
     public let imageMode: DBImageContentMode
+    public let bundle: Bundle?
 
     public init(
         title: LocalizedStringKey,
@@ -32,7 +32,8 @@ public struct DBProfileCardModel {
         timestamp: String,
         actionTitle: LocalizedStringKey,
         actionIcon: String = "plus",
-        imageMode: DBImageContentMode = .fit
+        imageMode: DBImageContentMode = .fit,
+        bundle: Bundle? = nil
     ) {
         self.title = title
         self.status = status
@@ -43,5 +44,6 @@ public struct DBProfileCardModel {
         self.actionTitle = actionTitle
         self.actionIcon = actionIcon
         self.imageMode = imageMode
+        self.bundle = bundle
     }
 }

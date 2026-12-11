@@ -20,10 +20,10 @@ public struct DBText: View {
     }
 
     private var text: Text {
-        if let html = model.localizedHTML(locale: locale) {
+        if let html = model.localizedHTML(locale: locale, bundle: model.bundle ?? .module) {
             return Text(html).underline(false)
         }
-        return Text(model.text, bundle: model.bundle)
+        return Text(model.text, bundle: model.bundle ?? .module)
     }
 
     private var style: DBTypography.Style {
@@ -41,6 +41,11 @@ public struct DBText: View {
 extension DBTextModel {
     @MainActor
     func localizedHTML(locale: Locale) -> AttributedString? {
+        localizedHTML(locale: locale, bundle: bundle ?? .module)
+    }
+
+    @MainActor
+    func localizedHTML(locale: Locale, bundle: Bundle) -> AttributedString? {
         // SwiftUI doesn't expose the underlying key. Round-trip it to keep
         // interpolated keys on the native Text localization path.
         guard let key = Mirror(reflecting: text).descendant("key") as? String,

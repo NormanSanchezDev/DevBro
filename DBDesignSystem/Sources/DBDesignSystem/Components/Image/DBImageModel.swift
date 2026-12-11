@@ -8,12 +8,16 @@
 
 import SwiftUI
 
+/// A model to create an Image using [Image] from Swift UI Library
+/// - Params:
+///     - imageName: String vale with simple name.
 public struct DBImageModel {
     public let imageName: String?
     public let imageResource: ImageResource?
     public let systemImage: String?
     public let url: URL?
     public let placeholder: Image?
+    public let bundle: Bundle?
     public let action: (() -> Void)?
 
     public init(
@@ -22,6 +26,7 @@ public struct DBImageModel {
         systemImage: String? = nil,
         url: URL? = nil,
         placeholder: Image? = nil,
+        bundle: Bundle? = nil,
         action: (() -> Void)? = nil
     ) {
         self.imageName = imageName
@@ -29,6 +34,7 @@ public struct DBImageModel {
         self.systemImage = systemImage
         self.url = url
         self.placeholder = placeholder
+        self.bundle = bundle
         self.action = action
     }
 }

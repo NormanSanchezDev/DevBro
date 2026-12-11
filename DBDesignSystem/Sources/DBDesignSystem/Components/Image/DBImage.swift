@@ -41,7 +41,7 @@ public struct DBImage: View {
         } else if let resource = model.imageResource {
             configuredImage(Image(resource))
         } else if let name = model.imageName, !name.isEmpty {
-            configuredImage(Image(name, bundle: .module))
+            configuredImage(Image(name, bundle: model.bundle ?? .module))
         } else if let symbol = model.systemImage, !symbol.isEmpty {
             configuredImage(Image(systemName: symbol))
         } else {
@@ -156,7 +156,6 @@ private struct DBImageExampleImpl: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        .frame(maxWidth: .infinity)
     }
 }
 

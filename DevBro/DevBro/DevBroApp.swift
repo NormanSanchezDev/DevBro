@@ -13,7 +13,7 @@ import DBPresentation
 struct DevBroApp: App {
     var body: some Scene {
         WindowGroup {
-            EmptyView()
+            WelcomeView()
         }
     }
 }

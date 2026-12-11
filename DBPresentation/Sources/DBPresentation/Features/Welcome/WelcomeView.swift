@@ -9,10 +9,25 @@ import SwiftUI
 import DBDesignSystem
 
 public struct WelcomeView: View {
+    
+    @State var viewModel: WelcomeViewModel
+    
+    public init(viewModel: WelcomeViewModel = WelcomeViewModel()) {
+        _viewModel = State(initialValue: viewModel)
+    }
+    
     public var body: some View {
-        VStack {
-            DBImage(model: .init(imageName: "DevBro"))
-        }
+        DBBackground {
+            VStack(alignment: .leading) {
+                DBImage(model: viewModel.uiState.imageModel)
+                    .frame(maxWidth: .infinity, maxHeight: 200)
+                DBHeaderView(model: viewModel.uiState.headerModel)
+            }
+            .padding(.horizontal, 20)
+            
+        }.safeAreaInset(edge: .bottom, content: {
+            DBButton(model: viewModel.uiState.buttonModel)
+        })
     }
 }
 

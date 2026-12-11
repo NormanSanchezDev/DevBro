@@ -105,7 +105,7 @@ public struct DBProfileCard: View {
     private var header: some View {
         VStack(spacing: 10) {
 
-            Text(model.title)
+            Text(model.title, bundle: model.bundle ?? .module)
                 .font(
                     .system(
                         size: 30,
@@ -122,7 +122,7 @@ public struct DBProfileCard: View {
                 ProgressView()
                     .tint(.white)
 
-                Text(model.status)
+                Text(model.status, bundle: model.bundle ?? .module)
                     .font(.system(size: 15))
                     .foregroundStyle(.white.opacity(0.9))
             }
@@ -155,8 +155,12 @@ public struct DBProfileCard: View {
 
             Button(action: onAction) {
                 Label(
-                    model.actionTitle,
-                    systemImage: model.actionIcon
+                    title: {
+                        Text(model.actionTitle, bundle: model.bundle ?? .module)
+                    },
+                    icon: {
+                        Image(systemName: model.actionIcon)
+                    }
                 )
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.black)
