@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays an image-loading surface with a shimmer that respects Reduce Motion.
 public struct DBImageLoader: View {
 
     @Environment(\.colorScheme) private var colorScheme

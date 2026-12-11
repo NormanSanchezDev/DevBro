@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Configures the localized label, optional SF Symbol, and appearance of a button.
 public struct DBButtonModel {
     public let title: LocalizedStringKey
     public let type: DBButtonType

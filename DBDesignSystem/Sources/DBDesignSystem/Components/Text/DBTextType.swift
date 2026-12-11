@@ -5,8 +5,7 @@
 //  Created by Norman Sánchez on 10/12/26.
 //
 
-///
-/// DB
+/// Maps semantic text roles to DevBro typography.
 public enum DBTextType: String, CaseIterable, Identifiable {
     
     case largeTitle

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Places content over a themed background with decorative ambient lines.
 public struct DBBackground<Content: View>: View {
     @Environment(\.dbTheme) private var theme
     

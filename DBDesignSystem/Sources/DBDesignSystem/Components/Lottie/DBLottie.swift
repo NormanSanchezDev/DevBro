@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Reserves an API for animation playback. The current view renders empty content.
 public struct DBLottie: View {
     
     

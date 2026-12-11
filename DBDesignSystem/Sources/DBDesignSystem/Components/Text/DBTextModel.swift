@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-
+/// Configures styled text, localization, and an optional whole-label action.
 public struct DBTextModel {
     let text: LocalizedStringKey
     let bundle: Bundle?

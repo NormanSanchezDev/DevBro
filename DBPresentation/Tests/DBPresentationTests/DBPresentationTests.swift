@@ -9,6 +9,10 @@ import UIKit
     let viewModel = WelcomeViewModel(router: router)
 
     #expect(viewModel.uiState.buttonModel.type == .primary)
+    #expect(viewModel.uiState.disclaimerAI.title == "Powered by")
+    #expect(viewModel.uiState.disclaimerAI.title2 == "Apple Intelligence")
+    #expect(viewModel.uiState.disclaimerAI.imagePlacement == .bottom)
+    #expect(viewModel.uiState.disclaimerAI.animatesSystemImage)
 
     viewModel.start()
     viewModel.start()

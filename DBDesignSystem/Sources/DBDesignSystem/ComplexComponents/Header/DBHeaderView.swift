@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays a prominent title followed by a secondary subtitle.
 public struct DBHeaderView: View {
     @Environment(\.dbTheme) var theme
     let model: DBHeaderModel

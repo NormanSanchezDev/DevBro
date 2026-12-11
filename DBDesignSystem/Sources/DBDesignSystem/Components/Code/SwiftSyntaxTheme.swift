@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Provides colors for the code surface and its Swift syntax tokens.
 public struct SwiftSyntaxTheme {
 
     public let background: Color

@@ -30,6 +30,14 @@ final class DevBroUITests: XCTestCase {
 
         let start = app.buttons["Empezar"]
         XCTAssertTrue(start.waitForExistence(timeout: 8))
+        let attribution = app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "Powered by", "Apple Intelligence")
+        ).firstMatch
+        XCTAssertTrue(attribution.exists)
+        let welcomeScreenshot = XCTAttachment(screenshot: app.screenshot())
+        welcomeScreenshot.name = "Welcome con Apple Intelligence"
+        welcomeScreenshot.lifetime = .keepAlways
+        add(welcomeScreenshot)
         start.tap()
 
         let question = app.staticTexts["¿Sabes programar?"]

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Indicates that the assistant is typing. The dots stay static when Reduce Motion is enabled.
 public struct DBChatTypingIndicator: View {
 
     @Environment(\.dbTheme)

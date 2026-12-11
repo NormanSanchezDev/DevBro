@@ -7,11 +7,7 @@
 
 import SwiftUI
 
-///
-/// An Image using DBImageModel
-///
-/// - Params:
-///     - model: DBImageModel
+/// Displays a remote, bundled, or system image and can make it an accessible button.
 public struct DBImage: View {
 
     private let model: DBImageModel

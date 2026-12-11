@@ -8,9 +8,7 @@
 
 import SwiftUI
 
-/// A model to create an Image using [Image] from Swift UI Library
-/// - Params:
-///     - imageName: String vale with simple name.
+/// Supplies an image source, a fallback, and optional accessibility and action metadata.
 public struct DBImageModel {
     public let imageName: String?
     public let imageResource: ImageResource?

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Supplies a card's text and optional background treatment.
 public struct DBCardModel {
     public let title: DBTextModel
     public let subtitle: DBTextModel?

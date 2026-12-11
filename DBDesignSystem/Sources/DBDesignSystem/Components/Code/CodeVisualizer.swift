@@ -8,18 +8,10 @@
 import SwiftUI
 import Foundation
 
+/// Renders Swift source with syntax highlighting and a copy action.
 ///
-/// CodeVisualizer is a component to show to users generated code from FoundationModels
-/// Params:
-/// - code: String value with some codde as
-/// ```swift
-/// import SwiftUI
-///
-/// public struct SomeView: View {
-///
-/// }
-/// ```
-///
+/// Supply plain source or a fenced Swift block. The copy action uses the same
+/// source shown in the view, with the surrounding fence removed.
 @available(iOS 26.0, macOS 26.0, *)
 @MainActor
 public struct CodeVisualizer: View {

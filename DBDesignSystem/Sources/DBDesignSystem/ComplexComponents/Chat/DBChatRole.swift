@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Identifies the sender and determines the message bubble's appearance.
 public enum DBChatRole: Sendable, Equatable, Hashable {
     case user
     case assistant

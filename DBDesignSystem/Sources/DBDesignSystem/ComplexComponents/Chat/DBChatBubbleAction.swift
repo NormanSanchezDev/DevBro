@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Defines an identified action, its label, and the handler for a chat bubble button.
 public struct DBChatBubbleAction: Identifiable {
     public let id: String
     public let title: String

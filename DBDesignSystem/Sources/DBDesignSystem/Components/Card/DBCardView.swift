@@ -14,6 +14,7 @@
 
 import SwiftUI
 
+/// Wraps custom content in a padded, themed card with a rounded border.
 public struct DBCardView<Content: View>: View {
 
     @Environment(\.dbTheme) private var theme

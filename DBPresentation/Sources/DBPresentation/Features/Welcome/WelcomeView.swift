@@ -18,16 +18,28 @@ public struct WelcomeView: View {
     
     public var body: some View {
         DBBackground {
-            VStack(alignment: .leading) {
-                DBImage(model: viewModel.uiState.imageModel)
-                    .frame(maxWidth: .infinity, maxHeight: 200)
-                DBHeaderView(model: viewModel.uiState.headerModel)
+            ViewThatFits(in: .vertical) {
+                welcomeContent
+                ScrollView {
+                    welcomeContent
+                }
             }
-            .padding(.horizontal, 20)
             
         }.safeAreaInset(edge: .bottom, content: {
             DBButton(model: viewModel.uiState.buttonModel, onAction: viewModel.start)
         })
+    }
+
+    private var welcomeContent: some View {
+        VStack(alignment: .leading) {
+            DBImage(model: viewModel.uiState.imageModel)
+                .frame(maxWidth: .infinity, maxHeight: 200)
+            DBHeaderView(model: viewModel.uiState.headerModel)
+            DBPlaceholder(model: viewModel.uiState.disclaimerAI)
+                .frame(maxWidth: .infinity)
+                .padding(.top, DBSpacing.space16)
+        }
+        .padding(.horizontal, 20)
     }
 }
 

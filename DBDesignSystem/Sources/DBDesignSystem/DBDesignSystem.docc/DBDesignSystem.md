@@ -18,10 +18,46 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBButtonType``
 - ``DBText``
 - ``DBTextModel``
+- ``DBTextType``
 - ``DBImage``
 - ``DBImageModel``
+- ``DBImageContentMode``
+- ``DBBackground``
+- ``DBHeaderView``
+- ``DBHeaderModel``
+- ``DBPlaceholder``
+- ``DBPlaceholderModel``
+- ``DBPlaceholderImagePlacement``
+
+### Presenting and selecting cards
+
 - ``DBCard``
 - ``DBCardModel``
+- ``DBCardType``
+- ``DBCardView``
+- ``DBProfileCard``
+- ``DBProfileCardModel``
+- ``DBButtonCard``
+- ``DBButtonCardModel``
+- ``DBButtonCardVariant``
+- ``DBCheck``
+- ``DBCheckModel``
+- ``DBCheckState``
+
+### Presenting messages, code, and loading states
+
+- ``DBChatBubble``
+- ``DBChatBubbleAction``
+- ``DBChatRole``
+- ``DBChatTypingIndicator``
+- ``CodeVisualizer``
+- ``SwiftSyntaxTheme``
+- ``DBImageLoader``
+
+### Reserved components
+
+- ``DBProgress``
+- ``DBLottie``
 
 ### Applying the theme
 

@@ -7,6 +7,11 @@
 
 import SwiftUI
 
+/// Displays a standalone selection control or a decorative check inside another control.
+///
+/// A standalone check reports the next selection through its callback. Supply
+/// an updated model to reflect the selection. A decorative check reserves its
+/// space in each state and leaves accessibility semantics to its parent.
 public struct DBCheck: View {
     @Environment(\.dbTheme) private var theme
     @ScaledMetric(relativeTo: .body) private var indicatorSize = DBSize.size20

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays a user or assistant message with inline Markdown and optional actions.
 public struct DBChatBubble: View {
 
     @Environment(\.dbTheme)

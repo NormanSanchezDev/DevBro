@@ -12,6 +12,7 @@ public struct WelcomeUI {
     var headerModel: DBHeaderModel
     let imageModel: DBImageModel
     let buttonModel: DBButtonModel
+    let disclaimerAI: DBPlaceholderModel
     
     public init() {
         self.headerModel = .init(
@@ -24,5 +25,12 @@ public struct WelcomeUI {
             bundle: .module
         )
         self.imageModel = .init(imageName: "DevBro", bundle: .module)
+        self.disclaimerAI = .init(
+            title: "Powered by",
+            title2: "Apple Intelligence",
+            image: .init(systemImage: "apple.intelligence"),
+            imagePlacement: .bottom,
+            animatesSystemImage: true
+        )
     }
 }

@@ -7,13 +7,23 @@
 
 import SwiftUI
 
+/// Configures the localized content, appearance, and optional selection state of a button card.
 public struct DBButtonCardModel {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
     let variant: DBButtonCardVariant
+    /// The selection state. A nil value removes the indicator slot.
     public let checkState: DBCheckState?
     let bundle: Bundle?
 
+    /// Creates a card label and configures its appearance.
+    ///
+    /// - Parameters:
+    ///   - title: The localized primary label.
+    ///   - subtitle: The localized supporting line.
+    ///   - variant: The visual prominence of the card.
+    ///   - checkState: An optional check. A disabled check also disables the button.
+    ///   - bundle: The owning bundle for the strings. Defaults to the design system bundle.
     public init(
         title: LocalizedStringKey,
         subtitle: LocalizedStringKey,

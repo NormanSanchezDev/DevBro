@@ -7,11 +7,17 @@
 
 import SwiftUI
 
+/// Presents a full-width button with a title, subtitle, and optional check.
+///
+/// Use the action to update selection in the caller. The card reserves the same
+/// space for a checked or unchecked indicator so its text stays in place.
+/// A checked card exposes its selected state to assistive technologies.
 public struct DBButtonCard: View {
     @Environment(\.dbTheme) private var theme
     private let model: DBButtonCardModel
     private let onAction: () -> Void
 
+    /// Creates a button card from a model and calls the action when pressed.
     public init(model: DBButtonCardModel, onAction: @escaping () -> Void) {
         self.model = model
         self.onAction = onAction

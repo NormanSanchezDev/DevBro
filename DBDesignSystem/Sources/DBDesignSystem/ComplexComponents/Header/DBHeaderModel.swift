@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Supplies a localized title and subtitle and an optional title color.
 public struct DBHeaderModel {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey

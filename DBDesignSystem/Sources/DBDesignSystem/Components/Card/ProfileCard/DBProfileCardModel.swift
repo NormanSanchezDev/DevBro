@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Provides profile text, background and avatar images, and footer action content.
 public struct DBProfileCardModel {
 
     public let title: LocalizedStringKey

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays a profile over an image, with an avatar, metadata, and a footer action.
 public struct DBProfileCard: View {
     @Environment(\.dbTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
