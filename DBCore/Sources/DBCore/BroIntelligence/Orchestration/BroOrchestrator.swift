@@ -1,5 +1,10 @@
 import Foundation
 
+/// Validates a request, resolves its route, and coordinates one specialist response.
+///
+/// Explicit routes go straight to catalog validation. Free-form requests first
+/// pass through structured analysis. Inferred routes carry the normalized task
+/// alongside the original user text, which preserves code samples and constraints.
 struct BroOrchestrator: Sendable {
     let model: any IntelligenceModelExecution
     let catalog: IntelligenceCatalog

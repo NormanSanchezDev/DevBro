@@ -7,15 +7,23 @@
 
 import FoundationModels
 
+/// An operation shared by software engineering and design profiles.
 @Generable
 public enum ProfileActions: String, CaseIterable, Sendable {
+    /// Review supplied work and suggest improvements.
     case edit
+    /// Create a deliverable from requirements.
     case create
+    /// Apply requested changes to existing work.
     case update
+    /// Analyze a problem and explain its trade-offs.
     case think
+    /// Explore and compare possible approaches.
     case brainstorm
+    /// Identify relevant elements and patterns in the supplied material.
     case recognize
 
+    /// Guidance for carrying out the operation in the selected specialty.
     public var instruction: String {
         switch self {
         case .edit:

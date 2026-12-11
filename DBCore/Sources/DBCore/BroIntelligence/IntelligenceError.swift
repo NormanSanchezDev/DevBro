@@ -1,23 +1,39 @@
 import Foundation
 
+/// A request, routing, or availability failure reported by DevBro Intelligence.
 public enum IntelligenceError: LocalizedError, Equatable, Sendable {
+    /// Why the default on-device model is unavailable.
     public enum Unavailability: Sendable, Equatable {
+        /// The hardware is ineligible for the model.
         case deviceNotEligible
+        /// Apple Intelligence is disabled in system settings.
         case appleIntelligenceNotEnabled
+        /// The system model is preparing or downloading assets.
         case modelNotReady
+        /// The system reported an unrecognized reason.
         case unknown
     }
 
+    /// The routed request contains no text beyond whitespace.
     case emptyRequest
+    /// The default model is unavailable for the associated reason.
     case modelUnavailable(Unavailability)
+    /// The request needs clarification. The associated string is the question to present.
     case needsInformation(String)
+    /// Request analysis marked the task unsupported and supplied a reason.
     case unsupportedRequest(String)
+    /// The requested route cannot provide an essential capability.
     case unsupportedCapability(IntelligenceCapability)
+    /// Analysis could not be decoded or did not yield a valid route.
     case invalidAnalysis
+    /// The selected specialist has no catalog entry.
     case missingProfile(IntelligenceSpecialist)
+    /// A capability binding references a tool that is missing from the catalog.
     case missingTool(String)
+    /// The caller's explicit-profile session already has a request in flight.
     case concurrentRequests
 
+    /// A user-facing description of the failure.
     public var errorDescription: String? {
         switch self {
         case .emptyRequest: "Enter a request to continue."

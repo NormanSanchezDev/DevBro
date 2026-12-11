@@ -7,6 +7,7 @@
 
 import FoundationModels
 
+/// A software engineering specialization shared by request analysis and developer profiles.
 @Generable
 public enum DeveloperExpert: String, CaseIterable, Sendable {
     case iOS
@@ -16,6 +17,7 @@ public enum DeveloperExpert: String, CaseIterable, Sendable {
     case ai
     case dataScience
 
+    /// The role name used to establish a developer profile's identity.
     public var title: String {
         switch self {
         case .iOS:
@@ -33,6 +35,7 @@ public enum DeveloperExpert: String, CaseIterable, Sendable {
         }
     }
 
+    /// Examples of the platforms, tools, and practices the specialization covers.
     public var expertise: String {
         switch self {
         case .iOS:

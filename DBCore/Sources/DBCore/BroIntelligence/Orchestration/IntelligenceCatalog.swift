@@ -1,6 +1,11 @@
 import FoundationModels
 
+/// The source of profile instructions and compatible capabilities for routing.
+///
+/// The analyzer's catalog summary and the orchestrator's resolver use these same
+/// registrations to keep recommendations and execution aligned.
 struct IntelligenceCatalog: Sendable {
+    /// Makes a registered tool eligible for one capability, specialist, and action.
     struct ToolBinding: Sendable {
         let capability: IntelligenceCapability
         let specialist: IntelligenceSpecialist

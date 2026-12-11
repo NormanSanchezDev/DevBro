@@ -1,5 +1,6 @@
 import FoundationModels
 
+/// Configures a tool-free session to interpret a request against the routing catalog.
 struct AnalyzerProfile: LanguageModelSession.DynamicProfile {
     let catalogDescription: String
 

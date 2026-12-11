@@ -1,5 +1,8 @@
+/// The expertise used to configure a specialist session.
 public enum IntelligenceSpecialist: Hashable, Sendable {
+    /// A software engineering specialist with the associated expertise.
     case developer(DeveloperExpert)
+    /// A specialist in interface design, usability, and accessibility.
     case designer
 
     var routingDescription: String {

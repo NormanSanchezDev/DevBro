@@ -8,6 +8,7 @@
 
 import FoundationModels
 
+/// Supplies mobile interface design and accessibility expertise for text-based requests.
 struct HumanDesignerProfile: LanguageModelSession.DynamicProfile {
 
     var body: some DynamicProfile {

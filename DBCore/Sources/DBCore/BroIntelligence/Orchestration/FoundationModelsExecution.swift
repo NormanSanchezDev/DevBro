@@ -1,7 +1,10 @@
 import FoundationModels
 import OSLog
 
+/// Executes analysis and specialist generation in request-local Foundation Models sessions.
 struct FoundationModelsExecution: IntelligenceModelExecution {
+    /// Distinguishes catalog membership and session selection from runtime calls and outputs.
+    /// These events contain only tool names and call identifiers.
     enum ToolEvent: Equatable, Sendable {
         case registered([String])
         case selected([String])

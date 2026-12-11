@@ -1,5 +1,9 @@
 import FoundationModels
 
+/// Owns the persistent session used by the explicit-profile string API.
+///
+/// The in-flight flag rejects a second call while the first response is suspended
+/// and prevents overlapping operations on the same transcript.
 actor FixedProfileSession {
     private let respond: (isolated FixedProfileSession, String) async throws -> String
     private var isResponding = false

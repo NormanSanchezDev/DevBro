@@ -1,5 +1,10 @@
 import FoundationModels
 
+/// The analyzer's structured recommendation, subject to orchestration validation.
+///
+/// A ready result needs a domain, action, and task. Software engineering routes
+/// also need a developer specialization. Clarifications and unsupported outcomes
+/// need a user-facing reason.
 @Generable
 struct RequestAnalysis: Sendable {
     @Generable
