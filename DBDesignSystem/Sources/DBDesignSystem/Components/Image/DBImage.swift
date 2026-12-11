@@ -7,12 +7,19 @@
 
 import SwiftUI
 
+///
+/// An Image using DBImageModel
+///
+/// - Params:
+///     - model: DBImageModel
 public struct DBImage: View {
 
     private let model: DBImageModel
+    private let contentMode: DBImageContentMode
 
-    public init(model: DBImageModel) {
+    public init(model: DBImageModel, contentMode: DBImageContentMode = .fit) {
         self.model = model
+        self.contentMode = contentMode
     }
 
     public var body: some View {
@@ -21,6 +28,10 @@ public struct DBImage: View {
                 maxWidth: .infinity,
                 maxHeight: .infinity
             )
+            .onTapGesture {
+                guard let action = model.action else { return }
+                action()
+            }
     }
 
     @ViewBuilder
@@ -65,10 +76,18 @@ public struct DBImage: View {
         }
     }
 
+    @ViewBuilder
     private func configuredImage(_ image: Image) -> some View {
-        image
-            .resizable()
-            .scaledToFit()
+        switch contentMode {
+        case .fit:
+            image
+                .resizable()
+                .scaledToFit()
+        case .fill:
+            image
+                .resizable()
+                .scaledToFill()
+        }
     }
 
     private var placeholderView: some View {
