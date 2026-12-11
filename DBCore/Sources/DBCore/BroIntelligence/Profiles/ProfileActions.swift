@@ -5,6 +5,9 @@
 //  Created by Norman Sánchez on 10/12/26.
 //
 
+import FoundationModels
+
+@Generable
 public enum ProfileActions: String, CaseIterable, Sendable {
     case edit
     case create
@@ -17,20 +20,20 @@ public enum ProfileActions: String, CaseIterable, Sendable {
         switch self {
         case .edit:
             """
-            Review and improve existing code.
+            Review the supplied work and suggest improvements.
             Preserve its intended behavior.
             Explain meaningful changes.
             """
 
         case .create:
             """
-            Create new implementations based on user requirements.
-            Prefer maintainable, readable, and idiomatic code.
+            Create something that meets the user's requirements.
+            Follow the standards of the selected discipline.
             """
 
         case .update:
             """
-            Modify existing implementations.
+            Apply the requested changes to the existing work.
             Preserve compatibility whenever possible.
             Avoid unrelated changes.
             """
@@ -50,8 +53,7 @@ public enum ProfileActions: String, CaseIterable, Sendable {
 
         case .recognize:
             """
-            Identify programming languages, frameworks,
-            architectural patterns, and relevant code structures.
+            Identify relevant elements and patterns in the supplied material.
             Avoid unsupported assumptions.
             """
         }

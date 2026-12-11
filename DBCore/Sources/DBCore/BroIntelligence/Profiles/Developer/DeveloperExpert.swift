@@ -5,6 +5,9 @@
 //  Created by Norman Sánchez on 10/12/26.
 //
 
+import FoundationModels
+
+@Generable
 public enum DeveloperExpert: String, CaseIterable, Sendable {
     case iOS
     case android

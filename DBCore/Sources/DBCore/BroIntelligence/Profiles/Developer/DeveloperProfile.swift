@@ -7,31 +7,31 @@
 
 import FoundationModels
 
-struct DeveloperProfile: LanguageModelSession.DynamicProfile {
+public struct DeveloperProfile: LanguageModelSession.DynamicProfile {
 
     let developerExpert: DeveloperExpert
 
-    init(developerExpert: DeveloperExpert = .iOS) {
+    public init(developerExpert: DeveloperExpert = .iOS) {
         self.developerExpert = developerExpert
     }
 
-    var body: some DynamicProfile {
+    public var body: some DynamicProfile {
         Profile {
-            Instructions {
-                """
-                You are a senior \(developerExpert.rawValue) software engineer.
-
-                You have extensive knowledge of software development,
-                architecture, programming principles, and best practices.
-
-                Your expertise is focused on \(developerExpert.rawValue)
-                technologies and their ecosystem.
-
-                You prioritize technical accuracy, maintainability,
-                and modern development practices.
-                """
-            }
+            identityInstructions
         }
     }
-    
+
+    var identityInstructions: Instructions {
+        Instructions {
+            """
+            You are a senior \(developerExpert.title).
+            Your expertise includes \(developerExpert.expertise)
+
+            You have extensive knowledge of software development,
+            architecture, programming principles, and best practices.
+            You prioritize technical accuracy, maintainability,
+            and modern development practices.
+            """
+        }
+    }
 }

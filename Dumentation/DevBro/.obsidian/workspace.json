@@ -13,32 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+                "file": "01 - Business/02 - Refainment process/02 - User flows/BroIntelligence/DevBro - Intelligence - AI Orchestration.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02 - The Story Behind the Bird"
-            }
-          }
-        ]
-      },
-      {
-        "id": "de24f3c70d9d0395",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "bfe7287a997547c2",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "DevBro - Design System"
+              "title": "DevBro - Intelligence - AI Orchestration"
             }
           }
         ]
@@ -113,16 +93,6 @@
         "id": "029c31d6229e3f7e",
         "type": "tabs",
         "children": [
-          {
-            "id": "7d8639c3a15543e3",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
-            }
-          },
           {
             "id": "3eed688e5d12601e",
             "type": "leaf",
@@ -209,9 +179,37 @@
               "icon": "calendar-with-checkmark",
               "title": "Calendar"
             }
+          },
+          {
+            "id": "7648225cd0724970",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {
+                "file": "01 - Business/02 - Refainment process/02 - User flows/BroIntelligence/DevBro - Intelligence - AI Orchestration.md"
+              },
+              "icon": "lucide-info",
+              "title": "Propiedades del archivo"
+            }
           }
         ],
         "currentTab": 6
+      },
+      {
+        "id": "bc01625b93011b62",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7d8639c3a15543e3",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          }
+        ]
       }
     ],
     "direction": "horizontal",
@@ -219,6 +217,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-excalidraw-plugin:Nuevo Bosquejo": false,
       "switcher:Abrir selector rápido": false,
       "canvas:Crear nuevo lienzo": false,
       "daily-notes:Abrir la nota de hoy": false,
@@ -228,11 +227,13 @@
       "graph:Abrir vista gráfica": false
     }
   },
-  "active": "bfe7287a997547c2",
+  "active": "aa85d0a67f076620",
   "lastOpenFiles": [
-    "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
-    "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
     "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+    "01 - Business/02 - Refainment process/02 - User flows/BroIntelligence/DevBro - Intelligence - AI Orchestration.md",
+    "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
+    "01 - Business/02 - Refainment process/02 - User flows/BroIntelligence",
+    "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
     "01 - Business/01 - Context/01 - Birth of DevBro.md",
     "01 - Business/02 - Refainment process/03 - Design",
     "98 - Inspiration/Prompts/Apple Intelligence - Create components.md",
@@ -244,7 +245,6 @@
     "01 - Business/02 - Refainment process",
     "01 - Business/Ideas",
     "01 - Business",
-    "02 - Technical",
     "97 - Author/Norman Sanchez.md",
     "README.md.md"
   ]
