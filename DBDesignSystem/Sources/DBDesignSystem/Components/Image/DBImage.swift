@@ -1,0 +1,148 @@
+//
+//  DBImage.swift
+//  DBDesignSystem
+//
+//  Created by Norman Sánchez on 10/12/26.
+//
+
+import SwiftUI
+
+public struct DBImage: View {
+
+    private let model: DBImageModel
+
+    public init(model: DBImageModel) {
+        self.model = model
+    }
+
+    public var body: some View {
+        imageContent
+            .frame(
+                maxWidth: .infinity,
+                maxHeight: .infinity
+            )
+    }
+
+    @ViewBuilder
+    private var imageContent: some View {
+        if let url = model.url {
+            remoteImage(url)
+        } else if let resource = model.imageResource {
+            configuredImage(Image(resource))
+        } else if let name = model.imageName, !name.isEmpty {
+            configuredImage(Image(name, bundle: .module))
+        } else if let symbol = model.systemImage, !symbol.isEmpty {
+            configuredImage(Image(systemName: symbol))
+        } else {
+            placeholderView
+        }
+    }
+
+    @ViewBuilder
+    private func remoteImage(_ url: URL) -> some View {
+        AsyncImage(
+            url: url,
+            transaction: Transaction(
+                animation: .easeInOut(duration: 0.3)
+            )
+        ) { phase in
+            switch phase {
+            case .empty:
+                DBImageLoader()
+                    .transition(.opacity)
+
+            case .success(let image):
+                configuredImage(image)
+                    .transition(.opacity)
+
+            case .failure:
+                placeholderView
+                    .transition(.opacity)
+
+            @unknown default:
+                placeholderView
+            }
+        }
+    }
+
+    private func configuredImage(_ image: Image) -> some View {
+        image
+            .resizable()
+            .scaledToFit()
+    }
+
+    private var placeholderView: some View {
+        configuredImage(
+            model.placeholder
+                ?? Image(systemName: "photo")
+        )
+    }
+}
+
+#if DEBUG
+
+private struct DBImageExampleImpl: View {
+
+    var body: some View {
+        ScrollView {
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible()),
+                    GridItem(.flexible())
+                ],
+                spacing: 24
+            ) {
+                example(
+                    "Asset",
+                    model: .init(imageName: "devbro_bird")
+                )
+
+                example(
+                    "SF Symbol",
+                    model: .init(systemImage: "swift")
+                )
+
+                example(
+                    "Remote",
+                    model: .init(
+                        url: URL(string: "https://picsum.photos/300")
+                    )
+                )
+
+                example(
+                    "Placeholder",
+                    model: .init()
+                )
+
+                example(
+                    "Custom Placeholder",
+                    model: .init(
+                        placeholder: Image(systemName: "person.crop.circle")
+                    )
+                )
+            }
+            .padding(24)
+        }
+    }
+
+    private func example(
+        _ title: String,
+        model: DBImageModel
+    ) -> some View {
+        VStack(spacing: 12) {
+            DBImage(model: model)
+                .frame(width: 120, height: 120)
+
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+#Preview("DBImage · Components") {
+    DBImageExampleImpl()
+}
+
+#endif

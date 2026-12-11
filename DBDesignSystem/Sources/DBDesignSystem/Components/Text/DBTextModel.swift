@@ -9,6 +9,7 @@ import SwiftUI
 
 public struct DBTextModel {
     let text: LocalizedStringKey
+    let bundle: Bundle
     let type: DBTextType
     let isBold: Bool?
     let customColor: Color?
@@ -25,9 +26,11 @@ public struct DBTextModel {
         isFromHtml: Bool? = false,
         customColor: Color? = nil,
         textAlignment: TextAlignment = .leading,
+        bundle: Bundle = .main,
         onTapClick: @escaping (() -> Void) = {}
     ) {
         self.text = text
+        self.bundle = bundle
         self.isBold = isBold
         self.customColor = customColor
         self.isFromHtml = isFromHtml
