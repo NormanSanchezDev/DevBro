@@ -115,15 +115,15 @@ private struct DBAmbientLines: View {
                 )
             )
             let opacity = isDark
-            ? 0.025 + Double(line % 3) * 0.008
-            : 0.055 + Double(line % 3) * 0.015
+            ? 0.24 + Double(line % 3) * 0.03
+            : 0.20 + Double(line % 3) * 0.03
             let color = colors[line % colors.count]
                 .opacity(opacity)
             context.stroke(
                 path,
                 with: .color(color),
                 style: StrokeStyle(
-                    lineWidth: line.isMultiple(of: 3) ? 1.2 : 0.65,
+                    lineWidth: line.isMultiple(of: 3) ? 1.5 : 1,
                     lineCap: .round
                 )
             )

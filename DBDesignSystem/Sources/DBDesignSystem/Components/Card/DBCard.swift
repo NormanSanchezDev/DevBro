@@ -1,3 +1,10 @@
+//
+//  DBCard.swift
+//  DBDesignSystem
+//
+//  Created by Norman Sánchez on 10/12/26.
+//
+
 import SwiftUI
 
 /// A themed card that renders the content described by a DBCardModel.

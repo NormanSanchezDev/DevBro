@@ -1,0 +1,57 @@
+//
+//  DBCheck.swift
+//  DBDesignSystem
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
+import SwiftUI
+
+public struct DBCheck: View {
+    @Environment(\.dbTheme) private var theme
+    @ScaledMetric(relativeTo: .body) private var indicatorSize = DBSize.size20
+    private let model: DBCheckModel
+
+    public init(model: DBCheckModel) {
+        self.model = model
+    }
+
+    @ViewBuilder
+    public var body: some View {
+        if let title = model.title, let onChange = model.onChange {
+            Button {
+                onChange(model.state != .checked)
+            } label: {
+                HStack(spacing: DBSpacing.space8) {
+                    indicator(model.state == .checked ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(model.state == .disabled ? theme.colors.secondaryText : theme.colors.action)
+                    VStack(alignment: .leading, spacing: DBSpacing.space4) {
+                        DBText(model: title)
+                        if let body = model.body {
+                            DBText(model: body)
+                        }
+                    }
+                }
+                .frame(
+                    minWidth: DBSize.minimumTouchTarget,
+                    minHeight: DBSize.minimumTouchTarget,
+                    alignment: .leading
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(model.state == .disabled)
+            .accessibilityAddTraits(model.state == .checked ? .isSelected : [])
+        } else {
+            indicator("checkmark.circle.fill")
+                .opacity(model.state == .checked ? 1 : 0)
+        }
+    }
+
+    private func indicator(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: indicatorSize))
+            .frame(width: indicatorSize, height: indicatorSize)
+            .accessibilityHidden(true)
+    }
+}

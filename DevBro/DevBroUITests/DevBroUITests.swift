@@ -23,14 +23,47 @@ final class DevBroUITests: XCTestCase {
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testWelcomeOpensExperienceInSpanish() {
         let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX"]
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
+        let start = app.buttons["Empezar"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        start.tap()
+
+        let question = app.staticTexts["¿Sabes programar?"]
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Experiencia de programación"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        let beginner = app.buttons.containing(
+            NSPredicate(format: "label CONTAINS %@", "Empiezo desde cero")
+        ).firstMatch
+        XCTAssertTrue(beginner.exists)
+        if !beginner.isHittable {
+            app.swipeUp()
+        }
+        let experienced = app.buttons.containing(
+            NSPredicate(format: "label CONTAINS %@", "Ya sé programar")
+        ).firstMatch
+        let beginnerFrame = beginner.frame
+        let experiencedFrame = experienced.frame
+
+        beginner.tap()
+        XCTAssertTrue(beginner.isSelected)
+        XCTAssertEqual(beginner.frame, beginnerFrame)
+        XCTAssertEqual(experienced.frame, experiencedFrame)
+
+        experienced.tap()
+        XCTAssertTrue(experienced.isSelected)
+        XCTAssertFalse(beginner.isSelected)
+        XCTAssertEqual(beginner.frame, beginnerFrame)
+        XCTAssertEqual(experienced.frame, experiencedFrame)
+
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
     }
 
     @MainActor

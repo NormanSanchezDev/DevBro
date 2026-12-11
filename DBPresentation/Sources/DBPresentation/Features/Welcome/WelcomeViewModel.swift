@@ -17,4 +17,9 @@ public final class WelcomeViewModel {
     public init(router: AppRouter) {
         self.router = router
     }
+
+    func start() {
+        guard router.path.last != .programmingExperience else { return }
+        router.push(.programmingExperience)
+    }
 }

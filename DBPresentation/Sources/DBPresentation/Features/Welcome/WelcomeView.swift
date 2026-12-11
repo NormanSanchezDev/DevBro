@@ -26,7 +26,7 @@ public struct WelcomeView: View {
             .padding(.horizontal, 20)
             
         }.safeAreaInset(edge: .bottom, content: {
-            DBButton(model: viewModel.uiState.buttonModel)
+            DBButton(model: viewModel.uiState.buttonModel, onAction: viewModel.start)
         })
     }
 }

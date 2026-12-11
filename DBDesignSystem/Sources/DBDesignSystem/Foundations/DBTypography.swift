@@ -5,6 +5,7 @@ import SwiftUI
 public struct DBTypography: Sendable {
     public let display = Style(.jakartaSemiBold, size: 69.12, lineHeight: 68.43, tracking: -3.8, relativeTo: .largeTitle)
     public let title = Style(.jakartaSemiBold, size: 26, lineHeight: 31.2, tracking: -0.91, relativeTo: .title)
+    let cardTitle = Style(.jakartaSemiBold, size: 20, lineHeight: 24, relativeTo: .headline)
     public let subtitle = Style(.jakartaSemiBold, size: 16, lineHeight: 20, relativeTo: .headline)
     public let body = Style(.interRegular, size: 15, lineHeight: 24.75, relativeTo: .body)
     public let label = Style(.interSemiBold, size: 12, lineHeight: 18, relativeTo: .caption)

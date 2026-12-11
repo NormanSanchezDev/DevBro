@@ -15,6 +15,7 @@ Actúa como especialista en las **Human Interface Guidelines (HIG) de Apple para
 
 ## Implementación
 
+- Declara los componentes de UI en `DBDesignSystem`. Coloca la vista en `DB<Nombre>.swift` y sus modelos, variantes, estados y demás tipos propios en `Model/` dentro del componente. Las pantallas de `DBPresentation` los componen con los modelos que reciben del `uiState` de su ViewModel.
 - Usa controles SwiftUI con semántica nativa como `Button`, `Toggle`, `Picker` y `NavigationLink` cuando correspondan. El modelo de componente expresa contenido, variante y configuración. Construye el componente con `init(model:)` y deja que el modelo de pantalla prepare sus instancias.
 - Distingue la acción primaria, las secundarias y las destructivas por jerarquía, etiqueta y rol. Conserva los controles de regreso y cierre del sistema cuando el flujo los requiera. [Navegación de DevBro](../../NAVIGATION.md)
 - Resuelve color y tipografía con `@Environment(\.dbTheme)`. Si falta un rol, define su propósito, su pareja de contenido y fondo y su resolución en claro y oscuro en el sistema de diseño. Para colores de marca nuevos, contempla variantes de contraste aumentado en ambas apariencias. Revisa la legibilidad sobre el material final. [Color de Apple](https://developer.apple.com/design/human-interface-guidelines/color)

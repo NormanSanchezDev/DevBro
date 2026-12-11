@@ -5,6 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "DBPresentation",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v27)
     ],

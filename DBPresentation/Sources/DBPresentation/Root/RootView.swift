@@ -46,6 +46,14 @@ public struct RootView: View {
         switch route {
         case .welcome:
             WelcomeView(viewModel: .init(router: router))
+        case .programmingExperience:
+            ProgrammingExperienceView(viewModel: .init())
+        case .tutorial:
+            EmptyView()
+        case .chat:
+            EmptyView()
+        case .quiz:
+            EmptyView()
         }
     }
 }

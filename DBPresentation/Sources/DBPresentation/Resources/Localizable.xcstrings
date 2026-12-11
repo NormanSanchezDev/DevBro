@@ -1,6 +1,125 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "experience_beginner_subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I want to learn to code step by step."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiero aprender a programar paso a paso."
+          }
+        }
+      }
+    },
+    "experience_beginner_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I’m starting from scratch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empiezo desde cero"
+          }
+        }
+      }
+    },
+    "experience_experienced_subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I want to practice Swift with coding challenges."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiero practicar Swift con retos de código."
+          }
+        }
+      }
+    },
+    "experience_experienced_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I know how to code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya sé programar"
+          }
+        }
+      }
+    },
+    "experience_intro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test what you know or learn from scratch. We’ll go at your pace."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practica lo que sabes o empieza de cero. Vamos a tu ritmo."
+          }
+        }
+      }
+    },
+    "experience_question %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you know how to %@?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Sabes %@?"
+          }
+        }
+      }
+    },
+    "experience_question_emphasis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "programar"
+          }
+        }
+      }
+    },
     "welcome_button_get_started" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Get started"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
           }
         }
       }
@@ -20,6 +145,12 @@
             "state" : "translated",
             "value" : "Interactive challenges, real code, and zero fluff. Jump in whenever you're ready."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practica con retos interactivos y código que puedes usar."
+          }
         }
       }
     },
@@ -30,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Level up your Swift /  iOS knowledge, one line at a time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprende Swift y a crear apps para iOS."
           }
         }
       }

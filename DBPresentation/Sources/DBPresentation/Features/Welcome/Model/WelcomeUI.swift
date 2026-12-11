@@ -9,7 +9,7 @@ import SwiftUI
 import DBDesignSystem
 
 public struct WelcomeUI {
-    let headerModel: DBHeaderModel
+    var headerModel: DBHeaderModel
     let imageModel: DBImageModel
     let buttonModel: DBButtonModel
     
@@ -21,7 +21,6 @@ public struct WelcomeUI {
         )
         self.buttonModel = .init(
             title: LocalizedStringKey("welcome_button_get_started"),
-            type: .disabled,
             bundle: .module
         )
         self.imageModel = .init(imageName: "DevBro", bundle: .module)
