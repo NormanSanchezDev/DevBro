@@ -25,7 +25,8 @@ import Foundation
 /// ```
 @available(iOS 26.0, macOS 26.0, *)
 @MainActor
-public struct CodeVisualizer: View {
+public struct DBCodeVisualizer: View {
+    @Environment(\.dbTheme) var dbTheme
 
     /// The source as supplied, including any surrounding fence.
     public let code: String
@@ -74,9 +75,13 @@ public struct CodeVisualizer: View {
             }
             
             ShareLink(item: cleanedCode) {
-                Image(systemName: "square.and.arrow.up")
+                Image(systemName: "clipboard")
+                    .resizable()
+                    .frame(width: 16, height: 24)
                     .font(.system(size: 13, weight: .medium))
+                    .foregroundColor(dbTheme.colors.accent)
             }
+            .frame(width: 60, height: 60)
             .buttonStyle(.glass)
             .accessibilityLabel(Text("code_share", bundle: .module))
             .padding(DBSpacing.space10)
@@ -243,7 +248,7 @@ public struct CodeVisualizer: View {
             .font(.system(size: 12))
             .fontWeight(.medium)
             .padding(.horizontal, DBSpacing.space20)
-        CodeVisualizer(code: """
+        DBCodeVisualizer(code: """
 ```swift
 
 import DBDesignSystem

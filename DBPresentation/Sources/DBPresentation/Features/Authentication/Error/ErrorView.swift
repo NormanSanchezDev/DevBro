@@ -5,28 +5,30 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import SwiftUI
 import DBDesignSystem
+import SwiftUI
 
-struct ErrorView: View {
-    let viewModel: ErrorViewModel
+public struct ErrorView: View {
 
-    var body: some View {
-        DBFlowPage(
-            header: .init(
-                title: "auth_error_title",
-                subtitle: viewModel.message.text,
-                bundle: .module
-            )
-        ) {
+    @State var viewModel: ErrorViewModel
+
+    // MARK: - Initializer
+    public init(viewModel: ErrorViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
+    // MARK: - Body
+    public var body: some View {
+        DBFlowPage(header: viewModel.uiState.header) {
         } actions: {
-            DBButton(
-                model: .init(
-                    title: "flow_retry",
-                    bundle: .module
-                ),
-                onAction: viewModel.retry
-            )
+            DBButton(model: viewModel.uiState.retryButton, onAction: viewModel.retry)
         }
     }
 }
+
+// MARK: - Preview
+#if DEBUG
+#Preview {
+    ErrorView(viewModel: ErrorViewModel(router: AppRouter(), message: .invalidCredentials))
+}
+#endif

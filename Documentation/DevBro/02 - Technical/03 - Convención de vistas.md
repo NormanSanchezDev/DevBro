@@ -1,9 +1,9 @@
 # Convención de vistas
 
-`Welcome` es la pantalla de referencia.
+`Onboarding/Tutorial` es la referencia de estructura. El ejemplo detallado de abajo usa `Welcome`.
 
 ```text
-Features/Welcome/
+Features/Onboarding/Welcome/
 ├── Model/WelcomeUI.swift
 ├── WelcomeView.swift
 └── WelcomeViewModel.swift
@@ -56,9 +56,11 @@ DBFlowPage(header: header) {
 
 `Welcome` no usa `DBFlowPage`, pero aplica la misma regla con `safeAreaInset` y `DBActionBar`. Las tarjetas de selección son contenido, no acciones.
 
-## Varias pantallas con la misma forma
+## Una pantalla, una carpeta
 
-El onboarding comparte `Component/OnboardingPage`: recibe `OnboardingPageViewModel`, un `@ViewBuilder` con el contenido propio y, opcionalmente, `secondaryActions:`. Encabezado, feedback y botón principal salen del ViewModel según `OnboardingPageKind`. Úsalo solo cuando las pantallas compartan de verdad estructura y comportamiento.
+Cada pantalla tiene su View, su ViewModel y su modelo, aunque se parezca a otra (`SignIn` y `SignUp`). No hay vistas envoltorio ni ViewModels multipantalla. Solo se comparten componentes `DB*` y, cuando la lógica es idéntica, un tipo en `<Flujo>/Model` (`ProviderAuthentication`).
+
+Cada archivo empieza con su cabecera, las secciones usan `// MARK: -` y toda View termina con `#Preview` dentro de `#if DEBUG`. Las dependencias de los previews salen de `DI/PreviewRepository.swift`.
 
 ## Navegación
 

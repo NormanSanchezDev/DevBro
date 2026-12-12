@@ -22,21 +22,16 @@ public struct QuizAssessment: Codable, Sendable, Equatable {
 
 ## Modelo de pantalla
 
-`struct <Feature>UI` compone modelos de componente y fija el bundle:
+`struct <Pantalla>UI` compone modelos de componente y fija el bundle:
 
 ```swift
-struct OnboardingPageUI {
-    let header: DBHeaderModel
-    let button: DBButtonModel
-
-    init(title: LocalizedStringKey, summary: LocalizedStringKey, action: LocalizedStringKey = "flow_continue") {
-        header = .init(title: title, subtitle: summary, bundle: .module)
-        button = .init(title: action, bundle: .module)
-    }
+struct TouchPointRegistrationUI {
+    let header = DBHeaderModel(title: "registration_title", subtitle: "registration_summary", bundle: .module)
+    let button = DBButtonModel(title: "auth_sign_up", bundle: .module)
 }
 ```
 
-El ViewModel lo expone como `uiState`. Puede ser una propiedad `private(set)` (Welcome) o calculada a partir del estado (Onboarding).
+El ViewModel lo expone como `uiState`. Puede ser una propiedad `private(set)` (Welcome) o calculada a partir del estado (Quiz).
 
 ## Modelo de componente
 

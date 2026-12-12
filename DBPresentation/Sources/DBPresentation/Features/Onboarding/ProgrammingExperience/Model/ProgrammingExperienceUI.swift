@@ -9,7 +9,7 @@ import DBDesignSystem
 import DBDomain
 import SwiftUI
 
-struct ProgrammingExperienceUI {
+public struct ProgrammingExperienceUI {
     let cloud = DBImageModel(imageName: "ExperienceCloud", bundle: .module)
     let mascot = DBImageModel(imageName: "ExperienceMascot", bundle: .module)
     let speechBubble = Image("ExperienceBubble", bundle: .module)

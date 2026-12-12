@@ -1,6 +1,7 @@
 import DBData
 import DBDomain
 import Foundation
+import TipKit
 
 struct ApplicationConfiguration {
     let supabase: SupabaseConfiguration
@@ -40,6 +41,7 @@ struct ApplicationConfiguration {
             }
         )
         providers = [.google, .linkedin, .apple].filter { enabled.contains($0) }
+        try? Tips.configure()
     }
 
     private static func validCallback(_ url: URL) -> Bool {

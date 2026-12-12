@@ -12,7 +12,7 @@ public struct WelcomeView: View {
     
     @State private var viewModel: WelcomeViewModel
 
-    //MARK: - Init function
+    // MARK: - Initializer
     public init(viewModel: WelcomeViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
@@ -41,6 +41,7 @@ public struct WelcomeView: View {
         })
     }
     
+    // MARK: - Actions
     @ViewBuilder
     private var addSignInIfNeeded: some View {
         if viewModel.showsSignIn {
@@ -56,6 +57,7 @@ public struct WelcomeView: View {
         }
     }
 
+    // MARK: - Content
     private var welcomeContent: some View {
         VStack(alignment: .leading) {
             DBImage(model: viewModel.uiState.imageModel)
@@ -68,6 +70,7 @@ public struct WelcomeView: View {
         .padding(.horizontal, DBSpacing.space20)
     }
     
+    // MARK: - Start
     private var startButton: some View {
         DBButton(
             model: viewModel.uiState.buttonModel,
@@ -77,6 +80,7 @@ public struct WelcomeView: View {
     }
 }
 
+// MARK: - Preview
 #if DEBUG
 #Preview {
     WelcomeView(viewModel: WelcomeViewModel(router: AppRouter()))

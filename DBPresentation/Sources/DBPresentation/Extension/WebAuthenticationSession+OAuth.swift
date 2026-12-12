@@ -1,3 +1,10 @@
+//
+//  WebAuthenticationSession+OAuth.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import AuthenticationServices
 import DBDomain
 import SwiftUI

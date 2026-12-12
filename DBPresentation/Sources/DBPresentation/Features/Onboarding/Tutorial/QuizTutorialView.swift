@@ -1,50 +1,96 @@
+//
+//  QuizTutorialView.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 12/12/26.
+//
+
 import DBDesignSystem
 import SwiftUI
 
-struct QuizTutorialView: View {
-    @State var viewModel: OnboardingPageViewModel
-    
-    init(viewModel: OnboardingPageViewModel) {
+public struct QuizTutorialView: View {
+
+    @State var viewModel: QuizTutorialViewModel
+
+    // MARK: - Initializer
+    public init(viewModel: QuizTutorialViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 
-    var body: some View {
-        OnboardingPage(viewModel: viewModel) {
-            DBText(
-                model: .init(
-                    getTitleForQuizTutorial(),
-                    type: .headline, isMultiline: true, bundle: .module
-                )
-            )
-            questionBuilder()
-        } secondaryActions: {
-            DBButton(
-                model: .init(
-                    title: "tutorial_next_example",
-                    type: .tertiary,
-                    bundle: .module
-                ),
-                onAction: viewModel.advanceDemonstration
-            )
-            .disabled(viewModel.demonstrationChoice == nil)
+    // MARK: - Body
+    public var body: some View {
+        DBBackground {
+            ScrollView {
+                content
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            actions
         }
     }
-    
-    private func getTitleForQuizTutorial() -> LocalizedStringKey {
-        viewModel.demonstrationIndex == 0 ?
-            "tutorial_question_one" : "tutorial_question_two"
+
+    // MARK: - Content
+    private var content: some View {
+        let uiState = viewModel.uiState
+
+        return VStack(alignment: .leading) {
+            DBText(model: uiState.title)
+                .padding(.top, DBSpacing.space4)
+
+            DBText(model: uiState.description)
+                .padding(.top, DBSpacing.space8)
+
+            DBQuestionCard(
+                model: .init(
+                    questionTitle: .init(
+                        LocalizedStringKey(uiState.question.title),
+                        type: .title,
+                        isBold: true,
+                        textAlignment: .leading,
+                        bundle: .module
+                    ),
+                    questionDescription: .init(
+                        LocalizedStringKey(uiState.question.description),
+                        type: .title2,
+                        textAlignment: .leading,
+                        bundle: .module
+                    ),
+                    questionCode: uiState.question.code,
+                    disclaimer: uiState.disclaimer,
+                    answers: answers
+                )
+            )
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, DBSpacing.medium)
     }
-    
-    private func questionBuilder() -> some View {
-        ForEach(0..<2) { option in
-            let title: LocalizedStringKey = viewModel.demonstrationIndex == 0
-                ? (option == 0 ? "tutorial_true" : "tutorial_false")
-                : (option == 0 ? "tutorial_number" : "tutorial_text")
-            DBButtonCard(model: .init(title: title,
-                                      checkState: viewModel.demonstrationChoice == option ? .checked : .unchecked,
-                                      bundle: .module)) {
-                viewModel.selectDemonstration(option)
-            }
+
+    private var answers: [DBCheckModel] {
+        viewModel.uiState.question.options.enumerated().map { index, option in
+            DBCheckModel(
+                title: .init(LocalizedStringKey(option.text), bundle: .module),
+                state: option.isChecked ? .checked : .unchecked,
+                onChange: { _ in viewModel.selectAnswer(at: index) }
+            )
+        }
+    }
+
+    // MARK: - Actions
+    private var actions: some View {
+        DBActionBar {
+            DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+            DBButton(
+                model: .init(title: viewModel.uiState.buttonTitle, bundle: .module),
+                onAction: viewModel.finishTutorial
+            )
+            .disabled(viewModel.busy)
         }
     }
 }
+
+// MARK: - Preview
+#if DEBUG
+#Preview {
+    QuizTutorialView(viewModel: QuizTutorialViewModel(router: AppRouter()))
+}
+#endif

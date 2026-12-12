@@ -49,11 +49,13 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await model.advance(from: .welcome, to: .experience)
     await model.changeExperience(.experienced)
     #expect(model.router.current == .tutorial)
-    let tutorial = OnboardingPageViewModel(page: .quizTutorial, session: model)
-    tutorial.selectDemonstration(0)
-    tutorial.advanceDemonstration()
-    #expect(tutorial.demonstrationIndex == 1)
-    await tutorial.next()
+    let tutorial = QuizTutorialViewModel(session: model)
+    tutorial.selectAnswer(at: 1)
+    tutorial.selectAnswer(at: 2)
+    tutorial.selectAnswer(at: 9)
+    #expect(tutorial.uiState.question.options.map(\.isChecked) == [false, false, true])
+    tutorial.finishTutorial()
+    while model.router.current != .quiz { await Task.yield() }
     let quiz = QuizViewModel(session: model, generate: fixture.dependencies.onboarding.quiz)
     await quiz.load(language: "Spanish")
     #expect(quiz.total == 5)
@@ -72,15 +74,15 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await model.changeExperience(.beginner)
     #expect(model.router.path == [.programmingExperience, .howItWorks])
     #expect(model.progress.assessment == nil)
-    let guide = OnboardingPageViewModel(page: .introduction, session: model)
+    let guide = HowItWorksViewModel(session: model)
     await guide.next()
-    guide.previousIntroduction()
-    #expect(guide.introductionIndex == 0)
+    guide.previous()
+    #expect(guide.uiState.step == 0)
     await guide.next()
     await guide.next()
     await guide.next()
     #expect(model.router.current == .registration)
-    await OnboardingPageViewModel(page: .registration, session: model).next()
+    await TouchPointRegistrationViewModel(session: model).next()
     #expect(model.router.current == .signUp)
 }
 
@@ -89,8 +91,8 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     let fixture = sessionFixture()
     let model = fixture.model
     await model.restore()
-    let form = AuthenticationViewModel(mode: .signUp, session: model, useCases: fixture.dependencies.authentication,
-                                       providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
+    let form = SignUpViewModel( session: model, useCases: fixture.dependencies.authentication,
+                               providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
     form.email = "dev@example.com"
     form.password = "password"
     await form.submit()
@@ -124,8 +126,8 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     let model = fixture.model
     await model.restore()
     #expect(model.router.root == .signIn)
-    let form = AuthenticationViewModel(mode: .signIn, session: model, useCases: fixture.dependencies.authentication,
-                                       providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
+    let form = SignInViewModel(session: model, useCases: fixture.dependencies.authentication,
+                               providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
     await form.submit()
     #expect(form.message == .invalidInput)
     form.email = "dev@example.com"
@@ -247,29 +249,28 @@ struct TestQuiz: OnboardingQuizRepository {
     try render(AppConfigurationErrorView(retry: {}))
     try render(SplashView(icon: Image(systemName: "swift"), duration: .zero, onFinish: {}))
     try render(RootView(dependencies: fixture.dependencies, session: model, showsSplash: false))
-    let tutorial = OnboardingPageViewModel(page: .quizTutorial, session: model)
+    let tutorial = QuizTutorialViewModel(router: model.router)
     try render(QuizTutorialView(viewModel: tutorial))
-    tutorial.selectDemonstration(1)
-    tutorial.advanceDemonstration()
+    tutorial.selectAnswer(at: 1)
     try render(QuizTutorialView(viewModel: tutorial))
-    let intro = OnboardingPageViewModel(page: .introduction, session: model)
+    let intro = HowItWorksViewModel(session: model)
     for _ in 0..<3 {
         try render(HowItWorksView(viewModel: intro))
         await intro.next()
     }
-    try render(TouchPointRegistrationView(viewModel: .init(page: .registration, session: model)))
+    try render(TouchPointRegistrationView(viewModel: .init(session: model)))
 
-    let form = AuthenticationViewModel(mode: .signIn, session: model, useCases: fixture.dependencies.authentication,
+    let form = SignInViewModel( session: model, useCases: fixture.dependencies.authentication,
                                        providers: [.google, .linkedin, .apple], oauthURL: fixture.dependencies.callbackURLs[1])
     try render(SignInView(viewModel: form))
-    let registration = AuthenticationViewModel(mode: .signUp, session: model, useCases: fixture.dependencies.authentication,
+    let registration = SignUpViewModel(session: model, useCases: fixture.dependencies.authentication,
                                                providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
     try render(SignUpView(viewModel: registration))
     registration.email = "dev@example.com"
     registration.password = "password"
     await registration.submit()
     try render(EmailConfirmationView(viewModel: .init(session: model, resend: fixture.dependencies.authentication.resend)))
-    try render(ErrorView(viewModel: .init(message: .invalidCredentials, retry: {})))
+    try render(ErrorView(viewModel: .init(router: model.router, message: .invalidCredentials)))
     try render(MainContainerView(viewModel: .init(user: fixture.auth.session.user, session: model,
                                                  signOut: fixture.dependencies.authentication.signOut)))
     for message in FlowMessage.allCases {
@@ -339,7 +340,7 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
         viewModel.select(index < 3 ? 0 : 1)
         await viewModel.advance(expectedIndex: index)
     }
-    let resultModel = OnboardingPageViewModel(page: .result, session: model)
+    let resultModel = SeniorityAssignedViewModel(session: model)
     let result = ImageRenderer(content: SeniorityAssignedView(viewModel: resultModel)
         .frame(width: size.width, height: size.height))
     #expect(result.cgImage?.size == size)
@@ -387,9 +388,9 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     let fixture = sessionFixture(progress: progress)
     let model = fixture.model
     await model.restore()
-    let viewModel = AuthenticationViewModel(mode: .signUp, session: model, useCases: fixture.dependencies.authentication,
+    let viewModel = SignUpViewModel(session: model, useCases: fixture.dependencies.authentication,
                                             providers: [.google], oauthURL: URL(string: "missing-scheme")!)
-    await viewModel.oauth(.google) { _, _ in throw AuthenticationError.unavailable }
+    await viewModel.signIn(with: .google) { _, _ in throw AuthenticationError.unavailable }
     #expect(model.router.current == .signUp)
     #expect(model.session == nil)
     #expect(model.progress.pendingOAuthRegistration == nil)
@@ -402,9 +403,9 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     let fixture = sessionFixture()
     let model = fixture.model
     await model.restore()
-    let viewModel = AuthenticationViewModel(mode: .signIn, session: model, useCases: fixture.dependencies.authentication,
+    let viewModel = SignInViewModel(session: model, useCases: fixture.dependencies.authentication,
                                             providers: [.google], oauthURL: fixture.dependencies.callbackURLs[1])
-    await viewModel.oauth(.google) { _, _ in throw CancellationError() }
+    await viewModel.signIn(with: .google) { _, _ in throw CancellationError() }
     #expect(viewModel.message == nil)
     #expect(model.session == nil)
     #expect(!viewModel.busy)
@@ -415,9 +416,9 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     let fixture = sessionFixture()
     let model = fixture.model
     await model.restore()
-    let viewModel = AuthenticationViewModel(mode: .signIn, session: model, useCases: fixture.dependencies.authentication,
+    let viewModel = SignInViewModel(session: model, useCases: fixture.dependencies.authentication,
                                             providers: [.google], oauthURL: fixture.dependencies.callbackURLs[1])
-    await viewModel.oauth(.google) { _, returnURL in returnURL.appending(queryItems: [.init(name: "code", value: "valid")]) }
+    await viewModel.signIn(with: .google) { _, returnURL in returnURL.appending(queryItems: [.init(name: "code", value: "valid")]) }
     #expect(model.router.root == .main)
     #expect(await fixture.auth.callbacks == 1)
     #expect(!viewModel.busy)

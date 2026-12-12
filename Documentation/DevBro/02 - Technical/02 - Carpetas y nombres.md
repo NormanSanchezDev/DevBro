@@ -23,19 +23,17 @@ Los módulos usan el prefijo `DB`.
 Sources/DBPresentation/
 ├── DI/                     AppDependencies y DI/Models/<Área>UseCases
 ├── Extension/              <Tipo>+<Tema>.swift
-├── Features/<Feature>/
-│   ├── Model/              <Feature>UI y tipos propios de la feature
-│   ├── Component/          vistas compartidas solo dentro de la feature
-│   ├── <Pantalla>/         una carpeta por pantalla cuando hay varias
-│   ├── <Feature>View.swift
-│   └── <Feature>ViewModel.swift
+├── Features/<Flujo>/<Feature>/
+│   ├── Model/              <Pantalla>UI y tipos propios de la pantalla
+│   ├── <Pantalla>View.swift
+│   └── <Pantalla>ViewModel.swift
 ├── General/                pantallas ajenas a un flujo
 ├── Navigation/             AppRoute y AppRouter
 ├── Resources/              Localizable.xcstrings y Media.xcassets
 └── Root/                   RootView, AppSessionViewModel y FlowMessage
 ```
 
-Features actuales: `Authentication`, `Main`, `Onboarding`, `ProgrammingExperience`, `Splash` y `Welcome`.
+Flujos actuales: `Authentication` (con `Model/` para lo que comparten sus ViewModels) y `Onboarding`. `Main` y `Splash` son pantallas sueltas.
 
 ## DBDomain
 
@@ -87,4 +85,4 @@ Sources/DBDesignSystem/
 | Fuente de datos | `<Origen><Área>DataSource` | `SupabaseAuthenticationDataSource` |
 | Extensión | `<Tipo>+<Tema>.swift` | `Onboarding+Extensions.swift` |
 
-Un tipo principal por archivo, con el mismo nombre que el archivo. Evita que una vista y un tipo de dominio se llamen igual: el tipo local tapa al importado y rompe la compilación. Por eso el enum del onboarding se llama `OnboardingPageKind` y la vista `OnboardingPage`.
+Un tipo principal por archivo, con el mismo nombre que el archivo. Evita que una vista y un tipo de dominio se llamen igual: el tipo local tapa al importado y rompe la compilación.

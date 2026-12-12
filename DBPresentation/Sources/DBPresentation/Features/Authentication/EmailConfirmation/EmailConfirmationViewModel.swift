@@ -5,19 +5,24 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import Observation
-import Foundation
 import DBDomain
+import Foundation
+import Observation
 
 @MainActor
 @Observable
-final class EmailConfirmationViewModel {
+public final class EmailConfirmationViewModel {
+
+    public private(set) var uiState: EmailConfirmationUI = .init()
+    private(set) var message: FlowMessage?
+    let router: AppRouter
     private let session: AppSessionViewModel
     private let resend: ResendConfirmationUseCase
-    private(set) var message: FlowMessage?
 
-    init(session: AppSessionViewModel, resend: ResendConfirmationUseCase) {
+    // MARK: - Initializer
+    public init(session: AppSessionViewModel, resend: ResendConfirmationUseCase) {
         self.session = session
+        self.router = session.router
         self.resend = resend
     }
 
@@ -25,7 +30,8 @@ final class EmailConfirmationViewModel {
     var feedback: FlowMessage? { session.error ?? message }
     var email: String? { session.progress.pendingEmail }
 
-    func resendLink() async {
+    // MARK: - Actions
+    public func resendLink() async {
         guard let email, session.beginAuthentication() else { return }
         do {
             try await resend.execute(email: email)
@@ -36,10 +42,12 @@ final class EmailConfirmationViewModel {
         await session.finishAuthentication()
     }
 
-    func restart() async { await session.restartOnboarding() }
+    public func restart() async {
+        await session.restartOnboarding()
+    }
 
-    func signIn() {
-        guard !busy, session.router.current == .confirmation else { return }
-        session.router.push(.signIn)
+    public func signIn() {
+        guard !busy, router.current == .confirmation else { return }
+        router.push(.signIn)
     }
 }

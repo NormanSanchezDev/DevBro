@@ -5,5 +5,5 @@ import Testing
 @Test(arguments: ["\n", "\r\n"])
 func fencedCodeSupportsUnixAndWindowsLineEndings(newline: String) {
     let fenced = ["```swift", "let value = 1", "```"].joined(separator: newline)
-    #expect(CodeVisualizer.stripCodeFences(from: fenced) == "let value = 1")
+    #expect(DBCodeVisualizer.stripCodeFences(from: fenced) == "let value = 1")
 }

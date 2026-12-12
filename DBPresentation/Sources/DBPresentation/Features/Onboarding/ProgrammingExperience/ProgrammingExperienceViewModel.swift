@@ -10,11 +10,12 @@ import Observation
 
 @MainActor
 @Observable
-final class ProgrammingExperienceViewModel {
+public final class ProgrammingExperienceViewModel {
     private let session: AppSessionViewModel?
-    private(set) var uiState: ProgrammingExperienceUI
+    public private(set) var uiState: ProgrammingExperienceUI
 
-    init(session: AppSessionViewModel? = nil) {
+    // MARK: - Initializer
+    public init(session: AppSessionViewModel? = nil) {
         self.session = session
         uiState = ProgrammingExperienceUI(selection: session?.progress.experience)
     }
@@ -22,7 +23,8 @@ final class ProgrammingExperienceViewModel {
     var busy: Bool { session?.saving ?? false }
     var feedback: FlowMessage? { session?.error }
 
-    func select(_ experience: ProgrammingExperience) {
+    // MARK: - Actions
+    public func select(_ experience: ProgrammingExperience) {
         guard !busy else { return }
         uiState = ProgrammingExperienceUI(selection: experience)
         if let session {

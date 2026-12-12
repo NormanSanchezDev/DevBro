@@ -8,15 +8,17 @@
 import DBDesignSystem
 import SwiftUI
 
-struct ProgrammingExperienceView: View {
+public struct ProgrammingExperienceView: View {
     @Environment(\.dbTheme) private var theme
     @State private var viewModel: ProgrammingExperienceViewModel
 
-    init(viewModel: ProgrammingExperienceViewModel) {
+    // MARK: - Initializer
+    public init(viewModel: ProgrammingExperienceViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 
-    var body: some View {
+    // MARK: - Body
+    public var body: some View {
         GeometryReader { geometry in
             let contentWidth = min(geometry.size.width, ProgrammingExperienceArtwork.maximumContentWidth)
             ScrollView {
@@ -48,6 +50,7 @@ struct ProgrammingExperienceView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    // MARK: - Content
     private var choices: some View {
         VStack(alignment: .leading, spacing: DBSpacing.small) {
             let emphasis = Text(viewModel.uiState.questionEmphasis, bundle: .module)
@@ -112,9 +115,12 @@ struct ProgrammingExperienceView: View {
     }
 }
 
+// MARK: - Preview
+#if DEBUG
 #Preview {
     NavigationStack {
         ProgrammingExperienceView(viewModel: .init())
     }
     .preferredColorScheme(.dark)
 }
+#endif

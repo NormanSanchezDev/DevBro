@@ -5,26 +5,29 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import DBDesignSystem
 import DBDomain
 import Foundation
 import Observation
-import SwiftUI
 
 @MainActor
 @Observable
 public final class QuizViewModel {
-    private let session: AppSessionViewModel
-    private let generate: GenerateOnboardingQuizUseCase
+
     public private(set) var loading = false
     public private(set) var error: FlowMessage?
     public private(set) var selection: Int?
+    let router: AppRouter
+    private let session: AppSessionViewModel
+    private let generate: GenerateOnboardingQuizUseCase
 
-    init(session: AppSessionViewModel, generate: GenerateOnboardingQuizUseCase) {
+    // MARK: - Initializer
+    public init(session: AppSessionViewModel, generate: GenerateOnboardingQuizUseCase) {
         self.session = session
+        self.router = session.router
         self.generate = generate
     }
 
+    public var uiState: QuizUI { .init(question: question) }
     var busy: Bool { loading || session.saving }
     var feedback: FlowMessage? { error ?? session.error }
     var index: Int { session.progress.assessment?.answers.count ?? 0 }
@@ -35,16 +38,10 @@ public final class QuizViewModel {
         return assessment.questions[index]
     }
 
-    var header: DBHeaderModel {
-        if let question {
-            return .init(title: LocalizedStringKey(question.title), subtitle: LocalizedStringKey(question.description), bundle: .module)
-        }
-        return .init(title: "quiz_title", subtitle: "quiz_summary", bundle: .module)
-    }
-
-    func load(language: String) async {
-        guard !busy, session.router.current == .quiz, session.progress.assessment == nil else {
-            if session.progress.assessment?.level != nil && session.router.current == .quiz {
+    // MARK: - Actions
+    public func load(language: String) async {
+        guard !busy, router.current == .quiz, session.progress.assessment == nil else {
+            if session.progress.assessment?.level != nil && router.current == .quiz {
                 await session.advance(from: .quiz, to: .result)
             }
             return
@@ -55,7 +52,7 @@ public final class QuizViewModel {
         do {
             let assessment = try await generate.execute(language: language)
             try Task.checkCancellation()
-            guard session.router.current == .quiz else { return }
+            guard router.current == .quiz else { return }
             var updated = session.progress
             updated.assessment = assessment
             _ = await session.save(updated)
@@ -67,13 +64,13 @@ public final class QuizViewModel {
         }
     }
 
-    func select(_ option: Int) {
+    public func select(_ option: Int) {
         guard !busy, question?.options.indices.contains(option) == true else { return }
         selection = option
     }
 
-    func advance(expectedIndex: Int) async {
-        guard !busy, index == expectedIndex, session.router.current == .quiz,
+    public func advance(expectedIndex: Int) async {
+        guard !busy, index == expectedIndex, router.current == .quiz,
               let selection, var assessment = session.progress.assessment else { return }
         assessment.answer(selection, at: index)
         if assessment.level != nil {

@@ -74,23 +74,25 @@ public struct RootView: View {
         case .programmingExperience:
             ProgrammingExperienceView(viewModel: .init(session: session))
         case .tutorial:
-            QuizTutorialView(viewModel: .init(page: .quizTutorial, session: session))
+            QuizTutorialView(viewModel: .init(session: session))
         case .quiz:
             QuizView(viewModel: .init(session: session, generate: dependencies.onboarding.quiz))
         case .seniorityAssigned:
-            SeniorityAssignedView(viewModel: .init(page: .result, session: session))
+            SeniorityAssignedView(viewModel: .init(session: session))
         case .howItWorks:
-            HowItWorksView(viewModel: .init(page: .introduction, session: session))
+            HowItWorksView(viewModel: .init(session: session))
         case .registration:
-            TouchPointRegistrationView(viewModel: .init(page: .registration, session: session))
+            TouchPointRegistrationView(viewModel: .init(session: session))
         case .signIn:
-            SignInView(viewModel: authenticationModel(.signIn))
+            SignInView(viewModel: .init(session: session, useCases: dependencies.authentication,
+                                       providers: dependencies.providers, oauthURL: dependencies.callbackURLs[1]))
         case .signUp:
-            SignUpView(viewModel: authenticationModel(.signUp))
+            SignUpView(viewModel: .init(session: session, useCases: dependencies.authentication,
+                                       providers: dependencies.providers, oauthURL: dependencies.callbackURLs[1]))
         case .confirmation:
             EmailConfirmationView(viewModel: .init(session: session, resend: dependencies.authentication.resend))
         case .authenticationError:
-            ErrorView(viewModel: .init(message: session.signInError, retry: { router.pop() }))
+            ErrorView(viewModel: .init(router: router, message: session.signInError))
         case .main:
             if let user = session.session?.user {
                 MainContainerView(viewModel: .init(user: user, session: session, signOut: dependencies.authentication.signOut))
@@ -99,10 +101,5 @@ public struct RootView: View {
         case .chat:
             EmptyView()
         }
-    }
-
-    private func authenticationModel(_ mode: AuthMode) -> AuthenticationViewModel {
-        .init(mode: mode, session: session, useCases: dependencies.authentication,
-              providers: dependencies.providers, oauthURL: dependencies.callbackURLs[1])
     }
 }

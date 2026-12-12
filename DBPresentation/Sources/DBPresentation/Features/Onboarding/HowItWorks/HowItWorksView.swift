@@ -5,38 +5,66 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import SwiftUI
 import DBDesignSystem
+import SwiftUI
 
-struct HowItWorksView: View {
+public struct HowItWorksView: View {
+
+    @State var viewModel: HowItWorksViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State var viewModel: OnboardingPageViewModel
 
-    var body: some View {
-        OnboardingPage(viewModel: viewModel) {
-            let index = viewModel.introductionIndex
-            ProgressView(value: Double(index + 1), total: 3) {
-                Text("intro_progress_count \(index + 1)", bundle: .module)
+    // MARK: - Initializer
+    public init(viewModel: HowItWorksViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
+    // MARK: - Body
+    public var body: some View {
+        DBFlowPage(header: viewModel.uiState.header) {
+            content
+        } actions: {
+            actions
+        }
+    }
+
+    // MARK: - Content
+    @ViewBuilder
+    private var content: some View {
+        let uiState = viewModel.uiState
+        ProgressView(value: Double(uiState.step + 1), total: Double(HowItWorksUI.stepCount)) {
+            Text("intro_progress_count \(uiState.step + 1)", bundle: .module)
+        }
+        Group {
+            if let code = uiState.code {
+                DBCodeVisualizer(code: code)
+                    .frame(minHeight: DBSize.size105)
             }
-            Group {
-                switch index {
-                case 0:
-                    CodeVisualizer(code: "let completed = 2\nlet goal = 3\nlet remaining = goal - completed")
-                        .frame(minHeight: DBSize.size105)
-                case 1:
-                    DBText(model: .init("intro_progress_example", isMultiline: true, bundle: .module))
-                default:
-                    DBText(model: .init("intro_explore_example", isMultiline: true, bundle: .module))
-                }
+            if let example = uiState.example {
+                DBText(model: example)
             }
-            .id(index)
-            .transition(.opacity)
-            .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: index)
-        } secondaryActions: {
-            if viewModel.introductionIndex > 0 {
-                DBButton(model: .init(title: "flow_previous", type: .tertiary, bundle: .module),
-                         onAction: viewModel.previousIntroduction)
-            }
+        }
+        .id(uiState.step)
+        .transition(.opacity)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: uiState.step)
+    }
+
+    // MARK: - Actions
+    @ViewBuilder
+    private var actions: some View {
+        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+        DBButton(model: viewModel.uiState.continueButton) {
+            Task { await viewModel.next() }
+        }
+        .disabled(viewModel.busy)
+        if !viewModel.uiState.isFirstStep {
+            DBButton(model: viewModel.uiState.previousButton, onAction: viewModel.previous)
         }
     }
 }
+
+// MARK: - Preview
+#if DEBUG
+#Preview {
+    HowItWorksView(viewModel: HowItWorksViewModel(session: .preview()))
+}
+#endif

@@ -5,9 +5,23 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import Foundation
+import Observation
 
-struct ErrorViewModel {
-    let message: FlowMessage
-    let retry: @MainActor () -> Void
+@MainActor
+@Observable
+public final class ErrorViewModel {
+
+    public private(set) var uiState: ErrorUI
+    let router: AppRouter
+
+    // MARK: - Initializer
+    public init(router: AppRouter, message: FlowMessage) {
+        self.router = router
+        self.uiState = .init(message: message)
+    }
+
+    // MARK: - Actions
+    public func retry() {
+        router.pop()
+    }
 }

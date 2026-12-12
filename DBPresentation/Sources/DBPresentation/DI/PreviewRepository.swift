@@ -1,0 +1,64 @@
+//
+//  PreviewRepository.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 12/12/26.
+//
+
+#if DEBUG
+import DBDomain
+import SwiftUI
+
+/// An in-memory repository that only feeds SwiftUI previews.
+struct PreviewRepository: AuthenticationRepository, OnboardingRepository, OnboardingQuizRepository {
+
+    // MARK: - Authentication
+    func signIn(email: String, password: String) async throws -> AuthSession { throw AuthenticationError.unavailable }
+    func signUp(email: String, password: String) async throws -> SignUpResult { throw AuthenticationError.unavailable }
+    func signInWithApple(idToken: String, nonce: String) async throws -> AuthSession { throw AuthenticationError.unavailable }
+    func resendConfirmation(email: String) async throws {}
+    func beginOAuth(_ provider: AuthProvider) async throws -> URL { throw AuthenticationError.unavailable }
+    func completeCallback(_ url: URL) async throws -> AuthSession { throw AuthenticationError.unavailable }
+    func signOut() async throws {}
+    func getCurrentSession() async throws -> AuthSession? { nil }
+    func observeAuthState() -> AsyncStream<AuthState> { AsyncStream { $0.finish() } }
+
+    // MARK: - Onboarding
+    func load() async throws -> OnboardingProgress { .init() }
+    func save(_ progress: OnboardingProgress) async throws {}
+    func generate(language: String) async throws -> [AssessmentQuestion] { [] }
+}
+
+extension AppDependencies {
+    static var preview: AppDependencies {
+        let repository = PreviewRepository()
+        return .init(
+            splashIcon: Image(systemName: "swift"),
+            authentication: .init(
+                signIn: .init(repository: repository),
+                signUp: .init(repository: repository),
+                provider: .init(repository: repository),
+                resend: .init(repository: repository),
+                current: .init(repository: repository),
+                observe: .init(repository: repository),
+                signOut: .init(repository: repository)
+            ),
+            onboarding: .init(
+                load: .init(repository: repository),
+                save: .init(repository: repository),
+                complete: .init(repository: repository),
+                quiz: .init(repository: repository)
+            ),
+            providers: [.google, .apple],
+            confirmationURL: URL(filePath: "/preview/confirm"),
+            oauthURL: URL(filePath: "/preview/oauth")
+        )
+    }
+}
+
+extension AppSessionViewModel {
+    static func preview(root: AppRoute = .welcome) -> AppSessionViewModel {
+        .init(router: AppRouter(root: root), dependencies: .preview)
+    }
+}
+#endif

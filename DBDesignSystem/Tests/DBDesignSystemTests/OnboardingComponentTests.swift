@@ -43,7 +43,7 @@ func lessonExampleRendersSyntaxAndFallbackImages(scheme: ColorScheme) throws {
             DBImage(model: .init(systemImage: "swift", accessibilityLabel: "Swift"))
             DBImage(model: .init(placeholder: Image(systemName: "questionmark.circle"),
                                  action: {}, accessibilityActionLabel: "Show example"), contentMode: .fill)
-            CodeVisualizer(code: code).frame(height: 210)
+            DBCodeVisualizer(code: code).frame(height: 210)
         }
         .padding()
     }
@@ -51,7 +51,7 @@ func lessonExampleRendersSyntaxAndFallbackImages(scheme: ColorScheme) throws {
         .environment(\.colorScheme, scheme)
         .frame(width: 320, height: 400)).cgImage)
     #expect(image.size == CGSize(width: 320, height: 400))
-    #expect(CodeVisualizer.stripCodeFences(from: code).contains("struct Lesson: View"))
+    #expect(DBCodeVisualizer.stripCodeFences(from: code).contains("struct Lesson: View"))
 }
 
 @MainActor

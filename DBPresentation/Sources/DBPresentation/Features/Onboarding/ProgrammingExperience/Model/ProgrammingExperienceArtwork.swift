@@ -1,3 +1,10 @@
+//
+//  ProgrammingExperienceArtwork.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import SwiftUI
 
 /// Figma coordinates of the illustration on the programming experience screen.

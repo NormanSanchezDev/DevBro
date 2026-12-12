@@ -5,15 +5,40 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
+import DBDesignSystem
 import SwiftUI
 
-struct TouchPointRegistrationView: View {
-    @State var viewModel: OnboardingPageViewModel
-    
-    init(viewModel: OnboardingPageViewModel) {
+public struct TouchPointRegistrationView: View {
+
+    @State var viewModel: TouchPointRegistrationViewModel
+
+    // MARK: - Initializer
+    public init(viewModel: TouchPointRegistrationViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
-    var body: some View {
-        OnboardingPage(viewModel: viewModel) {}
+
+    // MARK: - Body
+    public var body: some View {
+        DBFlowPage(header: viewModel.uiState.header) {
+        } actions: {
+            actions
+        }
+    }
+
+    // MARK: - Actions
+    @ViewBuilder
+    private var actions: some View {
+        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+        DBButton(model: viewModel.uiState.button) {
+            Task { await viewModel.next() }
+        }
+        .disabled(viewModel.busy)
     }
 }
+
+// MARK: - Preview
+#if DEBUG
+#Preview {
+    TouchPointRegistrationView(viewModel: TouchPointRegistrationViewModel(session: .preview()))
+}
+#endif

@@ -788,6 +788,9 @@
         }
       }
     },
+    "Key" : {
+      "extractionState" : "manual"
+    },
     "level_applied" : {
       "localizations" : {
         "en" : {
@@ -964,6 +967,134 @@
         }
       }
     },
+    "quiz.answer.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Function is an object that you can use on different scenarios."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una función es un `Objeto` que puedes usar en diferentes escenarios."
+          }
+        }
+      }
+    },
+    "quiz.answer.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Function is a type of control."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una función es un tipo de control de flujos."
+          }
+        }
+      }
+    },
+    "quiz.answer.3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Function should be `actions` from your `Object`."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una función debe hacer `acciones` del `Objeto`."
+          }
+        }
+      }
+    },
+    "quiz.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the next screens you can see some this example to answer quiz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En las siguientes pantallas verás algo como:"
+          }
+        }
+      }
+    },
+    "quiz.disclaimer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects the correct answer from below:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona la respuesta correcta:"
+          }
+        }
+      }
+    },
+    "quiz.question.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember the structure:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuerda, esta es la estructura:"
+          }
+        }
+      }
+    },
+    "quiz.question.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is the meaning of `function` in programing context?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuál es el significado de `función` en el contexto de programación?"
+          }
+        }
+      }
+    },
+    "quiz.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutorial Quiz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutorial de la prueba tecnica"
+          }
+        }
+      }
+    },
     "registration_summary" : {
       "localizations" : {
         "en" : {
@@ -997,6 +1128,7 @@
       }
     },
     "tutorial_false" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1013,6 +1145,7 @@
       }
     },
     "tutorial_next_example" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1029,6 +1162,7 @@
       }
     },
     "tutorial_number" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1045,6 +1179,7 @@
       }
     },
     "tutorial_question_one" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1061,6 +1196,7 @@
       }
     },
     "tutorial_question_two" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1077,6 +1213,7 @@
       }
     },
     "tutorial_start" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1093,6 +1230,7 @@
       }
     },
     "tutorial_summary" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1109,6 +1247,7 @@
       }
     },
     "tutorial_text" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1125,6 +1264,7 @@
       }
     },
     "tutorial_title" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1141,6 +1281,7 @@
       }
     },
     "tutorial_true" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1152,23 +1293,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verdadero"
-          }
-        }
-      }
-    },
-    "welcome_button_get_started" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get started"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar"
           }
         }
       }
@@ -1203,6 +1327,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprende Swift y a crear apps para iOS."
+          }
+        }
+      }
+    },
+    "welcome.button.get_started" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get started"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
           }
         }
       }
