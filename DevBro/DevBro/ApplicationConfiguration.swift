@@ -6,10 +6,14 @@ struct ApplicationConfiguration {
     let supabase: SupabaseConfiguration
     let providers: [AuthProvider]
 
-    init?(bundle: Bundle = .main, environment: [String: String] = ProcessInfo.processInfo.environment) {
+    init?(
+        bundle: Bundle = .main,
+        environment: [String: String] = ProcessInfo.processInfo.environment
+    ) {
         func value(_ key: String) -> String? {
             let entry = (environment[key] ?? bundle.object(forInfoDictionaryKey: key) as? String)?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
+            
             guard let entry, !entry.isEmpty, !entry.hasPrefix("$(") else { return nil }
             return entry
         }
@@ -20,9 +24,19 @@ struct ApplicationConfiguration {
               let confirmation = value("DEVBRO_CONFIRMATION_URL").flatMap(URL.init(string:)),
               let oauth = value("DEVBRO_OAUTH_URL").flatMap(URL.init(string:)),
               Self.validCallback(confirmation), Self.validCallback(oauth), confirmation != oauth else { return nil }
-        supabase = .init(projectURL: project, publishableKey: key, confirmationURL: confirmation, oauthURL: oauth)
+        
+        supabase = .init(
+            projectURL: project,
+            publishableKey: key,
+            confirmationURL: confirmation,
+            oauthURL: oauth
+        )
         let configured = value("DEVBRO_AUTH_PROVIDERS")?.split(separator: ",") ?? []
-        let enabled = Set(configured.compactMap { AuthProvider(rawValue: $0.trimmingCharacters(in: .whitespaces)) })
+        let enabled = Set(
+            configured.compactMap {
+                AuthProvider(rawValue: $0.trimmingCharacters(in: .whitespaces))
+            }
+        )
         providers = [.google, .linkedin, .apple].filter { enabled.contains($0) }
     }
 

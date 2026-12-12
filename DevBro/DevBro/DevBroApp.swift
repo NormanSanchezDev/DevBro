@@ -22,35 +22,80 @@ struct DevBroApp: App {
         }
     }
 
-    static func assemble(configuration: ApplicationConfiguration? = ApplicationConfiguration()) -> AppDependencies? {
+    static func assemble(
+        configuration: ApplicationConfiguration? = ApplicationConfiguration()
+    ) -> AppDependencies? {
         guard let configuration,
-              let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+              let support = FileManager.default.urls(
+                for: .applicationSupportDirectory, in: .userDomainMask
+              ).first else {
             return nil
         }
-        var progressFile = support.appending(path: "DevBro/onboarding.json")
+        var progressFile = support.appending(
+            path: GlobalConstants.progressFilePath
+        )
         #if DEBUG
-        if let id = ProcessInfo.processInfo.environment["DEVBRO_UI_TEST_RUN"].flatMap(UUID.init(uuidString:)) {
-            progressFile = FileManager.default.temporaryDirectory.appending(path: "DevBro/UI-tests/\(id).json")
-        }
+        if let id = ProcessInfo.processInfo
+            .environment[GlobalConstants.environmentVariableUITestRun]
+            .flatMap(UUID.init(uuidString:)
+            ) {
+                progressFile = FileManager.default.temporaryDirectory.appending(
+                    path: GlobalConstants.getTemporaryPath(id)
+                )
+            }
         #endif
-        let client = SupabaseClientProvider.makeClient(configuration: configuration.supabase)
-        let authentication = AuthenticationRepositoryImpl(source: SupabaseAuthenticationDataSource(
-            client: client, configuration: configuration.supabase
-        ))
-        let progress = OnboardingRepositoryImpl(source: OnboardingFileDataSource(
-            file: progressFile
-        ))
-        let quiz = BroIntelligenceQuizRepository(core: BroIntelligenceCore())
+        let client = SupabaseClientProvider.makeClient(
+            configuration: configuration.supabase
+        )
+        
+        let authentication = AuthenticationRepositoryImpl(
+            source: SupabaseAuthenticationDataSource(
+                client: client,
+                configuration: configuration.supabase
+            )
+        )
+        let progress = OnboardingRepositoryImpl(
+            source: OnboardingFileDataSource(
+                file: progressFile
+            )
+        )
+        let quiz = BroIntelligenceQuizRepository(
+            core: BroIntelligenceCore()
+        )
         return AppDependencies(
-            splashIcon: Image("AppIcon", bundle: .main),
+            splashIcon:
+                Image("BroImage", bundle: .main)
+                .resizable()
+            ,
             authentication: .init(
-                signIn: .init(repository: authentication), signUp: .init(repository: authentication),
-                provider: .init(repository: authentication), resend: .init(repository: authentication),
-                current: .init(repository: authentication), observe: .init(repository: authentication),
-                signOut: .init(repository: authentication)
+                signIn: .init(
+                    repository: authentication
+                ),
+                signUp: .init(
+                    repository: authentication
+                ),
+                provider: .init(
+                    repository: authentication
+                ),
+                resend: .init(
+                    repository: authentication
+                ),
+                current: .init(
+                    repository: authentication
+                ),
+                observe: .init(
+                    repository: authentication
+                ),
+                signOut: .init(
+                    repository: authentication
+                )
             ),
-            onboarding: .init(load: .init(repository: progress), save: .init(repository: progress),
-                              complete: .init(repository: progress), quiz: .init(repository: quiz)),
+            onboarding: .init(
+                load: .init(repository: progress),
+                save: .init(repository: progress),
+                complete: .init(repository: progress),
+                quiz: .init(repository: quiz)
+            ),
             providers: configuration.providers,
             confirmationURL: configuration.supabase.confirmationURL,
             oauthURL: configuration.supabase.oauthURL
