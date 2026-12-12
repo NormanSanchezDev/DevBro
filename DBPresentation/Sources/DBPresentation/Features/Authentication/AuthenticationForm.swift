@@ -15,12 +15,12 @@ public struct AuthenticationForm: View {
     public var body: some View {
         @Bindable var model = viewModel
         let registering = model.mode == .signUp
-        FlowPage(header: .init(title: registering ? "auth_sign_up" : "auth_sign_in",
+        DBFlowPage(header: .init(title: registering ? "auth_sign_up" : "auth_sign_in",
                                subtitle: registering ? "auth_sign_up_summary" : "auth_sign_in_summary", bundle: .module)) {
             DBInput(model: .init(title: "auth_email", kind: .email, bundle: .module), value: $model.email)
             DBInput(model: .init(title: "auth_password", kind: registering ? .newPassword : .password, bundle: .module),
                     value: $model.password)
-            FlowFeedback(message: model.message ?? model.callbackMessage, busy: model.busy)
+            DBFlowFeedback(model: .init(message: model.message ?? model.callbackMessage, busy: model.busy))
             DBButton(model: .init(title: registering ? "auth_sign_up" : "auth_sign_in", bundle: .module)) {
                 perform { await model.submit() }
             }

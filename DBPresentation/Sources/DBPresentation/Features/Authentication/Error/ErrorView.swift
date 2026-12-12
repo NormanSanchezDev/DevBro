@@ -12,7 +12,7 @@ struct ErrorView: View {
     let viewModel: ErrorViewModel
 
     var body: some View {
-        FlowPage(
+        DBFlowPage(
             header: .init(
                 title: "auth_error_title",
                 subtitle: viewModel.message.text,

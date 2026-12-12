@@ -2,7 +2,6 @@
 /// CompleteOnboardingUseCase.swift
 
 import Foundation
-import DBShared
 
 public struct CompleteOnboardingUseCase: Sendable {
     private let repository: any OnboardingRepository

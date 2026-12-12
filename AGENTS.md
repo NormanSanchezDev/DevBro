@@ -14,7 +14,8 @@ DevBro es una app iOS para que las personas que desarrollan software aprendan y 
 - Toma Welcome como referencia para pantallas nuevas en `DBPresentation/Features/<Feature>/`. Empieza con `Model/<Feature>UI.swift`, `<Feature>View.swift` y `<Feature>ViewModel.swift`. El modelo de pantalla compone modelos de componentes, la vista renderiza y delega eventos y el ViewModel coordina estado y acciones.
 - Pasa el `AppRouter` de `RootView` al ViewModel que requiere navegación. Registra los destinos en `AppRoute` y en el mapeo de `RootView`.
 - Declara los componentes de UI en `DBDesignSystem`. `DBPresentation` compone pantallas con esos componentes y recibe sus modelos desde el `uiState` del ViewModel. Cada componente tiene un archivo `DB<Nombre>.swift` para su vista y una carpeta `Model/` con su modelo tipado, variantes, estados y demás tipos propios. Usa el tema semántico y sus roles de color por apariencia.
-- Mantén las entidades, casos de uso y contratos de repositorio en `DBDomain` cuando una feature los necesite. Coloca las implementaciones y fuentes de datos en `DBData`. Hoy ambos paquetes son esqueletos y Welcome funciona con modelos de presentación.
+- Mantén las entidades, errores, casos de uso y contratos de repositorio en `DBDomain`. Coloca las implementaciones y fuentes de datos en `DBData`. `DBShared` no lleva entidades, texto ni UI.
+- La documentación técnica vigente está en [Documentation/DevBro/02 - Technical](Documentation/DevBro/02%20-%20Technical). Actualízala cuando cambie una convención.
 - Usa la fachada `BroIntelligenceCore` para integrar inteligencia. Conserva en `DBCore` el análisis, las rutas de inteligencia, la selección de capacidades y las sesiones.
 - Aplica las Human Interface Guidelines de Apple en cambios de UI. Valida la interacción y accesibilidad en el contexto real de la pantalla. [Skill de diseño](.agents/skills/devbro-design-skill/SKILL.md)
 - Los cambios de código Swift requieren pruebas unitarias con al menos **80 % de cobertura de líneas por cada target de producción modificado**. Usa Swift Testing para pruebas nuevas y verifica la cobertura con Xcode. [Criterio de cobertura](.agents/SWIFT.md#cobertura-unitaria-obligatoria)
@@ -40,7 +41,7 @@ Aplica este flujo al trabajo de desarrollo. La arquitectura de ejecución de la 
 | --- | --- | --- |
 | Revisión de código, arquitectura o DesignSystem | Referencia del área afectada | [devbro-code-review](.agents/skills/devbro-code-review/SKILL.md) |
 | Bug, solicitud de cambio o refactor acotado | [SWIFT.md](.agents/SWIFT.md) cuando cambie Swift | [devbro-scoped-change](.agents/skills/devbro-scoped-change/SKILL.md) |
-| Plan de feature, historia de usuario o diseño técnico | [Vault de producto](Dumentation/DevBro) | [devbro-feature-planning](.agents/skills/devbro-feature-planning/SKILL.md) |
+| Plan de feature, historia de usuario o diseño técnico | [Vault de producto](Documentation/DevBro) | [devbro-feature-planning](.agents/skills/devbro-feature-planning/SKILL.md) |
 | Implementación de una feature aprobada | Plan aprobado y guías de los módulos afectados | [devbro-implement-feature](.agents/skills/devbro-implement-feature/SKILL.md) |
 | Estructura, dependencias, pantalla nueva o límites de capas | [ARCHITECTURE.md](.agents/ARCHITECTURE.md) | [devbro-architecture-skill](.agents/skills/devbro-architecture-skill/SKILL.md) |
 | Rutas, pila, raíz, splash o composición de destinos | [NAVIGATION.md](.agents/NAVIGATION.md) | [devbro-navigation-skill](.agents/skills/devbro-navigation-skill/SKILL.md) |

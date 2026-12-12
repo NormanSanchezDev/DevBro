@@ -58,7 +58,7 @@ struct ProgrammingExperienceView: View {
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            FlowFeedback(message: viewModel.feedback, busy: viewModel.busy)
+            DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
             ForEach(viewModel.uiState.options) { option in
                 DBButtonCard(model: option.card) {
                     viewModel.select(option.experience)

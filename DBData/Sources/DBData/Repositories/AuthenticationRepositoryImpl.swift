@@ -7,7 +7,6 @@
 
 import Foundation
 import DBDomain
-import DBShared
 import Supabase
 
 public struct AuthenticationRepositoryImpl: AuthenticationRepository {

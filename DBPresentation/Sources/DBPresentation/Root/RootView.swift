@@ -7,7 +7,6 @@
 
 import DBDesignSystem
 import SwiftUI
-import DBShared
 
 public struct RootView: View {
     @State private var router: AppRouter
@@ -35,7 +34,7 @@ public struct RootView: View {
                         ProgressView { Text("flow_loading", bundle: .module) }
                     }
                 case .failed:
-                    FlowPage(header: .init(title: "flow_startup_title", subtitle: "flow_unavailable", bundle: .module)) {
+                    DBFlowPage(header: .init(title: "flow_startup_title", subtitle: "flow_unavailable", bundle: .module)) {
                         DBButton(model: .init(title: "flow_retry", bundle: .module)) {
                             Task { await session.restore() }
                         }

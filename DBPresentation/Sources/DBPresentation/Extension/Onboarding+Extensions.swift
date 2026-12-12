@@ -5,7 +5,7 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import DBShared
+import DBDomain
 
 public extension OnboardingStep {
     var route: AppRoute {

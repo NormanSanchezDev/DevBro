@@ -7,7 +7,6 @@
 
 import Foundation
 import DBDomain
-import DBShared
 
 public struct OnboardingRepositoryImpl: OnboardingRepository {
     private struct Snapshot: Codable {

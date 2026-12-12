@@ -7,7 +7,6 @@
 
 import DBDomain
 import Observation
-import DBShared
 
 @MainActor
 @Observable

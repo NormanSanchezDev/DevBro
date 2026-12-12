@@ -24,6 +24,7 @@ DBData/
 DBDomain/
 ├── Sources/DBDomain/
 └── Tests/DBDomainTests/
+DBShared/                      # Reservado: utilidades sin frameworks para 2+ módulos
 DBDesignSystem/
 ├── Sources/DBDesignSystem/
 │   ├── Components/
@@ -36,19 +37,23 @@ DBPresentation/
 │   ├── DI/
 │   ├── Extension/
 │   ├── Features/
+│   │   ├── Authentication/
+│   │   ├── Main/
+│   │   ├── Onboarding/
+│   │   ├── ProgrammingExperience/
 │   │   ├── Splash/
 │   │   └── Welcome/
 │   ├── Navigation/
 │   ├── Resources/
 │   └── Root/
 └── Tests/DBPresentationTests/
-Dumentation/DevBro/            # Vault de Obsidian y notas de producto
+Documentation/DevBro/          # Vault de Obsidian: producto y documentación técnica
 graphify-out/                  # Grafo y artefactos locales ignorados por Git
 .agents/                       # Guías técnicas y skills del repositorio
 README.md
 ```
 
-Cada paquete tiene su propio `Package.swift`, un target de biblioteca y un target de pruebas. Los manifiestos usan Swift Tools 6.4, iOS 27 y `ApproachableConcurrency`. Abre el workspace para trabajar con la app y los paquetes juntos. La carpeta del vault se llama literalmente `Dumentation`. [Workspace](../DevBro.xcworkspace/contents.xcworkspacedata) · [Proyecto de la app](../DevBro/DevBro.xcodeproj/project.xcproj)
+Cada paquete tiene su propio `Package.swift`, un target de biblioteca y un target de pruebas. Los manifiestos usan Swift Tools 6.4, iOS 27 y `ApproachableConcurrency`. Abre el workspace para trabajar con la app y los paquetes juntos. La documentación técnica detallada está en `Documentation/DevBro/02 - Technical`. [Workspace](../DevBro.xcworkspace/contents.xcworkspacedata) · [Proyecto de la app](../DevBro/DevBro.xcodeproj/project.xcproj)
 
 ## Dependencias y responsabilidades
 
@@ -60,6 +65,7 @@ Cada paquete tiene su propio `Package.swift`, un target de biblioteca y un targe
 | [DBCore](../DBCore/Package.swift) | Fachada de inteligencia, perfiles, rutas de ejecución, catálogo y sesiones con Foundation Models. | Ninguna |
 | [DBDomain](../DBDomain/Package.swift) | Entidades, contratos, casos de uso y reglas de autenticación y onboarding. | Ninguna |
 | [DBData](../DBData/Package.swift) | Repositorios, integración con Supabase, persistencia local y adaptador del quiz. | `DBDomain`, `DBCore`, Supabase |
+| [DBShared](../DBShared/Package.swift) | Utilidades sin frameworks que usen dos o más módulos. Hoy vacío y sin dependientes. | Ninguna |
 
 La app construye el cliente de Supabase y BroIntelligence una vez por grafo. Inyecta las fuentes en sus repositorios y los repositorios en los casos de uso de `AppDependencies`. Presentation obtiene el quiz mediante el contrato de Domain y `DBData` llama a Core.
 

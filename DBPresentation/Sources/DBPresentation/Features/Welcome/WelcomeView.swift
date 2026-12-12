@@ -27,7 +27,7 @@ public struct WelcomeView: View {
             
         }.safeAreaInset(edge: .bottom, content: {
             VStack(spacing: DBSpacing.space8) {
-                FlowFeedback(message: viewModel.feedback, busy: viewModel.busy)
+                DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
                 DBButton(model: viewModel.uiState.buttonModel, onAction: viewModel.start)
                     .disabled(viewModel.busy)
                 if viewModel.showsSignIn {

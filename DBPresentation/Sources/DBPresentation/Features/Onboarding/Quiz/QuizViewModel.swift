@@ -10,7 +10,6 @@ import DBDomain
 import Foundation
 import Observation
 import SwiftUI
-import DBShared
 
 @MainActor
 @Observable

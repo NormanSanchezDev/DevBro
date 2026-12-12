@@ -2,30 +2,18 @@ import DBDesignSystem
 import DBDomain
 import Observation
 import SwiftUI
-import DBShared
-
-struct OnboardingPageUI {
-    let header: DBHeaderModel
-    let button: DBButtonModel
-
-    init(title: LocalizedStringKey, summary: LocalizedStringKey, action: LocalizedStringKey = "flow_continue") {
-        header = .init(title: title, subtitle: summary, bundle: .module)
-        button = .init(title: action, bundle: .module)
-    }
-}
 
 @MainActor
 @Observable
 final class OnboardingPageViewModel {
-    enum Page { case quizTutorial, result, introduction, registration }
 
-    let page: Page
+    let page: OnboardingPageKind
     private let session: AppSessionViewModel
     private(set) var demonstrationChoice: Int?
     private(set) var demonstrationIndex = 0
     private(set) var introductionIndex = 0
 
-    init(page: Page, session: AppSessionViewModel) {
+    init(page: OnboardingPageKind, session: AppSessionViewModel) {
         self.page = page
         self.session = session
     }

@@ -1,3 +1,4 @@
+import DBDesignSystem
 import DBDomain
 import Foundation
 import SwiftUI
@@ -271,10 +272,15 @@ struct TestQuiz: OnboardingQuizRepository {
     try render(ErrorView(viewModel: .init(message: .invalidCredentials, retry: {})))
     try render(MainContainerView(viewModel: .init(user: fixture.auth.session.user, session: model,
                                                  signOut: fixture.dependencies.authentication.signOut)))
-    for message: FlowMessage in [.saveFailed, .linkFailed, .invalidInput, .invalidCredentials, .emailUnconfirmed,
-                                 .unavailable, .quizFailed, .deviceUnsupported, .intelligenceDisabled, .modelPreparing, .emailSent] {
-        try render(FlowFeedback(message: message, busy: true))
+    for message in FlowMessage.allCases {
+        try render(DBFlowFeedback(model: .init(message: message, busy: true)))
     }
+}
+
+@Test(arguments: FlowMessage.allCases)
+func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
+    let localized = String(localized: String.LocalizationValue(message.key), bundle: .module)
+    #expect(localized != message.key)
 }
 
 @MainActor

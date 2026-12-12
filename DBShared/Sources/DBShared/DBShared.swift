@@ -1,5 +1,2 @@
-// The Swift Programming Language
-// https://docs.swift.org/swift-book
-public func hello() {
-    print("Hello, world!")
-}
+/// Reserved for framework-free utilities that two or more modules need.
+public enum DBShared {}

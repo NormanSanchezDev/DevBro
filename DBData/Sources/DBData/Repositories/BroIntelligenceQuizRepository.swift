@@ -7,7 +7,6 @@
 
 import DBCore
 import DBDomain
-import DBShared
 
 public struct BroIntelligenceQuizRepository: OnboardingQuizRepository {
     private let core: BroIntelligenceCore

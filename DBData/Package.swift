@@ -18,7 +18,6 @@ let package = Package(
     dependencies: [
         .package(name: "DBDomain", path: "../DBDomain"),
         .package(name: "DBCore", path: "../DBCore"),
-        .package(name: "DBShared", path: "../DBShared"),
         .package(url: "https://github.com/supabase/supabase-swift.git", exact: "2.55.7")
     ],
     targets: [
@@ -30,7 +29,6 @@ let package = Package(
                 .product(name: "DBDomain", package: "DBDomain"),
                 .product(name: "DBCore", package: "DBCore"),
                 .product(name: "Supabase", package: "supabase-swift"),
-                .product(name: "DBShared", package: "DBShared")
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),

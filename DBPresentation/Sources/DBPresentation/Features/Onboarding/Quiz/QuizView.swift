@@ -11,8 +11,8 @@ public struct QuizView: View {
     }
 
     public var body: some View {
-        FlowPage(header: viewModel.header) {
-            FlowFeedback(message: viewModel.feedback, busy: viewModel.busy)
+        DBFlowPage(header: viewModel.header) {
+            DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
             if let question = viewModel.question {
                 let index = viewModel.index
                 ProgressView(value: Double(index + 1), total: Double(viewModel.total)) {

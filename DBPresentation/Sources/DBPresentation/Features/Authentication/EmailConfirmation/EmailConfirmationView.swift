@@ -6,14 +6,13 @@
 //
 
 import SwiftUI
-import DBShared
 import DBDesignSystem
 
 struct EmailConfirmationView: View {
     @State var viewModel: EmailConfirmationViewModel
 
     var body: some View {
-        FlowPage(
+        DBFlowPage(
             header: .init(
                 title: "auth_confirmation_title",
                 subtitle: "auth_confirmation_summary",
@@ -28,9 +27,11 @@ struct EmailConfirmationView: View {
                     )
                 )
             }
-            FlowFeedback(
-                message: viewModel.feedback,
-                busy: viewModel.busy
+            DBFlowFeedback(
+                model: .init(
+                    message: viewModel.feedback,
+                    busy: viewModel.busy
+                )
             )
             
             DBButton(

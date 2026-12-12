@@ -2,7 +2,6 @@
 /// GenerateOnboardingQuizUseCase.swift
 
 import Foundation
-import DBShared
 
 public struct GenerateOnboardingQuizUseCase: Sendable {
     private let repository: any OnboardingQuizRepository
