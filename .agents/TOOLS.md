@@ -68,7 +68,7 @@ rtk proxy sh -c 'cd DBDesignSystem && exec rtk proxy xcodebuild test -scheme DBD
 
 - `DevBro` tiene un scheme compartido con `DevBroTests` y `DevBroUITests`. `DBCore` tiene un scheme de paquete compartido con `DBCoreTests`. Su suite real de Foundation Models depende de que el modelo esté disponible en el destino. [Scheme DevBro](../DevBro/DevBro.xcodeproj/xcshareddata/xcschemes/DevBro.xcscheme) · [Scheme DBCore](../DBCore/.swiftpm/xcode/xcshareddata/xcschemes/DBCore.xcscheme)
 - Ejecuta las pruebas de `DBDesignSystem` desde el directorio del paquete, como en el tercer comando. En el workspace, el scheme se enumera pero actualmente carece de la acción Test.
-- Para un paquete iOS con SwiftUI o UIKit, elige un destino iOS. La presencia de un scheme en `-list` confirma que Xcode lo conoce. Su acción de pruebas se configura aparte.
+- Para un paquete iOS con SwiftUI, elige un destino iOS. La presencia de un scheme en `-list` confirma que Xcode lo conoce. Su acción de pruebas se configura aparte.
 - Para cambios de documentación, valida enlaces y frontmatter de skills y revisa el diff. Para código, ejecuta la comprobación más cercana al cambio y registra el destino, el comando y las comprobaciones pendientes. Mide la cobertura unitaria de cada target de producción modificado con [el flujo de cobertura de DevBro](SWIFT.md#cobertura-unitaria-obligatoria).
 
 ## Invocar los flujos de desarrollo

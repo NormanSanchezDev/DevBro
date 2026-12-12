@@ -1,6 +1,6 @@
+import CoreText
 import SwiftUI
 import Testing
-import UIKit
 @testable import DBDesignSystem
 
 struct DBThemeTests {
@@ -55,14 +55,15 @@ struct DBThemeTests {
         ]
         for (style, name) in faces {
             _ = style.font
-            #expect(UIFont(name: name, size: style.size)?.fontName == name)
+            let font = CTFontCreateWithName(name as CFString, style.size, nil)
+            #expect(CTFontCopyPostScriptName(font) as String == name)
         }
 
         let text = DBText(model: .init("DevBro"))
         let standard = ImageRenderer(content: text.environment(\.dynamicTypeSize, .large))
         let accessible = ImageRenderer(content: text.environment(\.dynamicTypeSize, .accessibility3))
-        let standardSize = try #require(standard.uiImage?.size)
-        let accessibleSize = try #require(accessible.uiImage?.size)
+        let standardSize = try #require(standard.cgImage?.size)
+        let accessibleSize = try #require(accessible.cgImage?.size)
         #expect(accessibleSize.height > standardSize.height)
     }
 
@@ -94,8 +95,8 @@ struct DBThemeTests {
 
         let standard = ImageRenderer(content: card.environment(\.dynamicTypeSize, .large))
         let accessible = ImageRenderer(content: card.environment(\.dynamicTypeSize, .accessibility5))
-        let standardHeight = try #require(standard.uiImage).size.height
-        let accessibleHeight = try #require(accessible.uiImage).size.height
+        let standardHeight = try #require(standard.cgImage).size.height
+        let accessibleHeight = try #require(accessible.cgImage).size.height
 
         #expect(accessibleHeight > standardHeight)
     }

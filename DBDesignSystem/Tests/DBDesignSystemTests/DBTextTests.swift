@@ -1,6 +1,5 @@
 import SwiftUI
 import Testing
-import UIKit
 @testable import DBDesignSystem
 
 struct DBTextTests {
@@ -36,7 +35,7 @@ struct DBTextTests {
         #expect(links.count == 1)
         let link = try #require(links.first)
         #expect(String(text[link.range].characters) == "Google")
-        #expect(link.link?.absoluteString == "https://www.google.com/")
+        #expect(link.link?.absoluteString == "https://www.google.com")
         #expect(link.underlineStyle == nil)
 
         let actual = DBText(model: model)
@@ -48,8 +47,8 @@ struct DBTextTests {
         let expected = Text(expectedText)
             .foregroundStyle(.black)
             .dbTypography(DBTypography().body)
-        let actualImage = try #require(ImageRenderer(content: actual).uiImage?.pngData())
-        let expectedImage = try #require(ImageRenderer(content: expected).uiImage?.pngData())
+        let actualImage = try #require(ImageRenderer(content: actual).cgImage).pngData()
+        let expectedImage = try #require(ImageRenderer(content: expected).cgImage).pngData()
         #expect(actualImage == expectedImage)
     }
 }

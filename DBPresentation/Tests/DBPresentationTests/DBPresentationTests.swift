@@ -1,6 +1,5 @@
 import SwiftUI
 import Testing
-import UIKit
 @testable import DBPresentation
 
 @MainActor
@@ -64,7 +63,7 @@ func programmingExperienceRendersOnCompactScreens(textSize: DynamicTypeSize) {
         .frame(width: 320, height: 568)
 
     let renderer = ImageRenderer(content: screen)
-    #expect(renderer.uiImage?.size == CGSize(width: 320, height: 568))
+    #expect(renderer.cgImage?.size == CGSize(width: 320, height: 568))
 }
 
 @MainActor
@@ -72,9 +71,10 @@ func programmingExperienceRendersOnCompactScreens(textSize: DynamicTypeSize) {
     let size = CGSize(width: 320, height: 568)
     let welcome = WelcomeView(viewModel: .init(router: AppRouter()))
     let dependencies = sessionFixture().dependencies
-    let welcomeImage = ImageRenderer(content: welcome.frame(width: size.width, height: size.height)).uiImage
-    let startup = UIHostingController(rootView: RootView(dependencies: dependencies))
+    let welcomeImage = ImageRenderer(content: welcome.frame(width: size.width, height: size.height)).cgImage
+    let startup = ImageRenderer(content: RootView(dependencies: dependencies))
+    startup.proposedSize = .init(size)
 
     #expect(welcomeImage?.size == size)
-    #expect(startup.sizeThatFits(in: size) == size)
+    #expect(startup.cgImage?.size == size)
 }

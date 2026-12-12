@@ -15,6 +15,7 @@ DevBro es una app iOS con seis paquetes Swift locales, MVVM en la presentación 
 
 ## Reglas que no se negocian
 
+- **JAMÁS usar UIKit**, ni en producción ni en pruebas. Ver [[06 - Design System y DBText#Sin UIKit]].
 - Las dependencias apuntan hacia `DBDomain`, nunca al revés.
 - Una vista no contiene reglas de negocio ni crea repositorios.
 - Todo componente visual reutilizable vive en `DBDesignSystem`.

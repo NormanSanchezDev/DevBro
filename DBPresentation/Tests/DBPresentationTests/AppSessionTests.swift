@@ -240,7 +240,7 @@ struct TestQuiz: OnboardingQuizRepository {
             .environment(\.dynamicTypeSize, .accessibility5)
             .environment(\.colorScheme, .dark)
             .frame(width: size.width, height: size.height))
-        let image = try #require(renderer.uiImage)
+        let image = try #require(renderer.cgImage)
         #expect(image.size == size)
     }
 
@@ -297,7 +297,7 @@ func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
     #expect(quiz.question == nil)
     #expect(model.router.current == .quiz)
     let renderer = ImageRenderer(content: QuizView(viewModel: quiz).frame(width: 320, height: 568))
-    #expect(renderer.uiImage?.size == CGSize(width: 320, height: 568))
+    #expect(renderer.cgImage?.size == CGSize(width: 320, height: 568))
 }
 
 private struct UnavailableQuiz: OnboardingQuizRepository {
@@ -334,7 +334,7 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     viewModel.select(1)
     let size = CGSize(width: 320, height: 568)
     let quiz = ImageRenderer(content: QuizView(viewModel: viewModel).frame(width: size.width, height: size.height))
-    #expect(quiz.uiImage?.size == size)
+    #expect(quiz.cgImage?.size == size)
     for index in 0..<5 {
         viewModel.select(index < 3 ? 0 : 1)
         await viewModel.advance(expectedIndex: index)
@@ -342,7 +342,7 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     let resultModel = OnboardingPageViewModel(page: .result, session: model)
     let result = ImageRenderer(content: SeniorityAssignedView(viewModel: resultModel)
         .frame(width: size.width, height: size.height))
-    #expect(result.uiImage?.size == size)
+    #expect(result.cgImage?.size == size)
     await resultModel.next()
     #expect(model.router.current == .howItWorks)
     #expect(model.progress.assessment?.level == .foundations)
@@ -389,10 +389,36 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     await model.restore()
     let viewModel = AuthenticationViewModel(mode: .signUp, session: model, useCases: fixture.dependencies.authentication,
                                             providers: [.google], oauthURL: URL(string: "missing-scheme")!)
-    await viewModel.oauth(.google, browser: OAuthBrowser())
+    await viewModel.oauth(.google) { _, _ in throw AuthenticationError.unavailable }
     #expect(model.router.current == .signUp)
     #expect(model.session == nil)
     #expect(model.progress.pendingOAuthRegistration == nil)
     #expect(viewModel.message == .unavailable)
+    #expect(!viewModel.busy)
+}
+
+@MainActor
+@Test func closingTheBrowserLeavesNoMessage() async {
+    let fixture = sessionFixture()
+    let model = fixture.model
+    await model.restore()
+    let viewModel = AuthenticationViewModel(mode: .signIn, session: model, useCases: fixture.dependencies.authentication,
+                                            providers: [.google], oauthURL: fixture.dependencies.callbackURLs[1])
+    await viewModel.oauth(.google) { _, _ in throw CancellationError() }
+    #expect(viewModel.message == nil)
+    #expect(model.session == nil)
+    #expect(!viewModel.busy)
+}
+
+@MainActor
+@Test func browserCallbackSignsTheUserIn() async {
+    let fixture = sessionFixture()
+    let model = fixture.model
+    await model.restore()
+    let viewModel = AuthenticationViewModel(mode: .signIn, session: model, useCases: fixture.dependencies.authentication,
+                                            providers: [.google], oauthURL: fixture.dependencies.callbackURLs[1])
+    await viewModel.oauth(.google) { _, returnURL in returnURL.appending(queryItems: [.init(name: "code", value: "valid")]) }
+    #expect(model.router.root == .main)
+    #expect(await fixture.auth.callbacks == 1)
     #expect(!viewModel.busy)
 }

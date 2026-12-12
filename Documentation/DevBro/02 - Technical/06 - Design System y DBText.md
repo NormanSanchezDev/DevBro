@@ -74,6 +74,24 @@ Los datos dinámicos (nombres, correos, texto generado) no son claves de traducc
 /// An explicit action takes precedence over inline link activation.
 ```
 
+## HTML en DBText
+
+`DBInlineMarkup` interpreta el marcado con `Foundation`: `<a href>`, `<b>`, `<strong>`, `<br>` y referencias como `&amp;`. El resto de etiquetas se descarta y no se carga nada de la red.
+
+## Sin UIKit
+
+No se usa UIKit, ni en producción ni en pruebas.
+
+| Necesidad | Solución en DevBro |
+| --- | --- |
+| Texto con enlaces y negritas | `AttributedString` con `DBInlineMarkup` |
+| Copiar o compartir código | `ShareLink` en `CodeVisualizer`. SwiftUI no ofrece escribir en el portapapeles desde un botón |
+| Inicio de sesión en el navegador | `@Environment(\.webAuthenticationSession)` |
+| Imágenes en pruebas | `ImageRenderer.cgImage` e `ImageIO` |
+| Comprobar fuentes en pruebas | `CoreText` |
+
+`DBInput` usa los modificadores de SwiftUI `keyboardType` y `textContentType`, sin importar UIKit.
+
 ## Componentes de flujo
 
 - `DBFlowPage`: fondo, encabezado y contenido con scroll.

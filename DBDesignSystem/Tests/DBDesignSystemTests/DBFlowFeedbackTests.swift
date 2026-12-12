@@ -1,6 +1,5 @@
 import SwiftUI
 import Testing
-import UIKit
 @testable import DBDesignSystem
 
 @MainActor
@@ -13,7 +12,7 @@ func flowFeedbackShowsOnlyWhatItsModelDescribes(colorScheme: ColorScheme) throws
         }
         .environment(\.colorScheme, colorScheme)
         .frame(width: 240)
-        return try #require(ImageRenderer(content: view).uiImage).size.height
+        return try #require(ImageRenderer(content: view).cgImage).size.height
     }
 
     let idle = try height(message: nil, isBusy: false)
@@ -26,11 +25,7 @@ func flowFeedbackShowsOnlyWhatItsModelDescribes(colorScheme: ColorScheme) throws
     let page = DBFlowPage(header: .init(title: "Title", subtitle: "Subtitle", bundle: .main)) {
         DBFlowFeedback(model: .init(message: "Saved", loadingTitle: "Loading", isBusy: false, bundle: .main))
     }
-    let controller = UIHostingController(rootView: page)
-    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
-    window.rootViewController = controller
-    window.isHidden = false
-    window.layoutIfNeeded()
-    #expect(controller.view.bounds.width == 390)
-    window.isHidden = true
+    let size = CGSize(width: 390, height: 844)
+    let image = try #require(ImageRenderer(content: page.frame(width: size.width, height: size.height)).cgImage)
+    #expect(image.size == size)
 }

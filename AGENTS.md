@@ -14,6 +14,7 @@ DevBro es una app iOS para que las personas que desarrollan software aprendan y 
 - Toma Welcome como referencia para pantallas nuevas en `DBPresentation/Features/<Feature>/`. Empieza con `Model/<Feature>UI.swift`, `<Feature>View.swift` y `<Feature>ViewModel.swift`. El modelo de pantalla compone modelos de componentes, la vista renderiza y delega eventos y el ViewModel coordina estado y acciones.
 - Pasa el `AppRouter` de `RootView` al ViewModel que requiere navegación. Registra los destinos en `AppRoute` y en el mapeo de `RootView`.
 - Declara los componentes de UI en `DBDesignSystem`. `DBPresentation` compone pantallas con esos componentes y recibe sus modelos desde el `uiState` del ViewModel. Cada componente tiene un archivo `DB<Nombre>.swift` para su vista y una carpeta `Model/` con su modelo tipado, variantes, estados y demás tipos propios. Usa el tema semántico y sus roles de color por apariencia.
+- **JAMÁS usar UIKit**, ni en producción ni en pruebas. [Detalle](.agents/SWIFT.md#swiftui)
 - Mantén las entidades, errores, casos de uso y contratos de repositorio en `DBDomain`. Coloca las implementaciones y fuentes de datos en `DBData`. `DBShared` no lleva entidades, texto ni UI.
 - La documentación técnica vigente está en [Documentation/DevBro/02 - Technical](Documentation/DevBro/02%20-%20Technical). Actualízala cuando cambie una convención.
 - Usa la fachada `BroIntelligenceCore` para integrar inteligencia. Conserva en `DBCore` el análisis, las rutas de inteligencia, la selección de capacidades y las sesiones.

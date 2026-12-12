@@ -24,6 +24,8 @@ Usa [ARCHITECTURE.md](ARCHITECTURE.md) para decidir la ubicación. El flujo de d
 
 ## SwiftUI
 
+- **JAMÁS usar UIKit**, ni en producción ni en pruebas. Sin `import UIKit`, tipos `UI*`, representables ni `UIHostingController`. Si SwiftUI no lo permite, cambia el diseño o pregunta.
+
 - Usa `@State` para el estado privado que la vista posee, `@Binding` para editar estado que posee su padre, `@Bindable` para obtener bindings de un modelo observable y el entorno para dependencias ambientales compartidas. Conserva `@Observable` en ViewModels como Welcome y evita duplicar estado derivado que pueda quedar desactualizado.
 - Compón vistas por responsabilidad. El `body` describe layout y bindings, y los eventos llaman métodos con nombre. No hagas E/S en `body` ni en el inicializador de la vista. Mueve transformaciones costosas fuera de renderizados repetidos y mide las rutas con problemas de rendimiento antes de especializarlas.
 - Usa identidad estable en listas, contenedores lazy cuando el tamaño de la colección lo justifique y APIs del SDK apropiadas para el comportamiento. Preserva la navegación tipada por `AppRoute` y la composición central en `RootView`. Comprueba el estado inicial, el regreso y el efecto de cancelar un flujo. [Navegación](NAVIGATION.md)

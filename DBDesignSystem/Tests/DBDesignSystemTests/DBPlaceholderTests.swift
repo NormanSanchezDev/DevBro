@@ -1,12 +1,11 @@
 import SwiftUI
 import Testing
-import UIKit
 @testable import DBDesignSystem
 
 @MainActor
 @Test(arguments: [ColorScheme.light, .dark])
 func placeholderRendersItsImageAboveOrBelowTheSameText(colorScheme: ColorScheme) throws {
-    func render(_ placement: DBPlaceholderImagePlacement, image: DBImageModel?) throws -> UIImage {
+    func render(_ placement: DBPlaceholderImagePlacement, image: DBImageModel?) throws -> CGImage {
         let placeholder = DBPlaceholder(model: .init(
             title: "Powered by",
             title2: "Apple Intelligence",
@@ -16,7 +15,7 @@ func placeholderRendersItsImageAboveOrBelowTheSameText(colorScheme: ColorScheme)
         ))
         .environment(\.colorScheme, colorScheme)
         .frame(width: 240)
-        return try #require(ImageRenderer(content: placeholder).uiImage)
+        return try #require(ImageRenderer(content: placeholder).cgImage)
     }
 
     let illustration = DBImageModel(systemImage: "sparkles")
@@ -25,14 +24,14 @@ func placeholderRendersItsImageAboveOrBelowTheSameText(colorScheme: ColorScheme)
     let textOnly = try render(.bottom, image: nil)
 
     #expect(top.size == bottom.size)
-    #expect(top.pngData() != bottom.pngData())
+    #expect(try top.pngData() != bottom.pngData())
     #expect(textOnly.size.height < bottom.size.height)
 }
 
 @MainActor
 @Test(arguments: [ColorScheme.light, .dark])
 func systemImageGradientPreservesThePlaceholderLayout(colorScheme: ColorScheme) throws {
-    func render(image: DBImageModel, animated: Bool) throws -> UIImage {
+    func render(image: DBImageModel, animated: Bool) throws -> CGImage {
         let placeholder = DBPlaceholder(model: .init(
             title: "Powered by",
             title2: "Apple Intelligence",
@@ -42,7 +41,7 @@ func systemImageGradientPreservesThePlaceholderLayout(colorScheme: ColorScheme) 
         ))
         .environment(\.colorScheme, colorScheme)
         .frame(width: 240)
-        return try #require(ImageRenderer(content: placeholder).uiImage)
+        return try #require(ImageRenderer(content: placeholder).cgImage)
     }
 
     let symbol = DBImageModel(systemImage: "apple.intelligence")
@@ -50,18 +49,18 @@ func systemImageGradientPreservesThePlaceholderLayout(colorScheme: ColorScheme) 
     let gradient = try render(image: symbol, animated: true)
 
     #expect(solid.size == gradient.size)
-    #expect(solid.pngData() != gradient.pngData())
+    #expect(try solid.pngData() != gradient.pngData())
 
-    func titlesAndBackground(_ image: UIImage) throws -> Data {
-        let pixels = try #require(image.cgImage)
+    func titlesAndBackground(_ image: CGImage) throws -> Data {
+        let pixels = image
         let region = CGRect(x: 0, y: 0, width: pixels.width, height: 45)
         let cropped = try #require(pixels.cropping(to: region))
-        return try #require(UIImage(cgImage: cropped).pngData())
+        return try cropped.pngData()
     }
     #expect(try titlesAndBackground(solid) == titlesAndBackground(gradient))
 
     let bundledImage = DBImageModel(imageName: "devbro_bird", systemImage: "apple.intelligence")
     let original = try render(image: bundledImage, animated: false)
     let withAnimationFlag = try render(image: bundledImage, animated: true)
-    #expect(original.pngData() == withAnimationFlag.pngData())
+    #expect(try original.pngData() == withAnimationFlag.pngData())
 }

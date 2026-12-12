@@ -71,7 +71,11 @@ public final class AuthenticationViewModel {
         }
     }
 
-    public func oauth(_ provider: AuthProvider, browser: OAuthBrowser) async {
+    /// Signs in with a browser-based provider.
+    ///
+    /// `authorize` receives the provider's authorization URL and the return URL,
+    /// and returns the callback URL that the browser ended on.
+    public func oauth(_ provider: AuthProvider, authorize: @MainActor (URL, URL) async throws -> URL) async {
         guard session.beginAuthentication() else { return }
         guard await session.prepareOAuth(mode == .signUp) else {
             await session.finishAuthentication()
@@ -80,7 +84,7 @@ public final class AuthenticationViewModel {
         message = nil
         do {
             let authorization = try await useCases.provider.begin(provider)
-            let callback = try await browser.open(authorization, returnURL: oauthURL)
+            let callback = try await authorize(authorization, oauthURL)
             await session.receive(callback, fromBrowser: true)
             if session.authenticating {
                 message = .linkFailed

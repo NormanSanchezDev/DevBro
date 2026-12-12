@@ -22,3 +22,5 @@ Pendientes conocidos a 11/12/2026, por prioridad.
 
 - El target de la app sigue en modo Swift 5.
 - `DBShared` está vacío. Si no llega a usarse, se puede eliminar.
+- `DBDesignSystem` declara la dependencia Lottie en su paquete de pruebas y nadie la importa. Lottie se apoya en UIKit; conviene quitarla.
+- El prompt de `DeveloperExpert` en `DBCore` presenta UIKit como parte de la experiencia del asistente, así que puede proponerlo al usuario.

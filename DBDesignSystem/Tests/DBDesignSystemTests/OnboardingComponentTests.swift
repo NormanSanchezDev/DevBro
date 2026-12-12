@@ -17,7 +17,7 @@ func onboardingFieldsAndActionsFitCompactWidth(scheme: ColorScheme) throws {
     let image = try #require(ImageRenderer(content: view
         .environment(\.colorScheme, scheme)
         .environment(\.dynamicTypeSize, .accessibility3)
-        .frame(width: 320)).uiImage)
+        .frame(width: 320)).cgImage)
     #expect(image.size.width == 320)
     #expect(image.size.height >= 44 * 6)
 }
@@ -49,7 +49,7 @@ func lessonExampleRendersSyntaxAndFallbackImages(scheme: ColorScheme) throws {
     }
     let image = try #require(ImageRenderer(content: view
         .environment(\.colorScheme, scheme)
-        .frame(width: 320, height: 400)).uiImage)
+        .frame(width: 320, height: 400)).cgImage)
     #expect(image.size == CGSize(width: 320, height: 400))
     #expect(CodeVisualizer.stripCodeFences(from: code).contains("struct Lesson: View"))
 }
@@ -66,7 +66,7 @@ func lessonExampleRendersSyntaxAndFallbackImages(scheme: ColorScheme) throws {
         }
         let image = try #require(ImageRenderer(content: view
             .environment(\.dynamicTypeSize, .accessibility3)
-            .frame(width: 320)).uiImage)
+            .frame(width: 320)).cgImage)
         #expect(image.size.width == 320)
         #expect(image.size.height >= 44)
     }
@@ -91,6 +91,6 @@ func lessonFeedbackAndAnimatedBackgroundRenderInBothThemes(scheme: ColorScheme) 
     let renderer = ImageRenderer(content: view
         .environment(\.colorScheme, scheme)
         .frame(width: 320, height: 430))
-    let image = try #require(renderer.uiImage)
+    let image = try #require(renderer.cgImage)
     #expect(image.size == CGSize(width: 320, height: 430))
 }

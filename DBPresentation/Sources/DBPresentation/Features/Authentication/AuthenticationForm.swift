@@ -5,7 +5,7 @@ import SwiftUI
 
 public struct AuthenticationForm: View {
     @State var viewModel: AuthenticationViewModel
-    @State private var browser = OAuthBrowser()
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @State private var operation: Task<Void, Never>?
     
     public init(viewModel: AuthenticationViewModel) {
@@ -31,7 +31,7 @@ public struct AuthenticationForm: View {
                 case .google, .linkedin:
                     DBButton(model: .init(title: provider == .google ? "auth_google" : "auth_linkedin",
                                           type: .tertiary, bundle: .module)) {
-                        perform { await model.oauth(provider, browser: browser) }
+                        perform { await model.oauth(provider, authorize: webAuthenticationSession.authorize) }
                     }
                     .disabled(model.busy)
                 case .apple:

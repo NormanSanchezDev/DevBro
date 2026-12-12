@@ -8,33 +8,21 @@
 import SwiftUI
 import Foundation
 
-/// Renders Swift source with syntax highlighting and a copy action.
+/// Renders Swift source with syntax highlighting and a share action.
 ///
-/// Supply plain source or a fenced Swift block. The copy action uses the same
-/// source shown in the view, with the surrounding fence removed.
+/// Supply plain source or a fenced Swift block. The share sheet, which offers Copy,
+/// receives the same source shown in the view, with the surrounding fence removed.
 @available(iOS 26.0, macOS 26.0, *)
 @MainActor
 public struct CodeVisualizer: View {
     
     public let code: String
     
-    private let clipboardProvider: any CodeClipboardProvider
-    
     @Environment(\.colorScheme)
     private var colorScheme
-    
-    @State
-    private var isCopied = false
-    
-    @State
-    private var resetTask: Task<Void, Never>?
-    
-    public init(
-        code: String,
-        clipboardProvider: any CodeClipboardProvider = DefaultClipboardProvider()
-    ) {
+
+    public init(code: String) {
         self.code = code
-        self.clipboardProvider = clipboardProvider
     }
     
     private var theme: SwiftSyntaxTheme {
@@ -70,22 +58,12 @@ public struct CodeVisualizer: View {
                     )
             }
             
-            Button(action: copyToClipboard) {
-                Image(
-                    systemName: isCopied
-                    ? "checkmark"
-                    : "doc.on.doc"
-                )
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(
-                    isCopied ? .green : .primary
-                )
-                .contentTransition(.symbolEffect(.replace))
+            ShareLink(item: cleanedCode) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 13, weight: .medium))
             }
             .buttonStyle(.glass)
-            .accessibilityLabel(
-                isCopied ? "Copied" : "Copy code"
-            )
+            .accessibilityLabel(Text("code_share", bundle: .module))
             .padding(10)
         }
         .background(theme.background)
@@ -105,35 +83,8 @@ public struct CodeVisualizer: View {
                 lineWidth: 1
             )
         }
-        .onDisappear {
-            resetTask?.cancel()
-        }
     }
-    
-    // MARK: - Clipboard
-    
-    private func copyToClipboard() {
-        clipboardProvider.copy(cleanedCode)
-        
-        resetTask?.cancel()
-        
-        withAnimation(.snappy(duration: 0.2)) {
-            isCopied = true
-        }
-        
-        resetTask = Task {
-            try? await Task.sleep(for: .seconds(2))
-            
-            guard !Task.isCancelled else {
-                return
-            }
-            
-            withAnimation(.snappy(duration: 0.2)) {
-                isCopied = false
-            }
-        }
-    }
-    
+
     // MARK: - Code Cleaning
     
     static func stripCodeFences(
