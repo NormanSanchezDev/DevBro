@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+blocked=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '(^|/)(\.agents|\.codex|\.claude)/|(^|/)(AGENTS|CLAUDE|GEMINI)\.md$|\.local\.xcconfig$|(^|/)\.env($|\.)|\.(p8|p12|pem|key|cer|mobileprovision)$' \
+  | grep -v '\.env\.example$' || true)
+
+if [ -n "$blocked" ]; then
+  echo "Commit blocked. These files must stay out of the repository:" >&2
+  echo "$blocked" >&2
+  exit 1
+fi
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "Commit blocked. Install gitleaks to scan for secrets: brew install gitleaks" >&2
+  exit 1
+fi
+
+gitleaks git --pre-commit --staged --redact --no-banner

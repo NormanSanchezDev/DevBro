@@ -55,30 +55,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "file:/Volumes/MacSSD/2027/DevBro/DevBro.md",
+                "file": "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "DevBro"
-            }
-          },
-          {
-            "id": "2cbed9ae50a79aae",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Main Flow.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Main Flow"
+              "title": "DevBro - BUG - Quiz Tutorial is don't working as Expected"
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -233,8 +219,8 @@
             "state": {
               "type": "calendar",
               "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
+              "icon": "lucide-ghost",
+              "title": "calendar"
             }
           },
           {
@@ -243,7 +229,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Main Flow.md"
+                "file": "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md"
               },
               "icon": "lucide-info",
               "title": "Propiedades del archivo"
@@ -274,41 +260,48 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "obsidian-excalidraw-plugin:Nuevo Bosquejo": false,
       "switcher:Abrir selector rápido": false,
       "canvas:Crear nuevo lienzo": false,
       "daily-notes:Abrir la nota de hoy": false,
       "templates:Insertar plantilla": false,
       "command-palette:Abrir paleta de comandos": false,
       "bases:Crear nueva base": false,
-      "graph:Abrir vista gráfica": false
+      "graph:Abrir vista gráfica": false,
+      "obsidian-excalidraw-plugin:Nuevo Bosquejo": false,
+      "obsidian-kanban:Create new board": false
     }
   },
-  "active": "2cbed9ae50a79aae",
+  "active": "e1ba940b0a8c9409",
   "lastOpenFiles": [
-    "Pasted image 20261211164400.png",
     "file:/Volumes/MacSSD/2027/DevBro/DevBro.md",
+    "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md",
+    "02 - Technical/01 - AGILE/Bugs",
+    "02 - Technical/01 - AGILE/Change Request",
+    "02 - Technical/01 - AGILE/User Stories",
+    "02 - Technical/01 - AGILE/Sin título.md",
+    "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
+    "02 - Technical/Sin nombre",
+    "02 - Technical/01 - AGILE",
+    "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
+    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+    "01 - Business/01 - Context/01 - Birth of DevBro.md",
+    "97 - Author/Norman Sanchez.md",
+    "02 - Technical/05 - Inyección de dependencias.md",
+    "02 - Technical/03 - Convención de vistas.md",
+    "02 - Technical/02 - Carpetas y nombres.md",
+    "02 - Technical/00 - Índice técnico.md",
     "Main Flow.md",
+    "Pasted image 20261211164400.png",
     "01 - Business/02 - Refainment process/02 - User flows/Auth/DevBro - Authentication flow.md",
     "DevBro - User flows.png",
     "file:/Volumes/MacSSD/2027/DevBro/AGENTS.md",
     "01 - Business/02 - Refainment process/02 - User flows/Auth",
-    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
     "01 - Business/02 - Refainment process/02 - User flows/BroIntelligence/DevBro - Intelligence - AI Orchestration.md",
-    "01 - Business/02 - Refainment process/01 - Ideas/DevBro - Design System.md",
     "01 - Business/02 - Refainment process/02 - User flows/BroIntelligence",
-    "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
-    "01 - Business/01 - Context/01 - Birth of DevBro.md",
     "01 - Business/02 - Refainment process/03 - Design",
     "98 - Inspiration/Prompts/Apple Intelligence - Create components.md",
     "01 - Business/01 - Context",
     "01 - Business/02 - Refainment process/05 - Change requests",
-    "01 - Business/02 - Refainment process/04 - User Stories",
-    "01 - Business/02 - Refainment process/01 - Ideas",
-    "01 - Business/02 - Refainment process/02 - User flows",
-    "01 - Business/02 - Refainment process",
-    "01 - Business/Ideas",
-    "97 - Author/Norman Sanchez.md",
     "README.md.md"
   ]
 }

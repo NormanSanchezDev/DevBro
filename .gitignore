@@ -12,21 +12,29 @@ xcuserdata/
 # Swift Package Manager build output
 .build/
 
-# Local AI tooling
+# Local AI tooling and agent instructions
 AI/
-/.claude/
-/.codex/*
-!/.codex/config.toml
-!/.codex/agents/
-/.codex/agents/*
-!/.codex/agents/bro-design-expert.toml
-!/.codex/agents/bro-technical-expert.toml
-/.serena/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.claude/
+.codex/
+.serena/
+.rtk/
+/rtk/
 /graphify-out/
 /graphify/
-/rtk/
-/.rtk/
-/CLAUDE.md
 
-# Local DevBro build configuration
-/DevBro/DevBro.local.xcconfig
+# Secrets and local build configuration
+*.local.xcconfig
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+GoogleService-Info.plist

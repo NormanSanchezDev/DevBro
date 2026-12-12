@@ -1,4 +1,0 @@
-[agents]
-max_concurrent_threads_per_session = 2
-# The workflow also restricts nesting on backends that ignore this V1 limit.
-max_depth = 1
