@@ -39,10 +39,10 @@ public struct QuizTutorialView: View {
         .dbSpotlight(target: viewModel.step?.target, tip: viewModel.step?.tip) {
             viewModel.showNextTip()
         }
-        .navigationBarBackButtonHidden(viewModel.step != nil)
-        .task {
-            await viewModel.startTour()
+        .dbPopup(viewModel.showsIntroduction ? viewModel.uiState.introduction : nil) {
+            viewModel.dismissIntroduction()
         }
+        .navigationBarBackButtonHidden(viewModel.step != nil)
     }
 
     // MARK: - Content
@@ -50,12 +50,6 @@ public struct QuizTutorialView: View {
         let uiState = viewModel.uiState
 
         return VStack(alignment: .leading) {
-            DBText(model: uiState.title)
-                .padding(.top, DBSpacing.space4)
-
-            DBText(model: uiState.description)
-                .padding(.top, DBSpacing.space8)
-
             DBQuestionCard(
                 model: .init(
                     caption: uiState.progress,
@@ -79,7 +73,7 @@ public struct QuizTutorialView: View {
             )
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, DBSpacing.medium)
+        .padding(DBSpacing.medium)
     }
 
     private var answers: [DBCheckModel] {

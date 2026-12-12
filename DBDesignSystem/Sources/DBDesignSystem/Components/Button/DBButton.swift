@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A themed button with the four variants from the DevBro design system.
+/// A themed button with the five variants from the DevBro design system.
 ///
 /// The button takes the full available width. To group several actions, put them in a
 /// ``DBActionBar`` and leave padding and spacing to the bar.
@@ -83,6 +83,10 @@ public struct DBButton: View {
             button
                 .buttonStyle(.plain)
                 .tint(theme.colors.tertiary)
+        case .highlight:
+            button
+                .buttonStyle(.plain)
+                .foregroundStyle(theme.colors.action)
         case .disabled:
             button
                 .buttonStyle(.glass)

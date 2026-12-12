@@ -32,7 +32,8 @@ public struct StartAssessmentUseCase: Sendable {
         session.bankVersion == bank.version &&
         Set(session.answers.map(\.questionID)).count == session.answers.count &&
         session.answers.allSatisfy { answer in
-            bank.question(id: answer.questionID)?.options.contains { $0.id == answer.optionID } == true
+            guard let question = bank.question(id: answer.questionID) else { return false }
+            return !answer.optionIDs.isEmpty && answer.optionIDs.isSubset(of: question.options.map(\.id))
         }
     }
 }

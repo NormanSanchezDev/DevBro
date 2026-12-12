@@ -53,8 +53,8 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await model.advance(from: .welcome, to: .experience)
     await model.changeExperience(.experienced)
     #expect(model.router.current == .tutorial)
-    let tutorial = QuizTutorialViewModel(session: model, tipDelay: .zero)
-    await tutorial.startTour()
+    let tutorial = QuizTutorialViewModel(session: model)
+    tutorial.dismissIntroduction()
     while tutorial.step != nil { tutorial.showNextTip() }
     tutorial.selectAnswer(at: 1)
     tutorial.selectAnswer(at: 2)
@@ -242,10 +242,10 @@ actor TestProgress: OnboardingRepository {
     try render(AppConfigurationErrorView(retry: {}))
     try render(SplashView(icon: Image(systemName: "swift"), duration: .zero, onFinish: {}))
     try render(RootView(dependencies: fixture.dependencies, session: model, showsSplash: false))
-    let tutorial = QuizTutorialViewModel(router: model.router, tipDelay: .zero)
+    let tutorial = QuizTutorialViewModel(router: model.router)
     try render(QuizTutorialView(viewModel: tutorial))
     tutorial.selectAnswer(at: 1)
-    await tutorial.startTour()
+    tutorial.dismissIntroduction()
     while tutorial.step != nil {
         try render(QuizTutorialView(viewModel: tutorial))
         tutorial.showNextTip()

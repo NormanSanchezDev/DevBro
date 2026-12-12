@@ -4,6 +4,8 @@ Evaluación de Software Engineering independiente del lenguaje. La puntuación y
 
 ## Recorrido
 
+Antes de la primera respuesta el quiz pide confirmación con un popup. Cancelar descarta el borrador de onboarding y vuelve a Welcome con la pila vacía. Al reanudar un quiz con respuestas no se pregunta.
+
 ```text
 Banco (DBData) → StartAssessment → AnswerAssessment → CompleteAssessment
   → registro local (pending) → pantalla de resultado → registro de cuenta

@@ -24,3 +24,17 @@ import Testing
     #expect(plain.size == covered.size)
     #expect(try plain.pngData() != covered.pngData())
 }
+
+@MainActor
+@Test func popupWithoutACancelTitleShowsOneAction() throws {
+    func render(_ cancelTitle: LocalizedStringKey?) throws -> CGImage {
+        let model = DBPopupModel(title: "Título", message: "Mensaje", confirmTitle: "Entendido", cancelTitle: cancelTitle)
+        let popup = DBPopup(model: model) {}
+            .frame(width: 320, height: 640)
+        return try #require(ImageRenderer(content: popup).cgImage)
+    }
+
+    let single = try render(nil)
+    let pair = try render("Cancelar")
+    #expect(try single.pngData() != pair.pngData())
+}

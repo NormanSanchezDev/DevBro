@@ -55,16 +55,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md",
+                "file": "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "DevBro - BUG - Quiz Tutorial is don't working as Expected"
+              "title": "02 - The Story Behind the Bird"
+            }
+          },
+          {
+            "id": "ef8159a5b2e94c8a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Optimizations.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Optimizations"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -126,8 +140,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "bea8334f957b15dd",
@@ -230,7 +243,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md"
+                "file": "Optimizations.md"
               },
               "icon": "lucide-info",
               "title": "Propiedades del archivo"
@@ -273,11 +286,15 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "e1ba940b0a8c9409",
+  "active": "ef8159a5b2e94c8a",
   "lastOpenFiles": [
+    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
+    "Optimizations.md",
+    "01 - Business/02 - Refainment process/04 - User Stories/Onboarding",
+    "01 - Business/01 - Context/01 - Birth of DevBro.md",
+    "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md",
     "02 - Technical/09 - Evaluación de habilidades.md",
     "file:/Volumes/MacSSD/2027/DevBro/DevBro.md",
-    "02 - Technical/01 - AGILE/Bugs/DevBro - BUG - Quiz Tutorial is don't working as Expected.md",
     "02 - Technical/01 - AGILE/Bugs",
     "02 - Technical/01 - AGILE/Change Request",
     "02 - Technical/01 - AGILE/User Stories",
@@ -286,8 +303,6 @@
     "02 - Technical/Sin nombre",
     "02 - Technical/01 - AGILE",
     "01 - Business/02 - Refainment process/01 - Ideas/Sin título.md",
-    "01 - Business/01 - Context/02 - The Story Behind the Bird.md",
-    "01 - Business/01 - Context/01 - Birth of DevBro.md",
     "97 - Author/Norman Sanchez.md",
     "02 - Technical/05 - Inyección de dependencias.md",
     "02 - Technical/03 - Convención de vistas.md",
@@ -304,7 +319,6 @@
     "01 - Business/02 - Refainment process/03 - Design",
     "98 - Inspiration/Prompts/Apple Intelligence - Create components.md",
     "01 - Business/01 - Context",
-    "01 - Business/02 - Refainment process/05 - Change requests",
     "README.md.md"
   ]
 }

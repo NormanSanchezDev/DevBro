@@ -50,7 +50,7 @@ public struct DBSpotlightTip: View {
                 .foregroundStyle(theme.colors.secondaryText)
             Divider()
                 .padding(.top, DBSpacing.space4)
-            DBButton(model: .init(title: model.buttonTitle, type: .tertiary, bundle: model.bundle), onAction: onContinue)
+            DBButton(model: .init(title: model.buttonTitle, type: .highlight, bundle: model.bundle), onAction: onContinue)
                 .accessibilityIdentifier("spotlight_continue")
         }
         .fixedSize(horizontal: false, vertical: true)

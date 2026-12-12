@@ -8,7 +8,7 @@
 import SwiftUI
 
 extension View {
-    /// Darkens the view and asks for confirmation with a centered ``DBPopup``.
+    /// Darkens the view and shows a centered ``DBPopup`` over it.
     ///
     /// Apply it after any safe area inset so the inset content is covered too. While it
     /// is visible only the popup accepts touches, and it is modal for VoiceOver.
@@ -25,12 +25,12 @@ extension View {
     /// - Parameters:
     ///   - model: The texts of the popup. `nil` hides it.
     ///   - onConfirm: Runs when the main action is pressed.
-    ///   - onCancel: Runs when the user gives up.
+    ///   - onCancel: Runs when the user gives up. Omit it for a popup with a single action.
     /// - Returns: A view with the popup overlay.
     public func dbPopup(
         _ model: DBPopupModel?,
         onConfirm: @escaping () -> Void,
-        onCancel: @escaping () -> Void
+        onCancel: @escaping () -> Void = {}
     ) -> some View {
         overlay {
             if let model {

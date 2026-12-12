@@ -9,8 +9,12 @@ import DBDesignSystem
 import SwiftUI
 
 public struct QuizTutorialUI {
-    let title = DBTextModel("quiz.title", type: .title, isBold: true, textAlignment: .leading, bundle: .module)
-    let description = DBTextModel("quiz.description", type: .title2, textAlignment: .leading, bundle: .module)
+    let introduction = DBPopupModel(
+        title: "tutorial_intro_title",
+        message: "tutorial_intro_message",
+        confirmTitle: "tutorial_intro_confirm",
+        bundle: .module
+    )
     let disclaimer = DBTextModel("quiz.disclaimer", bundle: .module)
     let buttonTitle: LocalizedStringKey = "flow_continue"
     let progress = DBTextModel("assessment_progress \(1) \(1)", type: .caption, customColor: .secondary, bundle: .module)

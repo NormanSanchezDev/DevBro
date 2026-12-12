@@ -59,7 +59,7 @@ import Testing
     for index in 0..<8 {
         let question = try #require(AdaptiveAssessment.nextQuestion(for: session, in: bank))
         let succeed = index != 1
-        session = try answer.execute(optionID: succeed ? "a" : "b", session: session, bank: bank)
+        session = try answer.execute(optionIDs: [succeed ? "a" : "b"], session: session, bank: bank)
         #expect(question.id == session.answers.last?.questionID)
     }
     #expect(session.answers.prefix(4).allSatisfy { $0.difficulty == .introductory })
@@ -75,6 +75,23 @@ import Testing
     let onlyAdvanced = QuestionBank(version: "1", questions: bank.questions.filter { $0.difficulty == .advanced })
     #expect(AdaptiveAssessment.nextQuestion(for: session, in: onlyAdvanced)?.difficulty == .advanced)
     #expect(AdaptiveAssessment.phase(after: 40) == .engineeringJudgment)
+}
+
+@Test func multipleSelectionCountsOnlyTheExactSet() throws {
+    let bank = makeBank(correct: ["a", "c"])
+    let session = AssessmentSession(bankVersion: bank.version, seed: 7)
+    let answer = AnswerAssessmentUseCase()
+    func grade(_ selection: Set<String>) throws -> Bool {
+        try #require(answer.execute(optionIDs: selection, session: session, bank: bank).answers.last).isCorrect
+    }
+    #expect(try grade(["a", "c"]))
+    #expect(try !grade(["a"]))
+    #expect(try !grade(["a", "b", "c"]))
+    #expect(throws: AssessmentError.invalidAnswer) { try grade([]) }
+    #expect(throws: AssessmentError.invalidAnswer) { try grade(["a", "z"]) }
+    #expect(throws: AssessmentError.invalidAnswer) {
+        try answer.execute(optionIDs: ["a", "b"], session: session, bank: makeBank())
+    }
 }
 
 // MARK: - Classification
@@ -102,14 +119,19 @@ import Testing
 
 @Test func rejectsAmbiguousQuestions() {
     let options = ["a", "b", "c", "d"].map { AssessmentOption(id: $0, text: "Text \($0)") }
-    func question(statement: String = "S", options: [AssessmentOption], correct: String = "a") -> AssessmentQuestion {
+    func question(statement: String = "S", options: [AssessmentOption], correct: Set<String> = ["a"], context: String = "C") -> AssessmentQuestion {
         .init(id: "q", area: .concurrency, difficulty: .advanced, topic: "t", statement: statement,
-              options: options, correctOptionID: correct, explanation: "e")
+              context: context, options: options, correctOptionIDs: correct, explanation: "e")
     }
     #expect(question(options: options).isValid)
     #expect(!question(statement: " ", options: options).isValid)
     #expect(!question(options: Array(options.prefix(3))).isValid)
-    #expect(!question(options: options, correct: "z").isValid)
+    #expect(!question(options: options, correct: ["z"]).isValid)
+    #expect(!question(options: options, correct: []).isValid)
+    #expect(!question(options: options, correct: ["a", "b", "c", "d"]).isValid)
+    #expect(!question(options: options, context: " ").isValid)
+    #expect(!question(options: options).allowsMultipleSelection)
+    #expect(question(options: options, correct: ["a", "c"]).allowsMultipleSelection)
     #expect(!question(options: Array(options.prefix(3)) + [.init(id: "d", text: " text A ")]).isValid)
     #expect(!question(options: Array(options.prefix(3)) + [.init(id: "a", text: "Other")]).isValid)
 }
@@ -119,14 +141,14 @@ import Testing
 @Test func startResumesOnlyRecoverableSessions() async throws {
     let start = StartAssessmentUseCase(repository: BankStub(bank: makeBank()))
     let fresh = try await start.execute(resuming: nil, language: "en")
-    var session = try AnswerAssessmentUseCase().execute(optionID: "a", session: fresh.session, bank: fresh.bank)
+    var session = try AnswerAssessmentUseCase().execute(optionIDs: ["a"], session: fresh.session, bank: fresh.bank)
     #expect(try await start.execute(resuming: session, language: "es").session == session)
     session.answers.append(answer(99, difficulty: .advanced))
     #expect(try await start.execute(resuming: session, language: "en").session.answers.isEmpty)
     let invalid = StartAssessmentUseCase(repository: BankStub(bank: .init(version: "1", questions: [])))
     await #expect(throws: AssessmentError.invalidBank) { try await invalid.execute(resuming: nil, language: "en") }
     #expect(throws: AssessmentError.invalidAnswer) {
-        try AnswerAssessmentUseCase().execute(optionID: "z", session: fresh.session, bank: fresh.bank)
+        try AnswerAssessmentUseCase().execute(optionIDs: ["z"], session: fresh.session, bank: fresh.bank)
     }
 }
 
@@ -207,15 +229,15 @@ import Testing
 
 // MARK: - Fixtures
 
-private func makeBank() -> QuestionBank {
+private func makeBank(correct: Set<String> = ["a"]) -> QuestionBank {
     let levels: [QuestionDifficulty] = [.introductory, .introductory, .intermediate, .intermediate,
                                         .intermediate, .advanced, .advanced]
     let options = ["a", "b", "c", "d"].map { AssessmentOption(id: $0, text: "Option \($0)") }
     return .init(version: "1", questions: KnowledgeArea.allCases.flatMap { area in
         levels.enumerated().map { index, difficulty in
             AssessmentQuestion(id: "\(area.rawValue)-\(index)", area: area, difficulty: difficulty,
-                               topic: "\(area.rawValue).\(index)", statement: "Question", options: options,
-                               correctOptionID: "a", explanation: "Because")
+                               topic: "\(area.rawValue).\(index)", statement: "Question", context: "Context", options: options,
+                               correctOptionIDs: correct, explanation: "Because")
         }
     })
 }
@@ -225,13 +247,13 @@ private func play(_ succeeds: ([AssessmentAnswer]) -> Bool) throws -> Assessment
     let answer = AnswerAssessmentUseCase()
     var session = AssessmentSession(bankVersion: bank.version, seed: 3)
     while AdaptiveAssessment.nextQuestion(for: session, in: bank) != nil {
-        session = try answer.execute(optionID: succeeds(session.answers) ? "a" : "b", session: session, bank: bank)
+        session = try answer.execute(optionIDs: [succeeds(session.answers) ? "a" : "b"], session: session, bank: bank)
     }
     return session
 }
 
 private func answer(_ index: Int, difficulty: QuestionDifficulty) -> AssessmentAnswer {
-    .init(questionID: "extra-\(index)", optionID: "a", area: .concurrency, difficulty: difficulty,
+    .init(questionID: "extra-\(index)", optionIDs: ["a"], area: .concurrency, difficulty: difficulty,
           topic: "topic", isCorrect: true)
 }
 

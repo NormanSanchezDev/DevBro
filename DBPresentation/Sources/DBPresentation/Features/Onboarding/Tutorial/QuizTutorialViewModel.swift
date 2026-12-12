@@ -12,26 +12,25 @@ import Observation
 public final class QuizTutorialViewModel {
 
     public private(set) var uiState: QuizTutorialUI = .init()
-    private(set) var tour: TutorialTour = .waiting
+    private(set) var tour: TutorialTour = .introduction
     let router: AppRouter
     private let session: AppSessionViewModel?
-    private let tipDelay: Duration
 
     // MARK: - Initializer
-    public init(router: AppRouter, tipDelay: Duration = .seconds(5)) {
+    public init(router: AppRouter) {
         self.router = router
         self.session = nil
-        self.tipDelay = tipDelay
     }
 
-    public init(session: AppSessionViewModel, tipDelay: Duration = .seconds(5)) {
+    public init(session: AppSessionViewModel) {
         self.router = session.router
         self.session = session
-        self.tipDelay = tipDelay
     }
 
     var busy: Bool { session?.saving ?? false }
     var feedback: FlowMessage? { session?.error }
+
+    var showsIntroduction: Bool { tour == .introduction }
 
     var step: TutorialStep? {
         guard case .showing(let step) = tour else { return nil }
@@ -43,14 +42,8 @@ public final class QuizTutorialViewModel {
     }
 
     // MARK: - Actions
-    public func startTour() async {
-        guard tour == .waiting else { return }
-        do {
-            try await Task.sleep(for: tipDelay)
-        } catch {
-            return
-        }
-        guard tour == .waiting, let first = TutorialStep.allCases.first else { return }
+    public func dismissIntroduction() {
+        guard tour == .introduction, let first = TutorialStep.allCases.first else { return }
         tour = .showing(first)
     }
 

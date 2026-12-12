@@ -64,7 +64,7 @@ final class DevBroUITests: XCTestCase {
         }
 
         experienced.tap()
-        XCTAssertTrue(app.staticTexts["Tutorial de la prueba tecnica"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["popup_confirm"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(question.waitForExistence(timeout: 5))
         XCTAssertFalse(experienced.isSelected)
@@ -89,9 +89,21 @@ final class DevBroUITests: XCTestCase {
         XCTAssertFalse(next.isEnabled)
 
         let tipButton = app.buttons["spotlight_continue"]
+        let gotIt = app.buttons["popup_confirm"]
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
+        XCTAssertEqual(gotIt.label, "¡Entendido!")
+        XCTAssertTrue(app.staticTexts["¡Aprendamos a hacer tu prueba técnica!"].exists)
+        XCTAssertFalse(app.buttons["popup_cancel"].exists)
+        XCTAssertFalse(tipButton.exists)
+        let introductionScreenshot = XCTAttachment(screenshot: app.screenshot())
+        introductionScreenshot.name = "Popup de introducción"
+        introductionScreenshot.lifetime = .keepAlways
+        add(introductionScreenshot)
+        gotIt.tap()
         let titles = ["La pregunta", "La descripción", "El código", "La instrucción", "Las opciones", "Continuar"]
         for (index, title) in titles.enumerated() {
-            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: index == 0 ? 10 : 5))
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
+            XCTAssertFalse(gotIt.exists)
             XCTAssertTrue(tipButton.isHittable)
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = "Tutorial paso \(index + 1)"
@@ -102,8 +114,12 @@ final class DevBroUITests: XCTestCase {
 
         XCTAssertTrue(tipButton.waitForNonExistence(timeout: 5))
         XCTAssertTrue(next.isEnabled)
+        let finishedScreenshot = XCTAttachment(screenshot: app.screenshot())
+        finishedScreenshot.name = "Tutorial terminado"
+        finishedScreenshot.lifetime = .keepAlways
+        add(finishedScreenshot)
         next.tap()
-        let leftTutorial = app.staticTexts["Tutorial de la prueba tecnica"].waitForNonExistence(timeout: 10)
+        let leftTutorial = app.staticTexts["Vamos a iniciar con tu test"].waitForExistence(timeout: 10)
         let destination = XCTAttachment(screenshot: app.screenshot())
         destination.name = "Después del tutorial"
         destination.lifetime = .keepAlways
@@ -155,6 +171,9 @@ final class DevBroUITests: XCTestCase {
         if !experienced.isHittable { app.swipeUp() }
         experienced.tap()
 
+        let gotIt = app.buttons["popup_confirm"]
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
+        gotIt.tap()
         let tipButton = app.buttons["spotlight_continue"]
         XCTAssertTrue(tipButton.waitForExistence(timeout: 10))
         for _ in 0..<6 {

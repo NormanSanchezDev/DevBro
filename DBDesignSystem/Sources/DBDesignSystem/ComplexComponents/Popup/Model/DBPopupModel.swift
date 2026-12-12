@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Configures the localized texts of a confirmation popup.
+/// Configures the localized texts of a popup with one or two actions.
 ///
 /// ## Example
 ///
@@ -24,22 +24,22 @@ public struct DBPopupModel {
     let title: LocalizedStringKey
     let message: LocalizedStringKey
     let confirmTitle: LocalizedStringKey
-    let cancelTitle: LocalizedStringKey
+    let cancelTitle: LocalizedStringKey?
     let bundle: Bundle?
 
     /// Creates the content of a popup.
     ///
     /// - Parameters:
     ///   - title: The localized heading.
-    ///   - message: The localized question under the heading.
+    ///   - message: The localized text under the heading.
     ///   - confirmTitle: The localized label of the main action.
-    ///   - cancelTitle: The localized label of the action that gives up.
+    ///   - cancelTitle: The localized label of the action that gives up. `nil` shows only the main action.
     ///   - bundle: The bundle that owns the keys. `nil` uses the design system bundle.
     public init(
         title: LocalizedStringKey,
         message: LocalizedStringKey,
         confirmTitle: LocalizedStringKey,
-        cancelTitle: LocalizedStringKey,
+        cancelTitle: LocalizedStringKey? = nil,
         bundle: Bundle? = nil
     ) {
         self.title = title

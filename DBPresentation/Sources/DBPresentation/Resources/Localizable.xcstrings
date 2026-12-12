@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "tutorial_intro_confirm" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Got it!" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Entendido!" } } } },
+    "tutorial_intro_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Follow these simple steps to learn how to answer your technical test." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Sigue estos sencillos pasos para aprender a responder tu prueba técnica." } } } },
+    "tutorial_intro_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s learn how to take your technical test!" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Aprendamos a hacer tu prueba técnica!" } } } },
     "flow_cancel" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } } } },
     "quiz_ready_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Are you ready?" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Estás listo?" } } } },
     "quiz_ready_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s start your test" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Vamos a iniciar con tu test" } } } },
@@ -1294,22 +1297,6 @@
         }
       }
     },
-    "quiz.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the next screens you can see some this example to answer quiz."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En las siguientes pantallas verás algo como:"
-          }
-        }
-      }
-    },
     "quiz.disclaimer" : {
       "localizations" : {
         "en" : {
@@ -1546,22 +1533,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La pregunta"
-          }
-        }
-      }
-    },
-    "quiz.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial Quiz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial de la prueba tecnica"
           }
         }
       }

@@ -21,6 +21,8 @@ public enum DBButtonType: String, CaseIterable, Identifiable {
     case secondary
     /// A quiet action, shown as tinted text.
     case tertiary
+    /// A quiet action, shown as text in the theme's action color.
+    case highlight
     /// An unavailable action. The button ignores presses.
     case disabled
 

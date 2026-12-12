@@ -11,13 +11,13 @@ import Foundation
 /// Reads the reviewed question bank shipped with the app, one file per knowledge area.
 /// Entries that cannot be decoded, are invalid or repeat another one are left out.
 public struct BankQuestionRepository: QuestionBankRepository {
-    static let version = "1.0"
+    static let version = "2.0"
 
     private struct Entry: Decodable {
         let id: String
         let difficulty: QuestionDifficulty
         let topic: String
-        let correct: String
+        let correct: [String]
         let code: String?
         let en: Localized
         let es: Localized
@@ -25,7 +25,7 @@ public struct BankQuestionRepository: QuestionBankRepository {
 
     private struct Localized: Decodable {
         let statement: String
-        let context: String?
+        let context: String
         let options: [String]
         let explanation: String
     }
@@ -60,7 +60,7 @@ public struct BankQuestionRepository: QuestionBankRepository {
                 .map { question($0, area: area, spanish: language.hasPrefix("es")) }
                 .filter {
                     $0.isValid && identifiers.insert($0.id).inserted &&
-                    statements.insert($0.statement + ($0.pseudocode ?? "")).inserted
+                    statements.insert($0.statement + ($0.code ?? "")).inserted
                 }
         }
         guard !questions.isEmpty else { throw AssessmentError.bankUnavailable }
@@ -83,9 +83,9 @@ public struct BankQuestionRepository: QuestionBankRepository {
             topic: entry.topic,
             statement: text.statement,
             context: text.context,
-            pseudocode: entry.code,
+            code: entry.code,
             options: zip(letters, text.options).map { AssessmentOption(id: $0, text: $1) },
-            correctOptionID: entry.correct,
+            correctOptionIDs: Set(entry.correct),
             explanation: text.explanation
         )
     }

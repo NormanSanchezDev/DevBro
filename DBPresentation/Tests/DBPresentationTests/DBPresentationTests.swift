@@ -48,16 +48,20 @@ import Testing
 }
 
 @MainActor
-@Test func tutorialContinueUnlocksOnlyAfterTheTour() async {
+@Test func tutorialContinueUnlocksOnlyAfterTheTour() {
     let router = AppRouter()
-    let viewModel = QuizTutorialViewModel(router: router, tipDelay: .zero)
+    let viewModel = QuizTutorialViewModel(router: router)
+    #expect(viewModel.showsIntroduction)
+    #expect(viewModel.step == nil)
     #expect(!viewModel.canContinue)
     viewModel.showNextTip()
     viewModel.finishTutorial()
-    #expect(viewModel.tour == .waiting)
+    #expect(viewModel.tour == .introduction)
     #expect(router.path.isEmpty)
 
-    await viewModel.startTour()
+    viewModel.dismissIntroduction()
+    #expect(!viewModel.showsIntroduction)
+    #expect(viewModel.step == TutorialStep.allCases.first)
     var visited: [TutorialStep] = []
     while let step = viewModel.step {
         visited.append(step)
@@ -67,19 +71,10 @@ import Testing
     #expect(visited == TutorialStep.allCases)
     #expect(viewModel.tour == .finished)
 
-    await viewModel.startTour()
+    viewModel.dismissIntroduction()
     #expect(viewModel.tour == .finished)
     viewModel.finishTutorial()
     #expect(router.path == [.quiz])
-}
-
-@MainActor
-@Test func leavingBeforeTheDelayKeepsTheTourPending() async {
-    let viewModel = QuizTutorialViewModel(router: AppRouter(), tipDelay: .seconds(60))
-    let task = Task { await viewModel.startTour() }
-    task.cancel()
-    await task.value
-    #expect(viewModel.tour == .waiting)
 }
 
 @MainActor

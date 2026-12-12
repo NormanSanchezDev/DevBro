@@ -7,28 +7,31 @@
 
 import Foundation
 
-/// Grades the answer to the current question and returns the updated session.
+/// Grades the answer to the current question and returns the updated session. A question is
+/// answered correctly only when the selection is exactly its correct options.
 public struct AnswerAssessmentUseCase: Sendable {
     public init() {}
 
     public func execute(
-        optionID: String,
+        optionIDs: Set<String>,
         session: AssessmentSession,
         bank: QuestionBank
     ) throws -> AssessmentSession {
         guard let question = AdaptiveAssessment.nextQuestion(for: session, in: bank),
-              question.options.contains(where: { $0.id == optionID }) else {
+              !optionIDs.isEmpty,
+              optionIDs.isSubset(of: question.options.map(\.id)),
+              question.allowsMultipleSelection || optionIDs.count == 1 else {
             throw AssessmentError.invalidAnswer
         }
         var updated = session
         updated.answers.append(
             .init(
                 questionID: question.id,
-                optionID: optionID,
+                optionIDs: optionIDs,
                 area: question.area,
                 difficulty: question.difficulty,
                 topic: question.topic,
-                isCorrect: optionID == question.correctOptionID
+                isCorrect: optionIDs == question.correctOptionIDs
             )
         )
         return updated

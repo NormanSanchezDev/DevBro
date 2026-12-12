@@ -71,4 +71,18 @@ public struct DBTextModel {
         self.textAlignment = textAlignment
         self.type = type
     }
+
+    func tinted(_ color: Color) -> DBTextModel {
+        DBTextModel(
+            text,
+            type: type,
+            isBold: isBold,
+            isMultiline: isMultiline,
+            isFromHtml: isFromHtml,
+            customColor: customColor ?? color,
+            textAlignment: textAlignment,
+            bundle: bundle,
+            onTapClick: onTapClick
+        )
+    }
 }

@@ -9,6 +9,8 @@ import SwiftUI
 
 /// Presents a question with its code, instruction and answers on a single surface.
 ///
+/// The question title uses the accent color unless its model sets a color.
+///
 /// Every block is a spotlight target named by ``DBQuestionCardPart``.
 ///
 /// ## Example
@@ -38,7 +40,7 @@ public struct DBQuestionCard: View {
             if let caption = model.caption {
                 DBText(model: caption)
             }
-            DBText(model: model.questionTitle)
+            DBText(model: model.questionTitle.tinted(theme.colors.accent))
                 .dbSpotlightTarget(DBQuestionCardPart.title)
             if let description = model.questionDescription {
                 DBText(model: description)

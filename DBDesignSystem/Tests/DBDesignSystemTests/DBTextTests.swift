@@ -3,6 +3,11 @@ import Testing
 @testable import DBDesignSystem
 
 struct DBTextTests {
+    @Test func tintingKeepsAColorTheModelAlreadySets() {
+        #expect(DBTextModel("title").tinted(.purple).customColor == .purple)
+        #expect(DBTextModel("title", customColor: .red).tinted(.purple).customColor == .red)
+    }
+
     @MainActor @Test func localizedHTMLOnlyLinksTheLabelWithoutUnderlining() throws {
         let folder = FileManager.default.temporaryDirectory
             .appendingPathComponent("DBTextTests-\(UUID().uuidString).bundle")

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A confirmation card with a title, a message, a main action and a way out.
+/// A card with a title, a message, a main action and an optional way out.
 ///
 /// `dbPopup(_:onConfirm:onCancel:)` centers it over a darkened screen, so features
 /// rarely create it directly.
@@ -38,8 +38,8 @@ public struct DBPopup: View {
     /// - Parameters:
     ///   - model: The localized texts.
     ///   - onConfirm: Runs when the main action is pressed.
-    ///   - onCancel: Runs when the user gives up.
-    public init(model: DBPopupModel, onConfirm: @escaping () -> Void, onCancel: @escaping () -> Void) {
+    ///   - onCancel: Runs when the user gives up. Never runs if the model has no cancel title.
+    public init(model: DBPopupModel, onConfirm: @escaping () -> Void, onCancel: @escaping () -> Void = {}) {
         self.model = model
         self.onConfirm = onConfirm
         self.onCancel = onCancel
@@ -57,8 +57,10 @@ public struct DBPopup: View {
             VStack(spacing: DBSpacing.space4) {
                 DBButton(model: .init(title: model.confirmTitle, bundle: model.bundle), onAction: onConfirm)
                     .accessibilityIdentifier("popup_confirm")
-                DBButton(model: .init(title: model.cancelTitle, type: .tertiary, bundle: model.bundle), onAction: onCancel)
-                    .accessibilityIdentifier("popup_cancel")
+                if let cancelTitle = model.cancelTitle {
+                    DBButton(model: .init(title: cancelTitle, type: .tertiary, bundle: model.bundle), onAction: onCancel)
+                        .accessibilityIdentifier("popup_cancel")
+                }
             }
             .padding(.top, DBSpacing.space8)
         }
