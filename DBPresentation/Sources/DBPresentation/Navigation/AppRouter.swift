@@ -22,7 +22,10 @@ public final class AppRouter {
         root = route
     }
     
+    public var current: AppRoute { path.last ?? root }
+
     public func push(_ route: AppRoute) {
+        guard current != route else { return }
         path.append(route)
     }
     

@@ -71,7 +71,7 @@ func programmingExperienceRendersOnCompactScreens(textSize: DynamicTypeSize) {
 @Test func startupAndWelcomeRenderOnCompactScreens() {
     let size = CGSize(width: 320, height: 568)
     let welcome = WelcomeView(viewModel: .init(router: AppRouter()))
-    let dependencies = AppDependencies(splashIcon: Image(systemName: "swift"))
+    let dependencies = sessionFixture().dependencies
     let welcomeImage = ImageRenderer(content: welcome.frame(width: size.width, height: size.height)).uiImage
     let startup = UIHostingController(rootView: RootView(dependencies: dependencies))
 

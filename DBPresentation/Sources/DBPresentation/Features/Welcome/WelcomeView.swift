@@ -26,7 +26,17 @@ public struct WelcomeView: View {
             }
             
         }.safeAreaInset(edge: .bottom, content: {
-            DBButton(model: viewModel.uiState.buttonModel, onAction: viewModel.start)
+            VStack(spacing: DBSpacing.space8) {
+                FlowFeedback(message: viewModel.feedback, busy: viewModel.busy)
+                DBButton(model: viewModel.uiState.buttonModel, onAction: viewModel.start)
+                    .disabled(viewModel.busy)
+                if viewModel.showsSignIn {
+                    DBButton(model: .init(title: "auth_existing_account", type: .tertiary, bundle: .module),
+                             onAction: viewModel.signIn)
+                        .disabled(viewModel.busy)
+                }
+            }
+            .padding(.horizontal, DBSpacing.small)
         })
     }
 

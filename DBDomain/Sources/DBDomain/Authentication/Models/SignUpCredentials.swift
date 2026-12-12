@@ -1,7 +1,1 @@
-//
-//  SignUpCredentials.swift
-//  DBDomain
-//
-//  Created by Norman Sánchez on 11/12/26.
-//
-
+public typealias SignUpCredentials = SignInCredentials

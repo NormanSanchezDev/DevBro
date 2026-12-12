@@ -1,7 +1,4 @@
-//
-//  AuthState.swift
-//  DBDomain
-//
-//  Created by Norman Sánchez on 11/12/26.
-//
-
+public enum AuthState: Sendable, Equatable {
+    case authenticated(AuthSession)
+    case signedOut
+}

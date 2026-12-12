@@ -19,7 +19,11 @@ struct FoundationModelsExecution: IntelligenceModelExecution {
     }
 
     func checkAvailability() throws {
-        switch SystemLanguageModel.default.availability {
+        try Self.checkAvailability(SystemLanguageModel.default.availability)
+    }
+
+    static func checkAvailability(_ availability: SystemLanguageModel.Availability) throws {
+        switch availability {
         case .available:
             return
         case .unavailable(let reason):
@@ -71,6 +75,20 @@ struct FoundationModelsExecution: IntelligenceModelExecution {
             "Original user request:"
             text
         }.content
+    }
+
+    func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
+        let session = LanguageModelSession(profile: InterviewerProfile())
+        let batch = try await session.respond(
+            to: """
+            Write five distinct questions on programming fundamentals for an initial learning assessment.
+            Use (language) for all learner-facing text. Cover control flow, functions, collections,
+            debugging, and application state. Give each question four unique choices and one correct answer.
+            Use a zero-based correct-answer index. Use Swift only when a snippet clarifies the question.
+            """,
+            generating: OnboardingQuestionBatch.self
+        ).content
+        return batch.questions.map(GeneratedAssessmentQuestion.init)
     }
 
     private static func logToolEvent(_ event: ToolEvent) {

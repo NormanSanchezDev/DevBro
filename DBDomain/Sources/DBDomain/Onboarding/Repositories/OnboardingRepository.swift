@@ -1,7 +1,8 @@
-//
-//  OnboardingRepository.swift
-//  DBDomain
-//
-//  Created by Norman Sánchez on 11/12/26.
-//
+public protocol OnboardingRepository: Sendable {
+    func load() async throws -> OnboardingProgress
+    func save(_ progress: OnboardingProgress) async throws
+}
 
+public protocol OnboardingQuizRepository: Sendable {
+    func generate(language: String) async throws -> [AssessmentQuestion]
+}

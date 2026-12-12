@@ -31,9 +31,11 @@ public struct DBButtonCard: View {
                     Text(model.title, bundle: model.bundle ?? .module)
                         .dbTypography(theme.typography.cardTitle)
                         .foregroundStyle(isProminent ? theme.colors.onPrimary : theme.colors.primaryText)
-                    Text(model.subtitle, bundle: model.bundle ?? .module)
-                        .dbTypography(theme.typography.body)
-                        .foregroundStyle(isProminent ? DBColor.Violet.pale : theme.colors.action)
+                    if let subtitle = model.subtitle {
+                        Text(subtitle, bundle: model.bundle ?? .module)
+                            .dbTypography(theme.typography.body)
+                            .foregroundStyle(isProminent ? DBColor.Violet.pale : theme.colors.action)
+                    }
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -45,8 +47,8 @@ public struct DBButtonCard: View {
             }
             .multilineTextAlignment(.leading)
             .padding(.horizontal, 27)
-            .padding(.vertical, 20)
-            .frame(minHeight: 113)
+            .padding(.vertical, model.subtitle == nil ? DBSpacing.small : 20)
+            .frame(minHeight: model.subtitle == nil ? DBSize.minimumTouchTarget : 113)
             .background {
                 shape.fill(
                     LinearGradient(

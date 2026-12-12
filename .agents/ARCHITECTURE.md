@@ -1,6 +1,6 @@
 # Arquitectura de DevBro
 
-DevBro implementa MVVM en la presentación y organiza el código en módulos con límites de Clean Architecture. Repository Pattern y Data Sources son el diseño previsto para features con acceso a datos. La app actual arranca desde `DBPresentation`, muestra Welcome y dispone de un motor de inteligencia independiente en `DBCore`.
+DevBro implementa MVVM en la presentación y organiza el código en módulos con límites de Clean Architecture. La autenticación y el onboarding usan repositorios y fuentes de datos. `DevBroApp` ensambla las dependencias y `RootView` resuelve el flujo de arranque.
 
 ## Mapa del repositorio
 
@@ -54,14 +54,14 @@ Cada paquete tiene su propio `Package.swift`, un target de biblioteca y un targe
 
 | Módulo | Responsabilidad | Dependencias locales declaradas |
 | --- | --- | --- |
-| [DevBro](../DevBro/DevBro/DevBroApp.swift) | Punto de entrada. Prepara `AppDependencies` y monta `RootView`. | `DBPresentation` |
-| [DBPresentation](../DBPresentation/Package.swift) | Pantallas, estado observable, composición de destinos, dependencias de UI y recursos de features. | `DBDesignSystem`, `DBCore` |
-| [DBDesignSystem](../DBDesignSystem/Package.swift) | Tokens, tema, componentes reutilizables y recursos propios. | Ninguna |
+| [DevBro](../DevBro/DevBro/DevBroApp.swift) | Punto de entrada. Prepara `AppDependencies` y monta `RootView`. | `DBPresentation`, `DBData`, `DBDomain`, `DBCore` |
+| [DBPresentation](../DBPresentation/Package.swift) | Pantallas, estado observable, composición de destinos, dependencias de UI y recursos de features. | `DBDesignSystem`, `DBDomain` |
+| [DBDesignSystem](../DBDesignSystem/Package.swift) | Tokens, tema, componentes reutilizables y recursos propios. | Lottie |
 | [DBCore](../DBCore/Package.swift) | Fachada de inteligencia, perfiles, rutas de ejecución, catálogo y sesiones con Foundation Models. | Ninguna |
-| [DBDomain](../DBDomain/Package.swift) | Lugar previsto para entidades, casos de uso y contratos de repositorio. Actualmente contiene un `hello()` de plantilla. | Ninguna |
-| [DBData](../DBData/Package.swift) | Lugar previsto para repositorios concretos, fuentes de datos y mapeo. Actualmente contiene un `hello()` de plantilla. | `DBDomain`, con ruta declarada como `DBDomain` |
+| [DBDomain](../DBDomain/Package.swift) | Entidades, contratos, casos de uso y reglas de autenticación y onboarding. | Ninguna |
+| [DBData](../DBData/Package.swift) | Repositorios, integración con Supabase, persistencia local y adaptador del quiz. | `DBDomain`, `DBCore`, Supabase |
 
-El workspace resuelve `DBData` y `DBDomain` como paquetes hermanos. En cambio, al abrir `DBData` de forma aislada, Xcode busca `DBData/DBDomain` por la ruta literal `DBDomain` y falla al resolverla. Revisa los dos puntos de entrada cuando toques ese manifiesto. El manifiesto de `DBPresentation` declara `DBCore`, pero las pantallas actuales todavía no llaman a `BroIntelligenceCore`. [Manifiesto de DBData](../DBData/Package.swift) · [Fuentes de DBData](../DBData/Sources/DBData/DBData.swift) · [Fuentes de DBDomain](../DBDomain/Sources/DBDomain/DBDomain.swift)
+La app construye el cliente de Supabase y BroIntelligence una vez por grafo. Inyecta las fuentes en sus repositorios y los repositorios en los casos de uso de `AppDependencies`. Presentation obtiene el quiz mediante el contrato de Domain y `DBData` llama a Core.
 
 ## Welcome como referencia de MVVM
 
@@ -93,5 +93,5 @@ El recorrido previsto es `View → ViewModel → caso de uso → contrato de rep
 
 - Define en `DBDomain` las entidades, los contratos y los casos de uso que requiera la feature. Mantén sus firmas libres de SwiftUI, modelos de componentes y DTO de infraestructura.
 - Implementa el repositorio, los Data Sources y el mapeo en `DBData`. El repositorio adapta datos a dominio y coordina el acceso a sus orígenes.
-- Inyecta la implementación desde la composición y entrega al ViewModel el caso de uso o contrato que consume. `AppDependencies` hoy contiene el ícono y la duración del splash, así que cualquier dependencia nueva se cablea como parte de la feature que la usa.
+- Ensambla las implementaciones en `DevBroApp` y entrega al ViewModel los casos de uso de su pantalla a través de `AppDependencies`.
 - Integra inteligencia por la fachada de `DBCore`. Las rutas de navegación y la presentación de estados o errores siguen siendo responsabilidad de Presentation. [DBCore](CORE.md)

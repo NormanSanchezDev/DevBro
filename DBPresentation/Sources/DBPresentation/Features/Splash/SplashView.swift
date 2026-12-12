@@ -13,8 +13,7 @@ public struct SplashView: View {
     @Environment(\.dbTheme) private var theme
     @State private var isAnimating = false
 
-    private let icon: Image
-    private let duration: Duration
+    private let viewModel: SplashViewModel
     private let onFinish: () -> Void
 
     public init(
@@ -22,27 +21,24 @@ public struct SplashView: View {
         duration: Duration,
         onFinish: @escaping () -> Void
     ) {
-        self.icon = icon
-        self.duration = duration
+        viewModel = SplashViewModel(icon: icon, duration: duration)
         self.onFinish = onFinish
     }
 
     public var body: some View {
         DBBackground(isAnimated: false) {
-            icon
-                .resizable()
-                .scaledToFit()
-                .frame(width: 168, height: 168)
-                .scaleEffect(isAnimating ? 1 : 0.86)
-                .rotationEffect(.degrees(isAnimating ? 0 : -5))
-                .shadow(
-                    color: theme.colors.accent.opacity(0.32),
-                    radius: 28,
-                    x: 0,
-                    y: 12
-                )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityHidden(true)
+            VStack(spacing: DBSpacing.small) {
+                viewModel.icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 168, height: 168)
+                    .scaleEffect(isAnimating ? 1 : 0.86)
+                    .rotationEffect(.degrees(isAnimating ? 0 : -5))
+                    .shadow(color: theme.colors.accent.opacity(0.32), radius: 28, y: 12)
+                    .accessibilityHidden(true)
+                DBText(model: viewModel.name)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .onAppear {
             guard !reduceMotion else { return }
@@ -52,7 +48,7 @@ public struct SplashView: View {
         }
         .task {
             do {
-                try await Task.sleep(for: duration)
+                try await Task.sleep(for: viewModel.duration)
             } catch {
                 return
             }
@@ -60,4 +56,11 @@ public struct SplashView: View {
         }
         .accessibilityAddTraits(.isModal)
     }
+}
+
+
+private struct SplashViewModel {
+    let icon: Image
+    let duration: Duration
+    let name = DBTextModel("DevBro", type: .title)
 }

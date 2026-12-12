@@ -4,10 +4,10 @@ La app usa una sola `NavigationStack` gestionada en `RootView`. Un `AppRouter` o
 
 ## Flujo de arranque
 
-1. `DevBroApp` construye `AppDependencies` con el ícono de la app y monta `RootView`. La duración del splash tiene un valor por defecto de dos segundos. [DevBroApp.swift](../DevBro/DevBro/DevBroApp.swift) · [AppDependencies.swift](../DBPresentation/Sources/DBPresentation/DI/AppDependencies.swift)
-2. `RootView` conserva `AppRouter()` en `@State`, enlaza `$router.path` a `NavigationStack(path:)` y renderiza `router.root`. Registra `.navigationDestination(for: AppRoute.self)` y usa `handleNavigation(for:)` en ambos casos. [RootView.swift](../DBPresentation/Sources/DBPresentation/Root/RootView.swift)
-3. El `switch` crea `WelcomeView(viewModel: .init(router: router))` para la única ruta actual, `.welcome`. El inicializador del ViewModel recibe la misma instancia que controla el stack. El `#Preview` de Welcome crea su propio router para aislar la vista. [AppRoute.swift](../DBPresentation/Sources/DBPresentation/Navigation/AppRoute.swift) · [WelcomeView.swift](../DBPresentation/Sources/DBPresentation/Features/Welcome/WelcomeView.swift)
-4. `SplashView` se presenta en un overlay sobre la navegación. Al terminar la espera, llama `onFinish` y `RootView` oculta el overlay con un fade. `RootView` publica `isIntroFinished`, que sirve para disparar animaciones de entrada cuando Welcome queda visible. `SplashView` reduce el movimiento cuando el entorno lo pide. [SplashView.swift](../DBPresentation/Sources/DBPresentation/Features/Splash/SplashView.swift) · [EnvironmentValues+Intro.swift](../DBPresentation/Sources/DBPresentation/Root/EnvironmentValues+Intro.swift)
+1. `DevBroApp` construye `AppDependencies` y monta `RootView`. Root conserva un solo `AppRouter`, enlaza su pila al `NavigationStack` y construye los destinos a través de `handleNavigation(for:)`.
+2. `AppSessionViewModel` carga el progreso, restaura y observa la sesión y procesa los callbacks de autenticación. Decide la raíz y recupera las rutas del onboarding desde los datos guardados. Los formularios y las pantallas educativas coordinan sus acciones mediante el mismo router.
+3. `SplashView` avisa que terminó su presentación. Si la sesión sigue sin resolverse, Root muestra carga. `isIntroFinished` activa las animaciones cuando el overlay ya salió y el destino está listo.
+4. Al entrar a Main, cerrar sesión o detectar que expiró, usa `setRoot` para vaciar la pila anterior.
 
 ## Operaciones y estado
 
@@ -29,4 +29,4 @@ La app usa una sola `NavigationStack` gestionada en `RootView`. Un `AppRouter` o
 3. Haz que la vista delegue el evento al ViewModel. El ViewModel usa `push` para permitir volver a la pantalla anterior o `setRoot` para iniciar otro flujo con la pila vacía. En producción, la pantalla recibe el router por inicializador.
 4. Verifica el recorrido completo y el regreso. Cuando cambias la raíz, comprueba también que se vació la pila. Si interviene el splash, verifica que el primer estado visible aparezca después de quitar el overlay.
 
-Welcome presenta su botón deshabilitado hasta que exista un destino y un evento de ViewModel que lo conecten. La ruta de pantalla `AppRoute` y la ruta de ejecución `IntelligenceRequest.Route` tienen propietarios y ciclos de vida separados. [WelcomeUI.swift](../DBPresentation/Sources/DBPresentation/Features/Welcome/Model/WelcomeUI.swift) · [DBCore](CORE.md)
+La ruta de pantalla `AppRoute` y la ruta de ejecución `IntelligenceRequest.Route` tienen propietarios y ciclos de vida separados. [WelcomeUI.swift](../DBPresentation/Sources/DBPresentation/Features/Welcome/Model/WelcomeUI.swift) · [DBCore](CORE.md)

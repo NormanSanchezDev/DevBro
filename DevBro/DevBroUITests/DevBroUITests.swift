@@ -24,9 +24,7 @@ final class DevBroUITests: XCTestCase {
 
     @MainActor
     func testWelcomeOpensExperienceInSpanish() {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX"]
-        app.launch()
+        let app = launchSpanishOnboarding()
 
         let start = app.buttons["Empezar"]
         XCTAssertTrue(start.waitForExistence(timeout: 8))
@@ -56,22 +54,67 @@ final class DevBroUITests: XCTestCase {
         let experienced = app.buttons.containing(
             NSPredicate(format: "label CONTAINS %@", "Ya sé programar")
         ).firstMatch
-        let beginnerFrame = beginner.frame
-        let experiencedFrame = experienced.frame
-
         beginner.tap()
+        XCTAssertTrue(app.staticTexts["Aprende al practicar"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
         XCTAssertTrue(beginner.isSelected)
-        XCTAssertEqual(beginner.frame, beginnerFrame)
-        XCTAssertEqual(experienced.frame, experiencedFrame)
+        if !experienced.isHittable {
+            app.swipeDown()
+        }
 
         experienced.tap()
+        XCTAssertTrue(app.staticTexts["Cómo funcionan los quizzes"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
         XCTAssertTrue(experienced.isSelected)
         XCTAssertFalse(beginner.isSelected)
-        XCTAssertEqual(beginner.frame, beginnerFrame)
-        XCTAssertEqual(experienced.frame, experiencedFrame)
 
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(start.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testBeginnerResumesAtRegistrationAndValidatesEmptyForm() throws {
+        let app = launchSpanishOnboarding()
+        let start = app.buttons["Empezar"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        start.tap()
+        let beginner = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Empiezo desde cero")).firstMatch
+        XCTAssertTrue(beginner.waitForExistence(timeout: 5))
+        if !beginner.isHittable { app.swipeUp() }
+        beginner.tap()
+
+        for title in ["Aprende al practicar", "Retoma tu aprendizaje", "Explora con Apple Intelligence"] {
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
+            let next = app.buttons["Continuar"]
+            XCTAssertTrue(next.exists)
+            if !next.isHittable { app.swipeUp() }
+            next.tap()
+        }
+
+        let ready = app.staticTexts["Casi todo listo"]
+        XCTAssertTrue(ready.waitForExistence(timeout: 5))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(ready.waitForExistence(timeout: 8))
+        app.buttons["Crear cuenta"].tap()
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.secureTextFields.firstMatch.exists)
+        app.buttons["Crear cuenta"].tap()
+        XCTAssertTrue(app.staticTexts["Revisa tu correo y contraseña."].waitForExistence(timeout: 5))
+        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .trait, .hitRegion])
+    }
+
+    @MainActor
+    private func launchSpanishOnboarding() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX"]
+        app.launchEnvironment["DEVBRO_SUPABASE_URL"] = "https://devbro-ui.example"
+        app.launchEnvironment["DEVBRO_SUPABASE_PUBLISHABLE_KEY"] = "sb_publishable_ui_fixture"
+        app.launchEnvironment["DEVBRO_UI_TEST_RUN"] = UUID().uuidString
+        app.launch()
+        return app
     }
 
     @MainActor

@@ -27,3 +27,6 @@ AI/
 /rtk/
 /.rtk/
 /CLAUDE.md
+
+# Local DevBro build configuration
+/DevBro/DevBro.local.xcconfig

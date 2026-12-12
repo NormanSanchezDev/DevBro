@@ -78,4 +78,8 @@ public struct BroIntelligenceCore: Sendable {
     public func generate(_ request: IntelligenceRequest) async throws -> String {
         try await orchestrator.execute(request)
     }
+    /// Generates structured programming questions in a request-local session.
+    public func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
+        try await orchestrator.generateOnboardingQuestions(language: language)
+    }
 }

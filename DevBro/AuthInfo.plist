@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>dev.normansanchez.DevBro.auth</string>
+            <key>CFBundleURLSchemes</key>
+            <array><string>$(DEVBRO_AUTH_URL_SCHEME)</string></array>
+        </dict>
+    </array>
+    <key>DEVBRO_SUPABASE_URL</key>
+    <string>$(DEVBRO_SUPABASE_URL)</string>
+    <key>DEVBRO_SUPABASE_PUBLISHABLE_KEY</key>
+    <string>$(DEVBRO_SUPABASE_PUBLISHABLE_KEY)</string>
+    <key>DEVBRO_CONFIRMATION_URL</key>
+    <string>$(DEVBRO_AUTH_URL_SCHEME)://auth/confirm</string>
+    <key>DEVBRO_OAUTH_URL</key>
+    <string>$(DEVBRO_AUTH_URL_SCHEME)://auth/oauth</string>
+    <key>DEVBRO_AUTH_PROVIDERS</key>
+    <string>$(DEVBRO_AUTH_PROVIDERS)</string>
+</dict>
+</plist>

@@ -25,6 +25,7 @@
         { "path": "<PRODUCTS>/DevBroUITests.xctest", "id": "D20B3E1B30CB1635000CEE20", "type": "wrapper.cfbundle", "index": false },
       ],
     },
+    { "path": "DevBro.xcconfig" },
   ],
   "targets": [
     {
@@ -32,6 +33,9 @@
       "id": "D20B3E0130CB1634000CEE20",
       "product": "Products/DevBro.app",
       "product-type": "application",
+      "specialized-configurations": [
+        { "name": "Debug", "file": "DevBro.xcconfig" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -39,6 +43,15 @@
       ],
       "package-product-members": [
         {
+          "product-name": "DBCore",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "DBData",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "DBDomain",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "DBPresentation",
           "build-phase": { "build-phase": "frameworks" },
         },
@@ -48,12 +61,14 @@
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
+        "DEVBRO_AUTH_URL_SCHEME": "dev.normansanchez.devbro",
         "DEVELOPMENT_TEAM": "WAFK7SAHVN",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "AuthInfo.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "DevBro",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.education",
-        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "NO",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UIStatusBarStyle": "UIStatusBarStyleDarkContent",

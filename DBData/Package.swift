@@ -16,7 +16,9 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(name: "DBDomain", path: "DBDomain")
+        .package(name: "DBDomain", path: "../DBDomain"),
+        .package(name: "DBCore", path: "../DBCore"),
+        .package(url: "https://github.com/supabase/supabase-swift.git", exact: "2.55.7")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -24,7 +26,9 @@ let package = Package(
         .target(
             name: "DBData",
             dependencies: [
-                .product(name: "DBDomain", package: "DBDomain")
+                .product(name: "DBDomain", package: "DBDomain"),
+                .product(name: "DBCore", package: "DBCore"),
+                .product(name: "Supabase", package: "supabase-swift")
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),

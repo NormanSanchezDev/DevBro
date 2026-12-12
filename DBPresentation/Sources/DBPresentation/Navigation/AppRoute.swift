@@ -13,4 +13,12 @@ public enum AppRoute: Hashable, Sendable {
     case chat
     case tutorial
     case quiz
+    case seniorityAssigned
+    case howItWorks
+    case registration
+    case signUp
+    case confirmation
+    case signIn
+    case authenticationError
+    case main
 }

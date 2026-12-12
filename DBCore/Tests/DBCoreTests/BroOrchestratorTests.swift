@@ -296,6 +296,11 @@ private actor ModelStub: IntelligenceModelExecution {
         if let unavailability { throw unavailability }
     }
 
+    func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
+        [.init(.init(question: language, description: "Choose the correct answer.", swiftCode: "let a = 1",
+                     answers: ["A", "B", "C", "D"], correctAnswer: 1, explanation: "An explanation."))]
+    }
+
     func analyze(_ text: String, catalogDescription: String) async throws -> RequestAnalysis {
         analyzedRequests.append(text)
         return try await analysis(text)
@@ -348,5 +353,80 @@ private struct TestGate: Sendable {
 
     func open() {
         opened.continuation.finish()
+    }
+}
+
+@Test func guidedOnboardingReusesCoreAvailabilityAndExecution() async throws {
+    let model = ModelStub()
+    let core = BroIntelligenceCore(orchestrator: .init(model: model, catalog: .standard))
+    let question = try #require(try await core.generateOnboardingQuestions(language: "Spanish").first)
+    #expect(question.title == "Spanish")
+    #expect(question.description == "Choose the correct answer.")
+    #expect(question.swiftCode == "let a = 1")
+    #expect(question.options == ["A", "B", "C", "D"])
+    #expect(question.correctIndex == 1)
+    #expect(await model.analyzedRequests.isEmpty)
+    let unavailable = BroIntelligenceCore(orchestrator: .init(
+        model: ModelStub(unavailability: .modelUnavailable(.deviceNotEligible)), catalog: .standard
+    ))
+    await #expect(throws: IntelligenceError.modelUnavailable(.deviceNotEligible)) {
+        try await unavailable.generateOnboardingQuestions(language: "Spanish")
+    }
+}
+
+@Test func programmingAndDesignToolsCarryTheSelectedContext() async throws {
+    let coder = CoderTool()
+    let design = DesignTool()
+    #expect(coder.name == "coder")
+    #expect(design.name == "design")
+    let code = try await coder.call(arguments: .init(programmingLanguage: .kotlin, request: "collections"))
+    #expect(code.contains("Kotlin"))
+    #expect(code.contains("collections"))
+    for style in DesignStyle.allCases {
+        #expect(!style.title.isEmpty)
+        let output = try await design.call(arguments: .init(style: style))
+        #expect(output.contains(style.rawValue))
+    }
+}
+
+@Test(arguments: [
+    IntelligenceError.emptyRequest,
+    .modelUnavailable(.deviceNotEligible), .modelUnavailable(.appleIntelligenceNotEnabled),
+    .modelUnavailable(.modelNotReady), .modelUnavailable(.unknown),
+    .needsInformation("Which language?"), .unsupportedRequest("Outside the catalog."),
+    .unsupportedCapability(.imageAnalysis), .unsupportedCapability(.codeValidation),
+    .unsupportedCapability(.externalRetrieval), .unsupportedCapability(.codeGeneration),
+    .invalidAnalysis, .missingProfile(.designer), .missingTool("coder"), .concurrentRequests
+])
+func errorsHavePresentationMessages(error: IntelligenceError) {
+    #expect(error.errorDescription?.isEmpty == false)
+}
+
+@Test func interviewerAndAnalyzerProfilesBuildRequestLocalSessions() {
+    let interviewer = LanguageModelSession(profile: InterviewerProfile(developerExpert: .android))
+    let analyzer = LanguageModelSession(profile: AnalyzerProfile(catalogDescription: "Swift and Android"))
+    #expect(!interviewer.isResponding)
+    #expect(!analyzer.isResponding)
+}
+
+@Test func coreMapsUnavailableOnDeviceModelsWithoutInferring() async throws {
+    typealias Availability = SystemLanguageModel.Availability
+    try FoundationModelsExecution.checkAvailability(Availability.available)
+    #expect(throws: IntelligenceError.modelUnavailable(.deviceNotEligible)) {
+        try FoundationModelsExecution.checkAvailability(.unavailable(.deviceNotEligible))
+    }
+    #expect(throws: IntelligenceError.modelUnavailable(.appleIntelligenceNotEnabled)) {
+        try FoundationModelsExecution.checkAvailability(.unavailable(.appleIntelligenceNotEnabled))
+    }
+    #expect(throws: IntelligenceError.modelUnavailable(.modelNotReady)) {
+        try FoundationModelsExecution.checkAvailability(.unavailable(.modelNotReady))
+    }
+    let core = BroIntelligenceCore()
+    await #expect(throws: IntelligenceError.emptyRequest) { try await core.generate(" ") }
+    let instance = FoundationModelsExecution()
+    if case .available = SystemLanguageModel.default.availability {
+        try instance.checkAvailability()
+    } else {
+        #expect(throws: IntelligenceError.self) { try instance.checkAvailability() }
     }
 }
