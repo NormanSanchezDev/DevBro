@@ -40,10 +40,6 @@ request can't run.
 - ``ProgrammingLanguage``
 - ``IntelligenceCapability``
 
-### Assessing a learner
-
-- ``GeneratedAssessmentQuestion``
-
 ### Types not yet connected to the routing catalog
 
 - ``CoderTool``

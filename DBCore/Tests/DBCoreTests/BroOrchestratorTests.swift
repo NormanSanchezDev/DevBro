@@ -296,9 +296,8 @@ private actor ModelStub: IntelligenceModelExecution {
         if let unavailability { throw unavailability }
     }
 
-    func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
-        [.init(.init(question: language, description: "Choose the correct answer.", swiftCode: "let a = 1",
-                     answers: ["A", "B", "C", "D"], correctAnswer: 1, explanation: "An explanation."))]
+    func explainAssessment(_ summary: String, language: String) async throws -> String {
+        "\(language): \(summary)"
     }
 
     func analyze(_ text: String, catalogDescription: String) async throws -> RequestAnalysis {
@@ -356,21 +355,16 @@ private struct TestGate: Sendable {
     }
 }
 
-@Test func guidedOnboardingReusesCoreAvailabilityAndExecution() async throws {
+@Test func assessmentExplanationReusesCoreAvailabilityAndExecution() async throws {
     let model = ModelStub()
     let core = BroIntelligenceCore(orchestrator: .init(model: model, catalog: .standard))
-    let question = try #require(try await core.generateOnboardingQuestions(language: "Spanish").first)
-    #expect(question.title == "Spanish")
-    #expect(question.description == "Choose the correct answer.")
-    #expect(question.swiftCode == "let a = 1")
-    #expect(question.options == ["A", "B", "C", "D"])
-    #expect(question.correctIndex == 1)
+    #expect(try await core.explainAssessment("Level: junior", language: "Spanish") == "Spanish: Level: junior")
     #expect(await model.analyzedRequests.isEmpty)
     let unavailable = BroIntelligenceCore(orchestrator: .init(
         model: ModelStub(unavailability: .modelUnavailable(.deviceNotEligible)), catalog: .standard
     ))
     await #expect(throws: IntelligenceError.modelUnavailable(.deviceNotEligible)) {
-        try await unavailable.generateOnboardingQuestions(language: "Spanish")
+        try await unavailable.explainAssessment("Level: junior", language: "Spanish")
     }
 }
 
@@ -403,7 +397,7 @@ func errorsHavePresentationMessages(error: IntelligenceError) {
 }
 
 @Test func interviewerAndAnalyzerProfilesBuildRequestLocalSessions() {
-    let interviewer = LanguageModelSession(profile: InterviewerProfile(developerExpert: .android))
+    let interviewer = LanguageModelSession(profile: InterviewerProfile())
     let analyzer = LanguageModelSession(profile: AnalyzerProfile(catalogDescription: "Swift and Android"))
     #expect(!interviewer.isResponding)
     #expect(!analyzer.isResponding)

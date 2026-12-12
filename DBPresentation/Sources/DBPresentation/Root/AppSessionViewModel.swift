@@ -17,6 +17,8 @@ public final class AppSessionViewModel {
     let router: AppRouter
     let authentication: AuthenticationUseCases
     let onboarding: OnboardingUseCases
+    private let assessments: AssessmentUseCases
+    private(set) var synchronization: Task<Void, Never>?
     private let callbackURLs: [URL]
     private(set) var startup = Startup.loading
     private(set) var session: AuthSession?
@@ -37,6 +39,7 @@ public final class AppSessionViewModel {
         self.router = router
         authentication = dependencies.authentication
         onboarding = dependencies.onboarding
+        assessments = dependencies.assessment
         callbackURLs = dependencies.callbackURLs
     }
 
@@ -138,6 +141,7 @@ public final class AppSessionViewModel {
                 }
             }
             if router.root != .main { router.setRoot(.main) }
+            synchronize()
         case .signedOut:
             let wasAuthenticated = session != nil || router.root == .main
             session = nil
@@ -182,7 +186,6 @@ public final class AppSessionViewModel {
 
     public func advance(from source: AppRoute, to step: OnboardingStep,
                  update: (inout OnboardingProgress) -> Void = { _ in }) async {
-        NSLog("DBTRACE advance source=%@ current=%@ saving=%d session=%d", "\(source)", "\(router.current)", saving ? 1 : 0, session == nil ? 0 : 1)
         guard router.current == source, !saving, session == nil else { return }
         var updated = progress
         updated.step = step
@@ -236,6 +239,24 @@ public final class AppSessionViewModel {
         router.push(.authenticationError)
     }
 
+    /// Uploads the pending assessments of the signed in account without blocking the flow.
+    /// Failures stay pending and are retried on the next call.
+    public func synchronize() {
+        guard let userID = session?.user.id else { return }
+        synchronization = Task { [useCase = assessments.synchronize] in
+            _ = try? await useCase.execute(for: userID)
+        }
+    }
+
+    func finishSynchronization() async {
+        if let synchronization { await synchronization.value }
+    }
+
+    private func reserveAssessment(for userID: UUID) async {
+        guard let assessmentID = progress.assessment?.id else { return }
+        try? await assessments.synchronize.reserve(assessmentID, for: userID)
+    }
+
     public func drainAuthState() async {
         guard !authenticating, !saving, let state = deferredState else { return }
         deferredState = nil
@@ -249,6 +270,7 @@ public final class AppSessionViewModel {
         updated.pendingEmailConfirmed = nil
         if confirmation { updated.step = .confirmation }
         guard await save(updated) else { return false }
+        await reserveAssessment(for: userID)
         if confirmation { router.setRoot(.confirmation) }
         return true
     }
@@ -266,7 +288,7 @@ public final class AppSessionViewModel {
         var updated = progress
         updated.pendingUserID = authenticated.user.id
         updated.pendingOAuthRegistration = nil
-        _ = await save(updated)
+        if await save(updated) { await reserveAssessment(for: authenticated.user.id) }
     }
 
     public func receive(_ url: URL, fromBrowser: Bool = false) async {

@@ -34,6 +34,9 @@ struct DevBroApp: App {
         var progressFile = support.appending(
             path: GlobalConstants.progressFilePath
         )
+        var assessmentsFile = support.appending(
+            path: GlobalConstants.assessmentsFilePath
+        )
         #if DEBUG
         if let id = ProcessInfo.processInfo
             .environment[GlobalConstants.environmentVariableUITestRun]
@@ -41,6 +44,9 @@ struct DevBroApp: App {
             ) {
                 progressFile = FileManager.default.temporaryDirectory.appending(
                     path: GlobalConstants.getTemporaryPath(id)
+                )
+                assessmentsFile = FileManager.default.temporaryDirectory.appending(
+                    path: GlobalConstants.getTemporaryAssessmentsPath(id)
                 )
             }
         #endif
@@ -59,8 +65,15 @@ struct DevBroApp: App {
                 file: progressFile
             )
         )
-        let quiz = BroIntelligenceQuizRepository(
-            core: BroIntelligenceCore()
+        let assessments = AssessmentRepositoryImpl(
+            source: AssessmentFileDataSource(
+                file: assessmentsFile
+            )
+        )
+        let remoteAssessments = AssessmentRemoteRepositoryImpl(
+            source: SupabaseAssessmentDataSource(
+                client: client
+            )
         )
         return AppDependencies(
             splashIcon:
@@ -93,8 +106,15 @@ struct DevBroApp: App {
             onboarding: .init(
                 load: .init(repository: progress),
                 save: .init(repository: progress),
-                complete: .init(repository: progress),
-                quiz: .init(repository: quiz)
+                complete: .init(repository: progress)
+            ),
+            assessment: .init(
+                bank: BankQuestionRepository(),
+                local: assessments,
+                remote: remoteAssessments,
+                insight: BroIntelligenceInsightRepository(
+                    core: BroIntelligenceCore()
+                )
             ),
             providers: configuration.providers,
             confirmationURL: configuration.supabase.confirmationURL,

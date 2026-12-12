@@ -5,7 +5,6 @@
 //  Created by Norman Sánchez on 12/12/26.
 //
 
-import Foundation
 import Observation
 
 @MainActor
@@ -61,7 +60,6 @@ public final class QuizTutorialViewModel {
     }
 
     public func selectAnswer(at index: Int) {
-        NSLog("DBTRACE select %d", index)
         guard uiState.question.options.indices.contains(index) else { return }
         for position in uiState.question.options.indices {
             uiState.question.options[position].isChecked = position == index
@@ -69,7 +67,6 @@ public final class QuizTutorialViewModel {
     }
 
     public func finishTutorial() {
-        NSLog("DBTRACE finish tour=%@ route=%@", "\(tour)", "\(router.current)")
         guard tour == .finished else { return }
         guard let session else {
             router.push(.quiz)

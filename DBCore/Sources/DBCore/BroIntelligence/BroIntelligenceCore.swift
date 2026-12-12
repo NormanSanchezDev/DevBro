@@ -108,25 +108,25 @@ public struct BroIntelligenceCore: Sendable {
         try await orchestrator.execute(request)
     }
 
-    /// Generates structured programming questions in a request-local session.
+    /// Writes a short, personalized explanation of an assessment result in a request-local
+    /// session. It only words the result: scoring stays with the caller.
     ///
-    /// The questions cover control flow, functions, collections, debugging and
-    /// application state, for an initial learning assessment.
-    ///
-    /// - Parameter language: The language requested for learner-facing text.
-    /// - Returns: Five generated questions, each with four options.
+    /// - Parameters:
+    ///   - summary: The level, scores and areas of the result, as plain text.
+    ///   - language: The language requested for the explanation.
+    /// - Returns: The model's explanation.
     /// - Throws: An ``IntelligenceError`` if the model is unavailable, a Foundation
     ///   Models error, or `CancellationError`.
-    ///
-    /// - Warning: The prompt currently contains the literal text `(language)`, so
-    ///   `language` has no effect on the generated text.
     ///
     /// ## Example
     ///
     /// ```swift
-    /// let questions = try await intelligence.generateOnboardingQuestions(language: "Spanish")
+    /// let text = try await intelligence.explainAssessment(
+    ///     "Level: junior. Strengths: testing. To improve: concurrency.",
+    ///     language: "Spanish"
+    /// )
     /// ```
-    public func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
-        try await orchestrator.generateOnboardingQuestions(language: language)
+    public func explainAssessment(_ summary: String, language: String) async throws -> String {
+        try await orchestrator.explainAssessment(summary, language: language)
     }
 }

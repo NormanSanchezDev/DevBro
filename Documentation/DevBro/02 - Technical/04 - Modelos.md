@@ -11,12 +11,14 @@ Hay cuatro clases de modelo. No se mezclan.
 
 ## Entidad de dominio
 
-`struct` o `enum`, `Sendable`, con las reglas dentro. `QuizAssessment` valida que haya cinco preguntas y calcula el nivel:
+`struct` o `enum`, `Sendable`, con las reglas dentro. `AssessmentSession` guarda las respuestas y sabe si la evaluación terminó:
 
 ```swift
-public struct QuizAssessment: Codable, Sendable, Equatable {
-    public let questions: [AssessmentQuestion]
-    public private(set) var answers: [Int] = []
+public struct AssessmentSession: Codable, Sendable, Equatable {
+    public let id: UUID
+    public let bankVersion: String
+    public let seed: UInt64
+    public private(set) var answers: [AssessmentAnswer]
 }
 ```
 
@@ -47,7 +49,7 @@ extension DBFlowFeedbackModel {
 
 ## Estados y errores de presentación
 
-`FlowMessage` traduce `AuthenticationError` y `AssessmentError` a una clave de texto. Si añades un caso, añade su clave al catálogo. La prueba `everyFlowMessageHasTextInThePresentationCatalog` falla si falta.
+`FlowMessage` traduce `AuthenticationError` y los fallos del flujo a una clave de texto. Si añades un caso, añade su clave al catálogo. La prueba `everyFlowMessageHasTextInThePresentationCatalog` falla si falta.
 
 ## DTO
 

@@ -1,12 +1,16 @@
 # Deuda técnica
 
-Pendientes conocidos a 11/12/2026, por prioridad.
+Pendientes conocidos a 12/12/2026, por prioridad.
 
 ## Errores visibles
 
-1. **El quiz ignora el idioma.** `FoundationModelsExecution.generateOnboardingQuestions` escribe `(language)` en el prompt en lugar de `\(language)`. El modelo responde en inglés y repite el literal en las preguntas.
-2. **Datos dinámicos tratados como claves.** Nombre, correo, preguntas y opciones del quiz llegan a `DBText` o `DBButtonCard` como `LocalizedStringKey`. `DBText` además detecta HTML, así que una pregunta sobre `<a href>` o un nombre con etiquetas puede renderizarse como enlace. Conviene una entrada `verbatim` en los modelos de componente.
-3. **Preguntas largas como título.** El enunciado del quiz usa el estilo de título y ocupa buena parte de la pantalla.
+1. **Datos dinámicos tratados como claves.** Nombre y correo llegan a `DBText` o `DBButtonCard` como `LocalizedStringKey`. `DBText` además detecta HTML, así que un nombre con etiquetas puede renderizarse como enlace. Conviene una entrada `verbatim` en los modelos de componente. El quiz interpola los textos del banco para mostrarlos tal cual.
+2. **Preguntas largas como título.** El enunciado del quiz usa el estilo de título y ocupa buena parte de la pantalla.
+
+## Evaluación
+
+- Los umbrales de nivel son provisionales y falta calibrarlos con intentos reales.
+- No se puede repetir la evaluación a petición del usuario.
 
 ## Diseño
 

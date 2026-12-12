@@ -24,6 +24,7 @@ public struct DBCheckModel {
     let body: DBTextModel?
     let state: DBCheckState
     let onChange: ((Bool) -> Void)?
+    let identifier: String?
 
     /// Configures the visual indicator used inside another control.
     ///
@@ -35,6 +36,7 @@ public struct DBCheckModel {
         title = nil
         body = nil
         onChange = nil
+        identifier = nil
     }
 
     /// Configures a standalone check with a visible, accessible label.
@@ -44,12 +46,15 @@ public struct DBCheckModel {
     ///   - body: Optional supporting text.
     ///   - state: The current selection state.
     ///   - onChange: Receives the proposed selected value after a press.
+    ///   - identifier: An accessibility identifier for the control.
     public init(
         title: DBTextModel,
         body: DBTextModel? = nil,
         state: DBCheckState,
-        onChange: @escaping (Bool) -> Void
+        onChange: @escaping (Bool) -> Void,
+        identifier: String? = nil
     ) {
+        self.identifier = identifier
         self.title = title
         self.body = body
         self.state = state

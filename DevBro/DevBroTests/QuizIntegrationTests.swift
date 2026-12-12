@@ -5,14 +5,11 @@ import FoundationModels
 import Testing
 
 @Test(.enabled(if: SystemLanguageModel.default.isAvailable, "Requires an available on-device model."))
-func onboardingQuestionsGenerateOnDevice() async throws {
-    let questions = try await BroIntelligenceCore().generateOnboardingQuestions(language: "Spanish")
-    #expect(questions.count == 5)
-    for question in questions {
-        #expect(!question.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-        #expect(!question.description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-        #expect(Set(question.options).count == 4)
-        #expect(question.options.indices.contains(question.correctIndex))
-    }
+func assessmentResultIsExplainedOnDevice() async throws {
+    let explanation = try await BroIntelligenceCore().explainAssessment(
+        "Estimated level: junior. Strengths: testingAndQuality. To improve: concurrency.",
+        language: "Spanish"
+    )
+    #expect(!explanation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 }
 #endif

@@ -57,5 +57,6 @@ public struct MainContainerView: View {
             }
             .disabled(viewModel.busy)
         }
+        .task { await viewModel.load() }
     }
 }

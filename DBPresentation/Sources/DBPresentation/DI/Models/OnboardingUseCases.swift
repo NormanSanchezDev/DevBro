@@ -12,13 +12,11 @@ public struct OnboardingUseCases: Sendable {
     let load: GetOnboardingProgressUseCase
     let save: SaveOnboardingProgressUseCase
     let complete: CompleteOnboardingUseCase
-    let quiz: GenerateOnboardingQuizUseCase
 
     public init(load: GetOnboardingProgressUseCase, save: SaveOnboardingProgressUseCase,
-                complete: CompleteOnboardingUseCase, quiz: GenerateOnboardingQuizUseCase) {
+                complete: CompleteOnboardingUseCase) {
         self.load = load
         self.save = save
         self.complete = complete
-        self.quiz = quiz
     }
 }

@@ -6,8 +6,10 @@ import Testing
 @testable import DBPresentation
 
 @MainActor
-func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool = false)
-    -> (model: AppSessionViewModel, dependencies: AppDependencies, auth: TestAuth, progress: TestProgress) {
+func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool = false,
+                    assessments: TestAssessments = .init(), remote: TestRemote = .init())
+    -> (model: AppSessionViewModel, dependencies: AppDependencies, auth: TestAuth, progress: TestProgress,
+        assessments: TestAssessments, remote: TestRemote) {
     let auth = TestAuth(authenticated: authenticated)
     let store = TestProgress(progress: progress)
     let dependencies = AppDependencies(
@@ -18,12 +20,14 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
                               current: .init(repository: auth), observe: .init(repository: auth),
                               signOut: .init(repository: auth)),
         onboarding: .init(load: .init(repository: store), save: .init(repository: store),
-                          complete: .init(repository: store), quiz: .init(repository: TestQuiz())),
+                          complete: .init(repository: store)),
+        assessment: .init(bank: TestBank(), local: assessments, remote: remote, insight: TestInsight()),
         providers: [.google],
         confirmationURL: URL(string: "devbro://auth/confirm")!,
         oauthURL: URL(string: "devbro://auth/oauth")!
     )
-    return (AppSessionViewModel(router: AppRouter(), dependencies: dependencies), dependencies, auth, store)
+    return (AppSessionViewModel(router: AppRouter(), dependencies: dependencies), dependencies, auth, store,
+            assessments, remote)
 }
 
 @MainActor
@@ -58,16 +62,10 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     #expect(tutorial.uiState.question.options.map(\.isChecked) == [false, false, true])
     tutorial.finishTutorial()
     while model.router.current != .quiz { await Task.yield() }
-    let quiz = QuizViewModel(session: model, generate: fixture.dependencies.onboarding.quiz)
-    await quiz.load(language: "Spanish")
-    #expect(quiz.total == 5)
-    for index in 0..<5 {
-        quiz.select(0)
-        await quiz.advance(expectedIndex: index)
-        await quiz.advance(expectedIndex: index)
-    }
+    await completeQuiz(model, dependencies: fixture.dependencies)
     #expect(model.router.current == .seniorityAssigned)
-    #expect(model.progress.assessment?.level == .appliedPractice)
+    #expect(model.progress.assessment?.answers.count == 28)
+    #expect(await fixture.assessments.stored.first?.result.estimatedLevel == .senior)
     let resumed = sessionFixture(progress: await fixture.progress.snapshot())
     await resumed.model.restore()
     #expect(resumed.model.router.path == [.programmingExperience, .tutorial, .quiz, .seniorityAssigned])
@@ -116,7 +114,7 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await model.receive(valid)
     #expect(model.router.root == .main)
     #expect(model.progress.pendingUserID == nil)
-    #expect(model.progress.completions.keys.contains(fixture.auth.session.user.id))
+    #expect(model.progress.completedUserIDs.contains(fixture.auth.session.user.id))
     #expect(await fixture.auth.callbacks == 2)
 }
 
@@ -144,7 +142,8 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await form.submit()
     #expect(model.router.root == .main)
     #expect(model.router.path.isEmpty)
-    let main = MainContainerViewModel(user: fixture.auth.session.user, session: model, signOut: fixture.dependencies.authentication.signOut)
+    let main = MainContainerViewModel(user: fixture.auth.session.user, session: model, signOut: fixture.dependencies.authentication.signOut,
+                                     assessments: fixture.dependencies.assessment.get)
     await main.leave()
     #expect(model.router.root == .signIn)
 }
@@ -165,7 +164,7 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await viewModel.restart()
     #expect(model.router.root == .welcome)
     #expect(model.progress.pendingEmail == nil)
-    #expect(model.progress.completions.isEmpty)
+    #expect(model.progress.completedUserIDs.isEmpty)
 }
 
 actor TestAuth: AuthenticationRepository {
@@ -225,14 +224,6 @@ actor TestProgress: OnboardingRepository {
     }
 }
 
-struct TestQuiz: OnboardingQuizRepository {
-    func generate(language: String) async throws -> [AssessmentQuestion] {
-        (0..<5).map {
-            .init(title: "Question \($0)", description: "Choose one.", swiftCode: nil, options: ["A", "B", "C", "D"], correctIndex: 0)
-        }
-    }
-}
-
 @MainActor
 @Test func authenticationAndOnboardingScreensRenderAtAccessibilitySize() async throws {
     let fixture = sessionFixture()
@@ -279,7 +270,8 @@ struct TestQuiz: OnboardingQuizRepository {
     try render(EmailConfirmationView(viewModel: .init(session: model, resend: fixture.dependencies.authentication.resend)))
     try render(ErrorView(viewModel: .init(router: model.router, message: .invalidCredentials)))
     try render(MainContainerView(viewModel: .init(user: fixture.auth.session.user, session: model,
-                                                 signOut: fixture.dependencies.authentication.signOut)))
+                                                 signOut: fixture.dependencies.authentication.signOut,
+                                                 assessments: fixture.dependencies.assessment.get)))
     for message in FlowMessage.allCases {
         try render(DBFlowFeedback(model: .init(message: message, busy: true)))
     }
@@ -289,27 +281,6 @@ struct TestQuiz: OnboardingQuizRepository {
 func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
     let localized = String(localized: String.LocalizationValue(message.key), bundle: .module)
     #expect(localized != message.key)
-}
-
-@MainActor
-@Test func quizRecoversFromGenerationErrorWithoutAdvancing() async {
-    let fixture = sessionFixture()
-    let model = fixture.model
-    await model.restore()
-    await model.advance(from: .welcome, to: .experience)
-    await model.changeExperience(.experienced)
-    await model.advance(from: .tutorial, to: .quiz)
-    let quiz = QuizViewModel(session: model, generate: .init(repository: UnavailableQuiz()))
-    await quiz.load(language: "English")
-    #expect(quiz.feedback == .intelligenceDisabled)
-    #expect(quiz.question == nil)
-    #expect(model.router.current == .quiz)
-    let renderer = ImageRenderer(content: QuizView(viewModel: quiz).frame(width: 320, height: 568))
-    #expect(renderer.cgImage?.size == CGSize(width: 320, height: 568))
-}
-
-private struct UnavailableQuiz: OnboardingQuizRepository {
-    func generate(language: String) async throws -> [AssessmentQuestion] { throw AssessmentError.intelligenceDisabled }
 }
 
 @MainActor
@@ -323,37 +294,10 @@ private struct UnavailableQuiz: OnboardingQuizRepository {
     #expect(model.router.root == .signIn)
     #expect(model.session == nil)
     #expect(model.progress.pendingEmailConfirmed == true)
-    #expect(model.progress.completions.isEmpty)
+    #expect(model.progress.completedUserIDs.isEmpty)
     let resumed = sessionFixture(progress: await fixture.progress.snapshot())
     await resumed.model.restore()
     #expect(resumed.model.router.root == .signIn)
-}
-
-@MainActor
-@Test func generatedQuizAndLearningRecommendationRender() async throws {
-    let fixture = sessionFixture()
-    let model = fixture.model
-    await model.restore()
-    await model.advance(from: .welcome, to: .experience)
-    await model.changeExperience(.experienced)
-    await model.advance(from: .tutorial, to: .quiz)
-    let viewModel = QuizViewModel(session: model, generate: fixture.dependencies.onboarding.quiz)
-    await viewModel.load(language: "English")
-    viewModel.select(1)
-    let size = CGSize(width: 320, height: 568)
-    let quiz = ImageRenderer(content: QuizView(viewModel: viewModel).frame(width: size.width, height: size.height))
-    #expect(quiz.cgImage?.size == size)
-    for index in 0..<5 {
-        viewModel.select(index < 3 ? 0 : 1)
-        await viewModel.advance(expectedIndex: index)
-    }
-    let resultModel = SeniorityAssignedViewModel(session: model)
-    let result = ImageRenderer(content: SeniorityAssignedView(viewModel: resultModel)
-        .frame(width: size.width, height: size.height))
-    #expect(result.cgImage?.size == size)
-    await resultModel.next()
-    #expect(model.router.current == .howItWorks)
-    #expect(model.progress.assessment?.level == .foundations)
 }
 
 @MainActor

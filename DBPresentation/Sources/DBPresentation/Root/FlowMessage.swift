@@ -12,9 +12,6 @@ public enum FlowMessage: CaseIterable, Sendable {
     case emailUnconfirmed
     case unavailable
     case quizFailed
-    case deviceUnsupported
-    case intelligenceDisabled
-    case modelPreparing
     case emailSent
 
     /// Translates an authentication failure. Unknown errors become ``unavailable``.
@@ -28,16 +25,6 @@ public enum FlowMessage: CaseIterable, Sendable {
         }
     }
 
-    /// Translates a quiz generation failure. Unknown errors become ``quizFailed``.
-    public init(assessment error: any Error) {
-        switch error as? AssessmentError {
-        case .deviceUnsupported: self = .deviceUnsupported
-        case .intelligenceDisabled: self = .intelligenceDisabled
-        case .modelPreparing: self = .modelPreparing
-        default: self = .quizFailed
-        }
-    }
-
     /// The key in this module's string catalog.
     public var key: String {
         switch self {
@@ -48,9 +35,6 @@ public enum FlowMessage: CaseIterable, Sendable {
         case .emailUnconfirmed: "flow_email_unconfirmed"
         case .unavailable: "flow_unavailable"
         case .quizFailed: "flow_quiz_failed"
-        case .deviceUnsupported: "flow_device_unsupported"
-        case .intelligenceDisabled: "flow_intelligence_disabled"
-        case .modelPreparing: "flow_model_preparing"
         case .emailSent: "flow_email_sent"
         }
     }

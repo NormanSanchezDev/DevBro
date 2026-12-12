@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The layout of a flow step: background, header, scrolling content and bottom actions.
+/// The layout of a flow step: background, optional header, scrolling content and bottom actions.
 ///
 /// Actions stay pinned in the bottom safe area while the content scrolls.
 ///
@@ -14,18 +14,18 @@ import SwiftUI
 /// }
 /// ```
 public struct DBFlowPage<Content: View, Actions: View>: View {
-    private let header: DBHeaderModel
+    private let header: DBHeaderModel?
     private let content: Content
     private let actions: Actions
 
-    /// Creates a page with a header, the content shown below it and its actions.
+    /// Creates a page with its content, its actions and an optional header.
     ///
     /// - Parameters:
-    ///   - header: The title and subtitle at the top of the scrolling content.
+    ///   - header: The title and subtitle at the top of the scrolling content. `nil` shows none.
     ///   - content: The views below the header, stacked vertically.
     ///   - actions: The buttons of the bottom bar, primary action first.
     public init(
-        header: DBHeaderModel,
+        header: DBHeaderModel? = nil,
         @ViewBuilder content: () -> Content,
         @ViewBuilder actions: () -> Actions
     ) {
@@ -38,8 +38,10 @@ public struct DBFlowPage<Content: View, Actions: View>: View {
         DBBackground {
             ScrollView {
                 VStack(alignment: .leading, spacing: DBSpacing.small) {
-                    DBHeaderView(model: header)
-                        .accessibilityAddTraits(.isHeader)
+                    if let header {
+                        DBHeaderView(model: header)
+                            .accessibilityAddTraits(.isHeader)
+                    }
                     content
                 }
                 .frame(maxWidth: .infinity)

@@ -1,6 +1,364 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "flow_cancel" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } } } },
+    "quiz_ready_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Are you ready?" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Estás listo?" } } } },
+    "quiz_ready_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s start your test" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Vamos a iniciar con tu test" } } } },
+    "%@" : {
+
+    },
+    "area_concurrency" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concurrency and asynchrony"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concurrencia y asincronía"
+          }
+        }
+      }
+    },
+    "area_dataAndPersistence" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data and persistence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos y persistencia"
+          }
+        }
+      }
+    },
+    "area_dataStructuresAndAlgorithms" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data structures and algorithms"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estructuras de datos y algoritmos"
+          }
+        }
+      }
+    },
+    "area_designPatterns" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design patterns"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patrones de diseño"
+          }
+        }
+      }
+    },
+    "area_designPrinciples" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software design principles"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principios de diseño de software"
+          }
+        }
+      }
+    },
+    "area_engineeringPractices" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engineering practices"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prácticas de ingeniería"
+          }
+        }
+      }
+    },
+    "area_objectOrientedProgramming" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Object-oriented programming"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programación orientada a objetos"
+          }
+        }
+      }
+    },
+    "area_programmingFundamentals" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programming fundamentals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fundamentos de programación"
+          }
+        }
+      }
+    },
+    "area_programmingParadigms" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programming paradigms"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paradigmas de programación"
+          }
+        }
+      }
+    },
+    "area_softwareArchitecture" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software architecture"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquitectura de software"
+          }
+        }
+      }
+    },
+    "area_systemsDesign" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systems design"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diseño de sistemas"
+          }
+        }
+      }
+    },
+    "area_testingAndQuality" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testing and quality"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pruebas y calidad"
+          }
+        }
+      }
+    },
+    "assessment_alignment_beginner" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current knowledge aligns with Beginner engineering competencies."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conocimientos actuales corresponden a competencias de ingeniería de nivel Principiante."
+          }
+        }
+      }
+    },
+    "assessment_alignment_junior" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current knowledge aligns with Junior engineering competencies."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conocimientos actuales corresponden a competencias de ingeniería de nivel Junior."
+          }
+        }
+      }
+    },
+    "assessment_alignment_midLevel" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current knowledge aligns with Mid-Level engineering competencies."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conocimientos actuales corresponden a competencias de ingeniería de nivel Mid-Level."
+          }
+        }
+      }
+    },
+    "assessment_alignment_senior" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current knowledge aligns with Senior engineering competencies."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conocimientos actuales corresponden a competencias de ingeniería de nivel Senior."
+          }
+        }
+      }
+    },
+    "assessment_improvements" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your next learning opportunities"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus próximas oportunidades de aprendizaje"
+          }
+        }
+      }
+    },
+    "assessment_progress %lld %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question %lld · Phase %lld of 4"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta %lld · Fase %lld de 4"
+          }
+        }
+      }
+    },
+    "assessment_result_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your engineering level"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nivel de ingeniería"
+          }
+        }
+      }
+    },
+    "assessment_strengths" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your strengths"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus fortalezas"
+          }
+        }
+      }
+    },
+    "assessment_unevaluated" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not evaluated yet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todavía sin evaluar"
+          }
+        }
+      }
+    },
     "auth_back_to_welcome" : {
       "localizations" : {
         "en" : {
@@ -395,23 +753,6 @@
         }
       }
     },
-    "flow_device_unsupported" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This device doesn’t support Apple Intelligence. Go back to review your options."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este dispositivo no admite Apple Intelligence. Regresa para revisar tus opciones."
-          }
-        }
-      }
-    },
     "flow_email_sent" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -446,19 +787,18 @@
         }
       }
     },
-    "flow_intelligence_disabled" : {
-      "extractionState" : "stale",
+    "flow_finish" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable Apple Intelligence in Settings and try again."
+            "value" : "Finish"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa Apple Intelligence en Configuración e inténtalo de nuevo."
+            "value" : "Finalizar"
           }
         }
       }
@@ -530,23 +870,6 @@
         }
       }
     },
-    "flow_model_preparing" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence is still preparing the model. Try again when it’s ready."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence está preparando el modelo. Inténtalo cuando esté listo."
-          }
-        }
-      }
-    },
     "flow_previous" : {
       "localizations" : {
         "en" : {
@@ -579,18 +902,18 @@
         }
       }
     },
-    "flow_finish" : {
+    "flow_result_unavailable" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finish"
+            "value" : "We couldn’t load your result. Try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finalizar"
+            "value" : "No pudimos cargar tu resultado. Inténtalo de nuevo."
           }
         }
       }
@@ -807,98 +1130,70 @@
     "Key" : {
       "extractionState" : "manual"
     },
-    "level_applied" : {
+    "level_beginner" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Applied practice"
+            "value" : "Beginner"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Práctica aplicada"
+            "value" : "Principiante"
           }
         }
       }
     },
-    "level_applied_summary" : {
+    "level_junior" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apply your knowledge to practical exercises with code and application state."
+            "value" : "Junior"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplica tus conocimientos a ejercicios prácticos con código y estado de la aplicación."
+            "value" : "Junior"
           }
         }
       }
     },
-    "level_foundations" : {
+    "level_midLevel" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foundations"
+            "value" : "Mid-Level"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fundamentos"
+            "value" : "Mid-Level"
           }
         }
       }
     },
-    "level_foundations_summary" : {
+    "level_senior" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Build confidence applying core concepts to short programming problems."
+            "value" : "Senior"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Practica los conceptos básicos al resolver problemas cortos de programación."
-          }
-        }
-      }
-    },
-    "level_start" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inicio"
-          }
-        }
-      }
-    },
-    "level_start_summary" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with simple exercises on variables, conditions, and reading code."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empieza con ejercicios sencillos sobre variables, condiciones y lectura de código."
+            "value" : "Senior"
           }
         }
       }
@@ -931,38 +1226,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Te damos la bienvenida a DevBro"
-          }
-        }
-      }
-    },
-    "quiz_progress %lld %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Question %lld of %lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregunta %lld de %lld"
-          }
-        }
-      }
-    },
-    "quiz_summary" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Answer a few questions to find a starting point for your learning."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Responde unas preguntas para encontrar un punto de partida para tu aprendizaje."
           }
         }
       }

@@ -102,21 +102,76 @@ final class DevBroUITests: XCTestCase {
 
         XCTAssertTrue(tipButton.waitForNonExistence(timeout: 5))
         XCTAssertTrue(next.isEnabled)
-        Thread.sleep(forTimeInterval: 3)
-        NSLog("DBTRACE test tap1")
         next.tap()
-        Thread.sleep(forTimeInterval: 3)
-        NSLog("DBTRACE test tap2")
-        if next.exists { next.tap() }
-        Thread.sleep(forTimeInterval: 3)
-        NSLog("DBTRACE test press")
-        if next.exists { next.press(forDuration: 0.2) }
         let leftTutorial = app.staticTexts["Tutorial de la prueba tecnica"].waitForNonExistence(timeout: 10)
         let destination = XCTAttachment(screenshot: app.screenshot())
         destination.name = "Después del tutorial"
         destination.lifetime = .keepAlways
         add(destination)
         XCTAssertTrue(leftTutorial)
+
+        let confirm = app.buttons["popup_confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Vamos a iniciar con tu test"].exists)
+        let popupScreenshot = XCTAttachment(screenshot: app.screenshot())
+        popupScreenshot.name = "Popup de inicio"
+        popupScreenshot.lifetime = .keepAlways
+        add(popupScreenshot)
+        confirm.tap()
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
+
+        XCTAssertTrue(app.staticTexts["Pregunta 1 · Fase 1 de 4"].waitForExistence(timeout: 8))
+        let answer = app.descendants(matching: .any)["answer_a"].firstMatch
+        XCTAssertTrue(answer.waitForExistence(timeout: 5))
+        let firstScreenshot = XCTAttachment(screenshot: app.screenshot())
+        firstScreenshot.name = "Primera pregunta"
+        firstScreenshot.lifetime = .keepAlways
+        add(firstScreenshot)
+        if !answer.isHittable { app.swipeUp() }
+        answer.tap()
+        XCTAssertTrue(next.isEnabled)
+        next.tap()
+        let second = app.staticTexts["Pregunta 2 · Fase 1 de 4"]
+        XCTAssertTrue(second.waitForExistence(timeout: 5))
+        let quizScreenshot = XCTAttachment(screenshot: app.screenshot())
+        quizScreenshot.name = "Segunda pregunta"
+        quizScreenshot.lifetime = .keepAlways
+        add(quizScreenshot)
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(second.waitForExistence(timeout: 10))
+        XCTAssertFalse(confirm.exists)
+    }
+
+    @MainActor
+    func testCancellingTheQuizReturnsToWelcome() {
+        let app = launchSpanishOnboarding()
+        let start = app.buttons["Empezar"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        start.tap()
+        let experienced = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Ya sé programar")).firstMatch
+        XCTAssertTrue(experienced.waitForExistence(timeout: 5))
+        if !experienced.isHittable { app.swipeUp() }
+        experienced.tap()
+
+        let tipButton = app.buttons["spotlight_continue"]
+        XCTAssertTrue(tipButton.waitForExistence(timeout: 10))
+        for _ in 0..<6 {
+            XCTAssertTrue(tipButton.waitForExistence(timeout: 5))
+            tipButton.tap()
+        }
+        XCTAssertTrue(tipButton.waitForNonExistence(timeout: 5))
+        app.buttons["Continuar"].tap()
+
+        let cancel = app.buttons["popup_cancel"]
+        XCTAssertTrue(cancel.waitForExistence(timeout: 8))
+        cancel.tap()
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.navigationBars.buttons.firstMatch.exists)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
     }
 
     @MainActor

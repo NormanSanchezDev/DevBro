@@ -14,9 +14,7 @@ public struct CompleteOnboardingUseCase: Sendable {
         var result = progress
         result.hasAuthenticated = true
         if result.pendingUserID == userID {
-            if !result.completions.keys.contains(userID) {
-                result.completions.updateValue(result.assessment?.level, forKey: userID)
-            }
+            result.completedUserIDs.insert(userID)
             result.resetDraft()
         }
         try await repository.save(result)

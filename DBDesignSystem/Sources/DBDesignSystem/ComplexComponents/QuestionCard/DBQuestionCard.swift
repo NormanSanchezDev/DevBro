@@ -40,11 +40,15 @@ public struct DBQuestionCard: View {
             }
             DBText(model: model.questionTitle)
                 .dbSpotlightTarget(DBQuestionCardPart.title)
-            DBText(model: model.questionDescription)
-                .dbSpotlightTarget(DBQuestionCardPart.description)
+            if let description = model.questionDescription {
+                DBText(model: description)
+                    .dbSpotlightTarget(DBQuestionCardPart.description)
+            }
 
-            DBCodeVisualizer(code: model.questionCode)
-                .dbSpotlightTarget(DBQuestionCardPart.code)
+            if let code = model.questionCode {
+                DBCodeVisualizer(code: code)
+                    .dbSpotlightTarget(DBQuestionCardPart.code)
+            }
 
             DBText(model: model.disclaimer)
                 .dbSpotlightTarget(DBQuestionCardPart.disclaimer)

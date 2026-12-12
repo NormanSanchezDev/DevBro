@@ -14,41 +14,6 @@ func rejectsInvalidAddresses(email: String) {
     #expect(throws: AuthenticationError.invalidInput) { try SignInCredentials(email: credentials.email, password: "") }
 }
 
-@Test(arguments: 0...5)
-func assessmentUsesRubricAndIgnoresStaleAnswers(correct: Int) throws {
-    var assessment = try QuizAssessment(questions: questions())
-    #expect(assessment.level == nil)
-    assessment.answer(0, at: 1)
-    assessment.answer(4, at: 0)
-    #expect(assessment.answers.isEmpty)
-    for index in 0..<5 {
-        assessment.answer(index < correct ? 0 : 1, at: index)
-        assessment.answer(1, at: index)
-    }
-    let expected: [LearningLevel] = [.start, .start, .foundations, .foundations, .appliedPractice, .appliedPractice]
-    #expect(assessment.level == expected[correct])
-    #expect(assessment.answers.count == 5)
-}
-
-@Test func rejectsIncompleteAndAmbiguousBatches() {
-    let valid = questions()
-    #expect(throws: AssessmentError.invalidQuestions) { try QuizAssessment(questions: Array(valid.prefix(4))) }
-    #expect(throws: AssessmentError.invalidQuestions) {
-        try QuizAssessment(questions: Array(repeating: valid[0], count: 5))
-    }
-    for invalid in [
-        AssessmentQuestion(title: " ", description: "Test", swiftCode: nil, options: ["A", "B", "C", "D"], correctIndex: 0),
-        AssessmentQuestion(title: "Title", description: " ", swiftCode: nil, options: ["A", "B", "C", "D"], correctIndex: 0),
-        AssessmentQuestion(title: "Title", description: "Test", swiftCode: nil, options: ["A", "B", "C", "D"], correctIndex: 4),
-        AssessmentQuestion(title: "Title", description: "Test", swiftCode: nil, options: ["A", " a ", "C", "D"], correctIndex: 0),
-        AssessmentQuestion(title: "Title", description: "Test", swiftCode: nil, options: ["A", "B", " ", "D"], correctIndex: 0)
-    ] {
-        #expect(throws: AssessmentError.invalidQuestions) {
-            try QuizAssessment(questions: [invalid] + Array(valid.dropFirst()))
-        }
-    }
-}
-
 @Test func completionAssociatesOnlyTheMatchingAccount() async throws {
     let repository = ProgressRepository()
     let save = SaveOnboardingProgressUseCase(repository: repository)
@@ -62,19 +27,13 @@ func assessmentUsesRubricAndIgnoresStaleAnswers(correct: Int) throws {
     try await save.execute(progress)
     let other = try await complete.execute(progress, for: UUID())
     #expect(other.pendingUserID == owner)
-    #expect(other.completions.isEmpty)
+    #expect(other.completedUserIDs.isEmpty)
     let finished = try await complete.execute(other, for: owner)
     #expect(finished.hasAuthenticated)
     #expect(finished.step == .welcome)
     #expect(finished.pendingUserID == nil)
-    #expect(finished.completions.keys.contains(owner))
+    #expect(finished.completedUserIDs.contains(owner))
     #expect(try await load.execute() == finished)
-}
-
-@Test func generationReturnsAValidatedAssessment() async throws {
-    let result = try await GenerateOnboardingQuizUseCase(repository: QuizRepository()).execute(language: "Spanish")
-    #expect(result.questions.count == 5)
-    #expect(result.isValid)
 }
 
 @Test func authenticationOperationsForwardToTheRepository() async throws {
@@ -99,18 +58,10 @@ func assessmentUsesRubricAndIgnoresStaleAnswers(correct: Int) throws {
     #expect(!AuthSession(user: session.user, expiresAt: .distantPast).isValid)
 }
 
-private func questions() -> [AssessmentQuestion] {
-    (0..<5).map { .init(title: "Question \($0)", description: "Choose one.", swiftCode: nil, options: ["A", "B", "C", "D"], correctIndex: 0) }
-}
-
 private actor ProgressRepository: OnboardingRepository {
     var progress = OnboardingProgress()
     func load() -> OnboardingProgress { progress }
     func save(_ progress: OnboardingProgress) { self.progress = progress }
-}
-
-private struct QuizRepository: OnboardingQuizRepository {
-    func generate(language: String) async throws -> [AssessmentQuestion] { questions() }
 }
 
 private actor AuthRepository: AuthenticationRepository {

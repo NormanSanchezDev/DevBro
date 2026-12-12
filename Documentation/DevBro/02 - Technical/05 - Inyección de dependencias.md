@@ -9,7 +9,7 @@ DevBroApp.assemble
   cliente y fuentes de datos
     → RepositoryImpl
       → UseCase
-        → AuthenticationUseCases / OnboardingUseCases
+        → AuthenticationUseCases / OnboardingUseCases / AssessmentUseCases
           → AppDependencies
             → RootView
               → ViewModel de cada pantalla
@@ -23,7 +23,9 @@ let progress = OnboardingRepositoryImpl(source: OnboardingFileDataSource(file: p
 AppDependencies(
     ...
     onboarding: .init(load: .init(repository: progress), save: .init(repository: progress),
-                      complete: .init(repository: progress), quiz: .init(repository: quiz)),
+                      complete: .init(repository: progress)),
+    assessment: .init(bank: BankQuestionRepository(), local: assessments,
+                      remote: remoteAssessments, insight: insight),
     ...
 )
 ```
@@ -34,7 +36,7 @@ AppDependencies(
 
 ```swift
 case .quiz:
-    QuizView(viewModel: .init(session: session, generate: dependencies.onboarding.quiz))
+    QuizView(viewModel: .init(session: session, useCases: dependencies.assessment))
 ```
 
 `AppSessionViewModel` es el estado compartido del flujo (sesión, progreso y router). Las pantallas lo reciben por inicializador, no por `@Environment`.
@@ -59,4 +61,4 @@ case .quiz:
 
 ## Pruebas
 
-`AppSessionTests.swift` define `sessionFixture`, que monta el grafo completo con `TestAuth`, `TestProgress` y `TestQuiz`. Los dobles cumplen los protocolos de dominio, así que no hace falta red ni disco.
+`AppSessionTests.swift` define `sessionFixture`, que monta el grafo completo con `TestAuth`, `TestProgress`, `TestBank`, `TestAssessments`, `TestRemote` y `TestInsight`. Los dobles cumplen los protocolos de dominio, así que no hace falta red ni disco.

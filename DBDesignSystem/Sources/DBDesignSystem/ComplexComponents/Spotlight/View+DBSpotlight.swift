@@ -26,7 +26,7 @@ extension View {
     /// Darkens the view except for one target and explains it with a tip.
     ///
     /// Apply it after any safe area inset so the inset content is covered too. While a
-    /// target is set, only the tip accepts touches and VoiceOver focus.
+    /// target is set, only the tip accepts touches, and it is modal for VoiceOver.
     ///
     /// ```swift
     /// content
@@ -45,16 +45,15 @@ extension View {
         tip: DBSpotlightTipModel?,
         onContinue: @escaping () -> Void
     ) -> some View {
-        accessibilityHidden(target != nil && tip != nil)
-            .overlayPreferenceValue(DBSpotlightPreferenceKey.self) { anchors in
-                if let target, let tip {
-                    DBSpotlightOverlay(
-                        anchor: anchors[target],
-                        target: target,
-                        tip: tip,
-                        onContinue: onContinue
-                    )
-                }
+        overlayPreferenceValue(DBSpotlightPreferenceKey.self) { anchors in
+            if let target, let tip {
+                DBSpotlightOverlay(
+                    anchor: anchors[target],
+                    target: target,
+                    tip: tip,
+                    onContinue: onContinue
+                )
             }
+        }
     }
 }

@@ -6,6 +6,7 @@
 //
 
 import DBDesignSystem
+import DBDomain
 import SwiftUI
 
 public struct QuizView: View {
@@ -21,13 +22,20 @@ public struct QuizView: View {
 
     // MARK: - Body
     public var body: some View {
-        DBFlowPage(header: viewModel.uiState.header) {
+        DBFlowPage {
             content
         } actions: {
             actions
         }
+        .id(viewModel.question?.id)
+        .dbPopup(viewModel.asksToStart ? viewModel.uiState.readyPopup : nil) {
+            viewModel.confirmStart()
+        } onCancel: {
+            Task { await viewModel.cancel() }
+        }
+        .navigationBarBackButtonHidden(viewModel.asksToStart)
         .task(id: retry) {
-            await viewModel.load(language: locale.language.languageCode?.identifier == "es" ? "Spanish" : "English")
+            await viewModel.load(language: locale.language.languageCode?.identifier ?? "en")
         }
     }
 
@@ -36,22 +44,41 @@ public struct QuizView: View {
     private var content: some View {
         DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
         if let question = viewModel.question {
-            let index = viewModel.index
-            ProgressView(value: Double(index + 1), total: Double(viewModel.total)) {
-                Text("quiz_progress \(index + 1) \(viewModel.total)", bundle: .module)
-            }
-            if let code = question.swiftCode, !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                DBCodeVisualizer(code: code).frame(minHeight: DBSize.size132)
-            }
-            ForEach(question.options.indices, id: \.self) { option in
-                DBCheck(model: .init(
-                    title: .init(LocalizedStringKey(question.options[option])),
-                    state: viewModel.selection == option ? .checked : .unchecked,
-                    onChange: { _ in viewModel.select(option) }
-                ))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .disabled(viewModel.busy)
-            }
+            let number = viewModel.answeredCount + 1
+            DBQuestionCard(
+                model: .init(
+                    caption: .init(
+                        "assessment_progress \(number) \(viewModel.phase)",
+                        type: .caption,
+                        customColor: .secondary,
+                        bundle: .module
+                    ),
+                    questionTitle: .init(
+                        "\(question.statement)",
+                        type: .title,
+                        isBold: true,
+                        textAlignment: .leading
+                    ),
+                    questionDescription: question.context.map {
+                        .init("\($0)", type: .title2, textAlignment: .leading)
+                    },
+                    questionCode: question.pseudocode,
+                    disclaimer: viewModel.uiState.disclaimer,
+                    answers: answers(to: question)
+                )
+            )
+            .disabled(viewModel.busy)
+        }
+    }
+
+    private func answers(to question: AssessmentQuestion) -> [DBCheckModel] {
+        question.options.map { option in
+            DBCheckModel(
+                title: .init("\(option.text)", isMultiline: true),
+                state: viewModel.selection == option.id ? .checked : .unchecked,
+                onChange: { _ in viewModel.select(option.id) },
+                identifier: "answer_\(option.id)"
+            )
         }
     }
 
@@ -59,7 +86,7 @@ public struct QuizView: View {
     @ViewBuilder
     private var actions: some View {
         if viewModel.question != nil {
-            let index = viewModel.index
+            let index = viewModel.answeredCount
             DBButton(model: viewModel.uiState.continueButton) {
                 Task { await viewModel.advance(expectedIndex: index) }
             }
@@ -76,7 +103,7 @@ public struct QuizView: View {
 #Preview {
     QuizView(viewModel: QuizViewModel(
         session: .preview(root: .quiz),
-        generate: AppDependencies.preview.onboarding.quiz
+        useCases: AppDependencies.preview.assessment
     ))
 }
 #endif

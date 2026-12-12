@@ -28,6 +28,17 @@ func spotlightDimsTheScreenAroundItsTarget(part: DBQuestionCardPart) throws {
     #expect(try plain.pngData() != highlighted.pngData())
 }
 
+@MainActor
+@Test func questionCardRendersWithoutDescriptionOrCode() throws {
+    let card = DBQuestionCard(model: .init(
+        questionTitle: .init("Pregunta", type: .title),
+        disclaimer: .init("Selecciona una respuesta"),
+        answers: [.init(title: .init("Respuesta"), state: .checked, onChange: { _ in }, identifier: "answer_a")]
+    ))
+    let renderer = ImageRenderer(content: card.frame(width: 320, height: 480))
+    #expect(try #require(renderer.cgImage).width == 320)
+}
+
 @Test func spotlightShapeKeepsItsHoleWhenAnimated() {
     var shape = DBSpotlightShape(hole: CGRect(x: 1, y: 2, width: 3, height: 4))
     shape.animatableData = CGRect(x: 10, y: 20, width: 30, height: 40).animatableData

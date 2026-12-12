@@ -12,6 +12,7 @@ import Foundation
 public enum GlobalConstants {
     static let environmentVariableUITestRun: String = "DEVBRO_UI_TEST_RUN"
     static let progressFilePath: String = "DevBro/onboarding.json"
+    static let assessmentsFilePath: String = "DevBro/assessments.json"
     static let httpProtocol: String = "http"
     static let secureHttpProtocol: String = "https"
     static let devProviders: String = "DEVBRO_AUTH_PROVIDERS"
@@ -27,5 +28,10 @@ public enum GlobalConstants {
     ///   A static function to proview temproraryPath by ID
     static func getTemporaryPath(_ id: UUID) -> String {
         "DevBro/UI-tests/\(id).json"
+    }
+
+    /// The temporary assessments file of one UI test run.
+    static func getTemporaryAssessmentsPath(_ id: UUID) -> String {
+        "DevBro/UI-tests/\(id)-assessments.json"
     }
 }

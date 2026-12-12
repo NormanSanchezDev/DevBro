@@ -66,6 +66,7 @@ public struct DBCheck: View {
             .buttonStyle(.plain)
             .disabled(model.state == .disabled)
             .accessibilityAddTraits(model.state == .checked ? .isSelected : [])
+            .accessibilityIdentifier(model.identifier ?? "")
         } else {
             indicator("checkmark.circle.fill")
                 .opacity(model.state == .checked ? 1 : 0)

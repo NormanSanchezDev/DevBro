@@ -16,8 +16,7 @@ import Testing
     draft.step = .confirmation
     draft.pendingUserID = user
     draft.pendingEmail = "dev@example.com"
-    draft.completions.updateValue(nil, forKey: UUID())
-    draft.completions.updateValue(.foundations, forKey: UUID())
+    draft.completedUserIDs = [UUID(), UUID()]
     try await repository.save(draft)
     let reopened = OnboardingRepositoryImpl(source: OnboardingFileDataSource(file: file))
     #expect(try await reopened.load() == draft)

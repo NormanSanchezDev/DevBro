@@ -10,7 +10,8 @@ import DBDomain
 import SwiftUI
 
 /// An in-memory repository that only feeds SwiftUI previews.
-struct PreviewRepository: AuthenticationRepository, OnboardingRepository, OnboardingQuizRepository {
+struct PreviewRepository: AuthenticationRepository, OnboardingRepository,
+    QuestionBankRepository, AssessmentRepository, AssessmentRemoteRepository, AssessmentInsightRepository {
 
     // MARK: - Authentication
     func signIn(email: String, password: String) async throws -> AuthSession { throw AuthenticationError.unavailable }
@@ -26,7 +27,14 @@ struct PreviewRepository: AuthenticationRepository, OnboardingRepository, Onboar
     // MARK: - Onboarding
     func load() async throws -> OnboardingProgress { .init() }
     func save(_ progress: OnboardingProgress) async throws {}
-    func generate(language: String) async throws -> [AssessmentQuestion] { [] }
+
+    // MARK: - Assessment
+    func bank(language: String) async throws -> QuestionBank { throw AssessmentError.bankUnavailable }
+    func records() async throws -> [AssessmentRecord] { [] }
+    func upsert(_ record: AssessmentRecord) async throws {}
+    func submit(_ record: AssessmentRecord, for userID: UUID) async throws {}
+    func latest(for userID: UUID) async throws -> AssessmentRecord? { nil }
+    func explain(_ result: AssessmentResult, language: String) async throws -> String { "" }
 }
 
 extension AppDependencies {
@@ -46,9 +54,9 @@ extension AppDependencies {
             onboarding: .init(
                 load: .init(repository: repository),
                 save: .init(repository: repository),
-                complete: .init(repository: repository),
-                quiz: .init(repository: repository)
+                complete: .init(repository: repository)
             ),
+            assessment: .init(bank: repository, local: repository, remote: repository, insight: repository),
             providers: [.google, .apple],
             confirmationURL: URL(filePath: "/preview/confirm"),
             oauthURL: URL(filePath: "/preview/oauth")

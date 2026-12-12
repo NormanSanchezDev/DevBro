@@ -29,12 +29,12 @@ struct BroOrchestrator: Sendable {
         return try await generate(request.text, task: task, configuration: configuration)
     }
 
-    func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
+    func explainAssessment(_ summary: String, language: String) async throws -> String {
         try Task.checkCancellation()
         try model.checkAvailability()
-        let questions = try await model.generateOnboardingQuestions(language: language)
+        let explanation = try await model.explainAssessment(summary, language: language)
         try Task.checkCancellation()
-        return questions
+        return explanation
     }
 
     private func resolve(_ analysis: RequestAnalysis) throws -> (IntelligenceRequest.Route, String) {

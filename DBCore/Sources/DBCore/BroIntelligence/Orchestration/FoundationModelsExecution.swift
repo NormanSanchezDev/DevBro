@@ -77,18 +77,18 @@ struct FoundationModelsExecution: IntelligenceModelExecution {
         }.content
     }
 
-    func generateOnboardingQuestions(language: String) async throws -> [GeneratedAssessmentQuestion] {
+    func explainAssessment(_ summary: String, language: String) async throws -> String {
         let session = LanguageModelSession(profile: InterviewerProfile())
-        let batch = try await session.respond(
+        return try await session.respond(
             to: """
-            Write five distinct questions on programming fundamentals for an initial learning assessment.
-            Use (language) for all learner-facing text. Cover control flow, functions, collections,
-            debugging, and application state. Give each question four unique choices and one correct answer.
-            Use a zero-based correct-answer index. Use Swift only when a snippet clarifies the question.
-            """,
-            generating: OnboardingQuestionBatch.self
+            Explain this assessment result to the person who took it, in \(language), in at most
+            80 words. Name one strength and one next step, using only the data below. Do not
+            change the level or the scores, do not invent weaknesses for areas that were not
+            evaluated, and do not present it as a professional certification.
+
+            \(summary)
+            """
         ).content
-        return batch.questions.map(GeneratedAssessmentQuestion.init)
     }
 
     private static func logToolEvent(_ event: ToolEvent) {

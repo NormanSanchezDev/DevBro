@@ -56,10 +56,19 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBQuestionCardModel``
 - ``DBQuestionCardPart``
 
+### Presenting results
+
+- ``DBScoreCard``
+- ``DBScoreCardModel``
+- ``DBInsightList``
+- ``DBInsightListModel``
+
 ### Guiding the user through a screen
 
 - ``DBSpotlightTip``
 - ``DBSpotlightTipModel``
+- ``DBPopup``
+- ``DBPopupModel``
 
 ### Presenting messages, code, and loading states
 

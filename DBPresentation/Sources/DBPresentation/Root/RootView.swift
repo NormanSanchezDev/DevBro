@@ -12,6 +12,7 @@ public struct RootView: View {
     @State private var router: AppRouter
     @State private var session: AppSessionViewModel
     @State private var isShowingSplash = true
+    @Environment(\.scenePhase) private var scenePhase
     let dependencies: AppDependencies
 
     public init(dependencies: AppDependencies) {
@@ -63,6 +64,9 @@ public struct RootView: View {
         .task(id: session.session?.expiresAt) {
             if let expiry = session.session?.expiresAt { await session.revalidate(expiry) }
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { session.synchronize() }
+        }
         .onOpenURL { url in Task { await session.receive(url) } }
     }
 
@@ -76,9 +80,9 @@ public struct RootView: View {
         case .tutorial:
             QuizTutorialView(viewModel: .init(session: session))
         case .quiz:
-            QuizView(viewModel: .init(session: session, generate: dependencies.onboarding.quiz))
+            QuizView(viewModel: .init(session: session, useCases: dependencies.assessment))
         case .seniorityAssigned:
-            SeniorityAssignedView(viewModel: .init(session: session))
+            SeniorityAssignedView(viewModel: .init(session: session, useCases: dependencies.assessment))
         case .howItWorks:
             HowItWorksView(viewModel: .init(session: session))
         case .registration:
@@ -95,7 +99,8 @@ public struct RootView: View {
             ErrorView(viewModel: .init(router: router, message: session.signInError))
         case .main:
             if let user = session.session?.user {
-                MainContainerView(viewModel: .init(user: user, session: session, signOut: dependencies.authentication.signOut))
+                MainContainerView(viewModel: .init(user: user, session: session, signOut: dependencies.authentication.signOut,
+                                                     assessments: dependencies.assessment.get))
                     .id(user.id)
             }
         case .chat:

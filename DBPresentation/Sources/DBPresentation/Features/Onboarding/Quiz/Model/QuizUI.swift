@@ -6,23 +6,17 @@
 //
 
 import DBDesignSystem
-import DBDomain
 import SwiftUI
 
 public struct QuizUI {
-    let header: DBHeaderModel
+    let disclaimer = DBTextModel("quiz.disclaimer", bundle: .module)
     let continueButton = DBButtonModel(title: "flow_continue", bundle: .module)
     let retryButton = DBButtonModel(title: "flow_retry", bundle: .module)
-
-    init(question: AssessmentQuestion?) {
-        if let question {
-            header = .init(
-                title: LocalizedStringKey(question.title),
-                subtitle: LocalizedStringKey(question.description),
-                bundle: .module
-            )
-        } else {
-            header = .init(title: "quiz_title", subtitle: "quiz_summary", bundle: .module)
-        }
-    }
+    let readyPopup = DBPopupModel(
+        title: "quiz_ready_title",
+        message: "quiz_ready_message",
+        confirmTitle: "flow_continue",
+        cancelTitle: "flow_cancel",
+        bundle: .module
+    )
 }

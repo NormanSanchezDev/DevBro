@@ -13,7 +13,7 @@ public struct QuizTutorialUI {
     let description = DBTextModel("quiz.description", type: .title2, textAlignment: .leading, bundle: .module)
     let disclaimer = DBTextModel("quiz.disclaimer", bundle: .module)
     let buttonTitle: LocalizedStringKey = "flow_continue"
-    let progress = DBTextModel("quiz_progress \(1) \(10)", type: .caption, customColor: .secondary, bundle: .module)
+    let progress = DBTextModel("assessment_progress \(1) \(1)", type: .caption, customColor: .secondary, bundle: .module)
     var question = Question(
         title: "quiz.question.title",
         description: "quiz.question.description",
