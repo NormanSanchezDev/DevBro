@@ -1,6 +1,7 @@
 import DBDomain
 import Foundation
 import Observation
+import DBShared
 
 @MainActor
 @Observable

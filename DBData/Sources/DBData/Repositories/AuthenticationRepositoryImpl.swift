@@ -1,5 +1,13 @@
-import DBDomain
+//
+//  AuthenticationRepositoryImpl.swift
+//  DBData
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import Foundation
+import DBDomain
+import DBShared
 import Supabase
 
 public struct AuthenticationRepositoryImpl: AuthenticationRepository {

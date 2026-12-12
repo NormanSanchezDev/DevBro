@@ -1,5 +1,14 @@
+//
+//  BroIntelligenceQuizRepository.swift
+//  DBData
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
+
 import DBCore
 import DBDomain
+import DBShared
 
 public struct BroIntelligenceQuizRepository: OnboardingQuizRepository {
     private let core: BroIntelligenceCore

@@ -1,17 +1,25 @@
+//
+//  QuizViewModel.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import DBDesignSystem
 import DBDomain
 import Foundation
 import Observation
 import SwiftUI
+import DBShared
 
 @MainActor
 @Observable
-final class QuizViewModel {
+public final class QuizViewModel {
     private let session: AppSessionViewModel
     private let generate: GenerateOnboardingQuizUseCase
-    private(set) var loading = false
-    private(set) var error: FlowMessage?
-    private(set) var selection: Int?
+    public private(set) var loading = false
+    public private(set) var error: FlowMessage?
+    public private(set) var selection: Int?
 
     init(session: AppSessionViewModel, generate: GenerateOnboardingQuizUseCase) {
         self.session = session

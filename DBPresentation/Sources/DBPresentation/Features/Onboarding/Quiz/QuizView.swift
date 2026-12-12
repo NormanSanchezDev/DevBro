@@ -1,12 +1,16 @@
 import DBDesignSystem
 import SwiftUI
 
-struct QuizView: View {
+public struct QuizView: View {
     @Environment(\.locale) private var locale
     @State var viewModel: QuizViewModel
     @State private var retry = 0
+    
+    public init(viewModel: QuizViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
 
-    var body: some View {
+    public var body: some View {
         FlowPage(header: viewModel.header) {
             FlowFeedback(message: viewModel.feedback, busy: viewModel.busy)
             if let question = viewModel.question {

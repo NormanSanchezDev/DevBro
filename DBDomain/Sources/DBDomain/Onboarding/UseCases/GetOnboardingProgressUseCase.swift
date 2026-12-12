@@ -1,3 +1,10 @@
+///
+/// GetOnboardingProgressUseCase.swift
+///
+
+import Foundation
+import DBShared
+
 public struct GetOnboardingProgressUseCase: Sendable {
     private let repository: any OnboardingRepository
 

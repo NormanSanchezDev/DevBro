@@ -18,7 +18,8 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "DBDesignSystem", path: "../DBDesignSystem"),
-        .package(name: "DBDomain", path: "../DBDomain")
+        .package(name: "DBDomain", path: "../DBDomain"),
+        .package(name: "DBShared", path: "../DBShared")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -27,7 +28,8 @@ let package = Package(
             name: "DBPresentation",
             dependencies: [
                 .product(name: "DBDesignSystem", package: "DBDesignSystem"),
-                .product(name: "DBDomain", package: "DBDomain")
+                .product(name: "DBDomain", package: "DBDomain"),
+                .product(name: "DBShared", package: "DBShared")
             ],
             resources: [
                 .process("Resources")

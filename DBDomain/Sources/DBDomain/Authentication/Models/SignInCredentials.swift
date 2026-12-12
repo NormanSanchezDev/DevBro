@@ -1,4 +1,8 @@
+///
+/// SignInCredentials.swift
+
 import Foundation
+import DBShared
 
 public struct SignInCredentials: Sendable {
     public let email: String

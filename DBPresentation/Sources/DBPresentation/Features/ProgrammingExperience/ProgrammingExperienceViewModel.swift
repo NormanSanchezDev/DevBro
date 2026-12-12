@@ -1,5 +1,13 @@
+//
+//  ProgrammingExperienceViewModel.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import DBDomain
 import Observation
+import DBShared
 
 @MainActor
 @Observable

@@ -1,7 +1,15 @@
+//
+//  MainContainerViewModel.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import DBDesignSystem
 import DBDomain
 import Observation
 import SwiftUI
+import DBShared
 
 @MainActor
 @Observable

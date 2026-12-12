@@ -1,3 +1,11 @@
+///
+/// SaveOnboardingProgressUseCase.swift
+///
+
+
+import Foundation
+import DBShared
+
 public struct SaveOnboardingProgressUseCase: Sendable {
     private let repository: any OnboardingRepository
 

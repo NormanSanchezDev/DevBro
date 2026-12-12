@@ -16,13 +16,17 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.6.1")
+        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.6.1"),
+        .package(name: "DBShared", path: "../DBShared")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "DBDesignSystem",
+            dependencies: [
+                .product(name: "DBShared", package: "DBShared")
+            ],
             resources: [
                 .process("Resources")
             ],

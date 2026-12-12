@@ -2,6 +2,7 @@ import DBDesignSystem
 import DBDomain
 import Observation
 import SwiftUI
+import DBShared
 
 struct OnboardingPageUI {
     let header: DBHeaderModel
