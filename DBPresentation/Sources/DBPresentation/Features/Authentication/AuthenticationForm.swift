@@ -3,22 +3,16 @@ import DBDesignSystem
 import DBDomain
 import SwiftUI
 
-struct SignInView: View {
-    let viewModel: AuthenticationViewModel
-    var body: some View { AuthenticationForm(viewModel: viewModel) }
-}
-
-struct SignUpView: View {
-    let viewModel: AuthenticationViewModel
-    var body: some View { AuthenticationForm(viewModel: viewModel) }
-}
-
-private struct AuthenticationForm: View {
+public struct AuthenticationForm: View {
     @State var viewModel: AuthenticationViewModel
     @State private var browser = OAuthBrowser()
     @State private var operation: Task<Void, Never>?
+    
+    public init(viewModel: AuthenticationViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
 
-    var body: some View {
+    public var body: some View {
         @Bindable var model = viewModel
         let registering = model.mode == .signUp
         FlowPage(header: .init(title: registering ? "auth_sign_up" : "auth_sign_in",
@@ -61,11 +55,3 @@ private struct AuthenticationForm: View {
         }
     }
 }
-
-
-
-
-
-
-
-

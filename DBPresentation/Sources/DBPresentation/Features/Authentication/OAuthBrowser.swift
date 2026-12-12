@@ -3,10 +3,10 @@ import Synchronization
 import UIKit
 
 @MainActor
-final class OAuthBrowser {
+public final class OAuthBrowser {
     private var active: ASWebAuthenticationSession?
 
-    func open(_ url: URL, returnURL: URL) async throws -> URL {
+    public func open(_ url: URL, returnURL: URL) async throws -> URL {
         guard active == nil, let scheme = returnURL.scheme,
               let window = UIApplication.shared.connectedScenes
                 .compactMap({ $0 as? UIWindowScene })

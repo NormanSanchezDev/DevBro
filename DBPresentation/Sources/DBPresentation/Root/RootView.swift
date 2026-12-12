@@ -1,5 +1,13 @@
+//
+//  RootView.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import DBDesignSystem
 import SwiftUI
+import DBShared
 
 public struct RootView: View {
     @State private var router: AppRouter
@@ -94,7 +102,7 @@ public struct RootView: View {
         }
     }
 
-    private func authenticationModel(_ mode: AuthenticationViewModel.Mode) -> AuthenticationViewModel {
+    private func authenticationModel(_ mode: AuthMode) -> AuthenticationViewModel {
         .init(mode: mode, session: session, useCases: dependencies.authentication,
               providers: dependencies.providers, oauthURL: dependencies.callbackURLs[1])
     }

@@ -1,3 +1,10 @@
+//
+//  AuthenticationViewModel.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import AuthenticationServices
 import CryptoKit
 import DBDomain
@@ -7,10 +14,8 @@ import DBShared
 
 @MainActor
 @Observable
-final class AuthenticationViewModel {
-    enum Mode { case signIn, signUp }
-
-    let mode: Mode
+public final class AuthenticationViewModel {
+    let mode: AuthMode
     let providers: [AuthProvider]
     private let session: AppSessionViewModel
     private let useCases: AuthenticationUseCases
@@ -23,7 +28,7 @@ final class AuthenticationViewModel {
     var busy: Bool { session.authenticating }
     var callbackMessage: FlowMessage? { session.error }
 
-    init(mode: Mode, session: AppSessionViewModel, useCases: AuthenticationUseCases,
+    public init(mode: AuthMode, session: AppSessionViewModel, useCases: AuthenticationUseCases,
          providers: [AuthProvider], oauthURL: URL) {
         self.mode = mode
         self.session = session
@@ -32,7 +37,7 @@ final class AuthenticationViewModel {
         self.oauthURL = oauthURL
     }
 
-    func submit() async {
+    public func submit() async {
         let credentials: SignInCredentials
         do { credentials = try .init(email: email, password: password) }
         catch { message = .invalidInput; return }
@@ -67,7 +72,7 @@ final class AuthenticationViewModel {
         }
     }
 
-    func oauth(_ provider: AuthProvider, browser: OAuthBrowser) async {
+    public func oauth(_ provider: AuthProvider, browser: OAuthBrowser) async {
         guard session.beginAuthentication() else { return }
         guard await session.prepareOAuth(mode == .signUp) else {
             await session.finishAuthentication()
@@ -89,14 +94,14 @@ final class AuthenticationViewModel {
         }
     }
 
-    func prepareApple(_ request: ASAuthorizationAppleIDRequest) {
+    public func prepareApple(_ request: ASAuthorizationAppleIDRequest) {
         let nonce = UUID().uuidString + UUID().uuidString
         self.nonce = nonce
         request.requestedScopes = [.email, .fullName]
         request.nonce = SHA256.hash(data: Data(nonce.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
-    func completeApple(_ result: Result<ASAuthorization, any Error>) async {
+    public func completeApple(_ result: Result<ASAuthorization, any Error>) async {
         guard let nonce else { return }
         self.nonce = nil
         guard session.beginAuthentication() else { return }

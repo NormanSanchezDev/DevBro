@@ -1,3 +1,10 @@
+//
+//  AppSessionViewModel.swift
+//  DBPresentation
+//
+//  Created by Norman Sánchez on 11/12/26.
+//
+
 import DBDomain
 import Foundation
 import Observation
@@ -5,7 +12,7 @@ import DBShared
 
 @MainActor
 @Observable
-final class AppSessionViewModel {
+public final class AppSessionViewModel {
     enum Startup: Equatable { case loading, ready, failed }
 
     let router: AppRouter
@@ -27,20 +34,20 @@ final class AppSessionViewModel {
     private var lastCompletedCallback: URL?
     private var deferredState: AuthState?
 
-    init(router: AppRouter, dependencies: AppDependencies) {
+    public init(router: AppRouter, dependencies: AppDependencies) {
         self.router = router
         authentication = dependencies.authentication
         onboarding = dependencies.onboarding
         callbackURLs = dependencies.callbackURLs
     }
 
-    func run() async {
+    public func run() async {
         async let observation: Void = observe()
         await restore()
         await observation
     }
 
-    func restore() async {
+    public func restore() async {
         guard !restoring else { return }
         restoring = true
         defer { restoring = false }
@@ -90,7 +97,7 @@ final class AppSessionViewModel {
         }
     }
 
-    func revalidate(_ expiry: Date) async {
+    public func revalidate(_ expiry: Date) async {
         guard session?.expiresAt == expiry else { return }
         do {
             try await Task.sleep(for: .seconds(max(0, expiry.timeIntervalSinceNow)))
@@ -159,7 +166,7 @@ final class AppSessionViewModel {
     }
 
     @discardableResult
-    func save(_ updated: OnboardingProgress) async -> Bool {
+    public func save(_ updated: OnboardingProgress) async -> Bool {
         guard !saving else { return false }
         saving = true
         defer { saving = false }
@@ -174,7 +181,7 @@ final class AppSessionViewModel {
         }
     }
 
-    func advance(from source: AppRoute, to step: OnboardingStep,
+    public func advance(from source: AppRoute, to step: OnboardingStep,
                  update: (inout OnboardingProgress) -> Void = { _ in }) async {
         guard router.current == source, !saving, session == nil else { return }
         var updated = progress
@@ -186,14 +193,14 @@ final class AppSessionViewModel {
         await drainAuthState()
     }
 
-    func changeExperience(_ experience: ProgrammingExperience) async {
+    public func changeExperience(_ experience: ProgrammingExperience) async {
         await advance(from: .programmingExperience, to: experience == .experienced ? .quizTutorial : .introduction) {
             if $0.experience != experience { $0.assessment = nil }
             $0.experience = experience
         }
     }
 
-    func restartOnboarding() async {
+    public func restartOnboarding() async {
         guard !authenticating else { return }
         var updated = progress
         updated.resetDraft()
@@ -203,39 +210,39 @@ final class AppSessionViewModel {
         await drainAuthState()
     }
 
-    func beginAuthentication() -> Bool {
+    public func beginAuthentication() -> Bool {
         guard !authenticating, !saving else { return false }
         authenticating = true
         error = nil
         return true
     }
 
-    func finishAuthentication(_ result: AuthSession? = nil) async {
+    public func finishAuthentication(_ result: AuthSession? = nil) async {
         authenticating = false
         let state = deferredState ?? result.map(AuthState.authenticated)
         deferredState = nil
         if let state { await apply(state) }
     }
 
-    func finishSignOut() async {
+    public func finishSignOut() async {
         authenticating = false
         deferredState = nil
         await apply(.signedOut)
     }
 
-    func showSignInError(_ message: FlowMessage) {
+    public func showSignInError(_ message: FlowMessage) {
         guard router.current == .signIn else { return }
         signInError = message
         router.push(.authenticationError)
     }
 
-    func drainAuthState() async {
+    public func drainAuthState() async {
         guard !authenticating, !saving, let state = deferredState else { return }
         deferredState = nil
         await apply(state)
     }
 
-    func registerPending(email: String, userID: UUID, confirmation: Bool) async -> Bool {
+    public func registerPending(email: String, userID: UUID, confirmation: Bool) async -> Bool {
         var updated = progress
         updated.pendingEmail = email
         updated.pendingUserID = userID
@@ -246,7 +253,7 @@ final class AppSessionViewModel {
         return true
     }
 
-    func prepareOAuth(_ registering: Bool) async -> Bool {
+    public func prepareOAuth(_ registering: Bool) async -> Bool {
         let pending = registering ? true : nil
         guard progress.pendingOAuthRegistration != pending else { return true }
         var updated = progress
@@ -254,7 +261,7 @@ final class AppSessionViewModel {
         return await save(updated)
     }
 
-    func associateOAuthRegistration(_ authenticated: AuthSession, registering: Bool) async {
+    public func associateOAuthRegistration(_ authenticated: AuthSession, registering: Bool) async {
         guard registering else { return }
         var updated = progress
         updated.pendingUserID = authenticated.user.id
@@ -262,7 +269,7 @@ final class AppSessionViewModel {
         _ = await save(updated)
     }
 
-    func receive(_ url: URL, fromBrowser: Bool = false) async {
+    public func receive(_ url: URL, fromBrowser: Bool = false) async {
         guard let index = callbackURLs.firstIndex(where: {
             $0.scheme == url.scheme && $0.host == url.host && $0.port == url.port && $0.path == url.path
         }) else { return }
@@ -304,22 +311,6 @@ final class AppSessionViewModel {
             self.error = .linkFailed
             deferredState = nil
             await finishAuthentication()
-        }
-    }
-}
-
-private extension OnboardingStep {
-    var route: AppRoute {
-        switch self {
-        case .welcome: .welcome
-        case .experience: .programmingExperience
-        case .quizTutorial: .tutorial
-        case .quiz: .quiz
-        case .result: .seniorityAssigned
-        case .introduction: .howItWorks
-        case .registration: .registration
-        case .signUp: .signUp
-        case .confirmation: .confirmation
         }
     }
 }
