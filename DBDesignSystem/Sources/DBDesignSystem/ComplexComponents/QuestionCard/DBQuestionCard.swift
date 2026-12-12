@@ -7,46 +7,60 @@
 
 import SwiftUI
 
+/// Presents a question with its code, instruction and answers on a single surface.
+///
+/// Every block is a spotlight target named by ``DBQuestionCardPart``.
+///
+/// ## Example
+///
+/// ```swift
+/// DBQuestionCard(model: .init(
+///     questionTitle: .init("question_title", type: .title, bundle: .module),
+///     questionDescription: .init("question_description", bundle: .module),
+///     questionCode: "print(\"Hello\")",
+///     disclaimer: .init("question_disclaimer", bundle: .module),
+///     answers: []
+/// ))
+/// ```
 public struct DBQuestionCard: View {
-    @Environment(\.dbTheme) var theme
-    let model: DBQuestionCardModel
-    
+    @Environment(\.dbTheme) private var theme
+    private let model: DBQuestionCardModel
+
+    /// Creates the card.
+    ///
+    /// - Parameter model: The texts, code and answers.
     public init(model: DBQuestionCardModel) {
         self.model = model
     }
-    
+
     public var body: some View {
-        VStack(alignment: .leading) {
-            headerQuestion
-            
-            DBCodeVisualizer(code: model.questionCode)
-            
-            DBText(model: model.disclaimer)
-                .padding(.vertical, DBSpacing.space8)
-            ForEach(1...model.answers.count, id: \.self) { index in
-                DBCheck(model: model.answers[index - 1])
+        VStack(alignment: .leading, spacing: DBSpacing.space16) {
+            if let caption = model.caption {
+                DBText(model: caption)
             }
+            DBText(model: model.questionTitle)
+                .dbSpotlightTarget(DBQuestionCardPart.title)
+            DBText(model: model.questionDescription)
+                .dbSpotlightTarget(DBQuestionCardPart.description)
+
+            DBCodeVisualizer(code: model.questionCode)
+                .dbSpotlightTarget(DBQuestionCardPart.code)
+
+            DBText(model: model.disclaimer)
+                .dbSpotlightTarget(DBQuestionCardPart.disclaimer)
+
+            VStack(alignment: .leading, spacing: DBSpacing.space8) {
+                ForEach(model.answers.indices, id: \.self) { index in
+                    DBCheck(model: model.answers[index])
+                }
+            }
+            .dbSpotlightTarget(DBQuestionCardPart.answers)
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                RoundedRectangle(
-                    cornerRadius: DBRadius.radius24
-                )
-                .fill(
-                    theme.colors.surface
-                )
-                .frame(maxWidth: .infinity)
-
-            }
-    }
-    
-    @ViewBuilder
-    private var headerQuestion: some View {
-        VStack(alignment: .leading) {
-            DBText(model: model.questionTitle)
-            DBText(model: model.questionDescription)
+        .background {
+            RoundedRectangle(cornerRadius: DBRadius.radius24)
+                .fill(theme.colors.surface)
         }
-        
     }
 }

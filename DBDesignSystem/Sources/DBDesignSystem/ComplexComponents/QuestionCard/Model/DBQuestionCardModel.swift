@@ -8,6 +8,7 @@
 import SwiftUI
 
 public struct DBQuestionCardModel {
+    let caption: DBTextModel?
     let questionTitle: DBTextModel
     let questionDescription: DBTextModel
     let questionCode: String
@@ -15,12 +16,14 @@ public struct DBQuestionCardModel {
     let answers: [DBCheckModel]
     
     public init(
+        caption: DBTextModel? = nil,
         questionTitle: DBTextModel,
         questionDescription: DBTextModel,
         questionCode: String,
         disclaimer: DBTextModel,
         answers: [DBCheckModel]
     ) {
+        self.caption = caption
         self.questionTitle = questionTitle
         self.questionDescription = questionDescription
         self.questionCode = questionCode

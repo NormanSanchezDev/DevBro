@@ -182,6 +182,7 @@ public final class AppSessionViewModel {
 
     public func advance(from source: AppRoute, to step: OnboardingStep,
                  update: (inout OnboardingProgress) -> Void = { _ in }) async {
+        NSLog("DBTRACE advance source=%@ current=%@ saving=%d session=%d", "\(source)", "\(router.current)", saving ? 1 : 0, session == nil ? 0 : 1)
         guard router.current == source, !saving, session == nil else { return }
         var updated = progress
         updated.step = step

@@ -4,33 +4,18 @@ import Testing
 
 @MainActor
 @Test(arguments: [DynamicTypeSize.large, .accessibility3])
-func selectingButtonCardChangesOnlyTheIndicator(textSize: DynamicTypeSize) throws {
-    func render(_ state: DBCheckState) throws -> CGImage {
-        let card = DBButtonCard(model: .init(
-            title: "Empiezo desde cero",
-            subtitle: "Quiero aprender a programar paso a paso.",
-            checkState: state
-        )) {}
-        .environment(\.dynamicTypeSize, textSize)
-        .frame(width: 260)
+func buttonCardRendersTitleWithAndWithoutSubtitle(textSize: DynamicTypeSize) throws {
+    func render(_ subtitle: LocalizedStringKey?) throws -> CGImage {
+        let card = DBButtonCard(model: .init(title: "Empiezo desde cero", subtitle: subtitle)) {}
+            .environment(\.dynamicTypeSize, textSize)
+            .frame(width: 260)
         return try #require(ImageRenderer(content: card).cgImage)
     }
 
-    let unchecked = try render(.unchecked)
-    let checked = try render(.checked)
-    #expect(unchecked.size == checked.size)
-    #expect(try unchecked.pngData() != checked.pngData())
-
-    func textRegion(_ image: CGImage) throws -> Data {
-        let pixels = image
-        let region = CGRect(x: 0, y: 0, width: pixels.width - 90, height: pixels.height)
-        let cropped = try #require(pixels.cropping(to: region))
-        return try cropped.pngData()
-    }
-
-    let uncheckedText = try textRegion(unchecked)
-    let checkedText = try textRegion(checked)
-    #expect(uncheckedText == checkedText)
+    let compact = try render(nil)
+    let detailed = try render("Quiero aprender a programar paso a paso.")
+    #expect(compact.width == detailed.width)
+    #expect(compact.height < detailed.height)
 }
 
 @MainActor

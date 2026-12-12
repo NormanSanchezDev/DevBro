@@ -39,24 +39,53 @@ import Testing
 }
 
 @MainActor
-@Test func experienceSelectionCanChangeBetweenBothOptions() {
+@Test func experienceOffersBothOptionsInOrder() {
     let viewModel = ProgrammingExperienceViewModel()
     #expect(viewModel.uiState.options.map(\.experience) == [.experienced, .beginner])
-    #expect(viewModel.uiState.options.map(\.card.checkState) == [.unchecked, .unchecked])
 
     viewModel.select(.experienced)
-    #expect(viewModel.uiState.options.map(\.card.checkState) == [.checked, .unchecked])
-    viewModel.select(.experienced)
-    #expect(viewModel.uiState.selection == .experienced)
-    viewModel.select(.beginner)
-    #expect(viewModel.uiState.options.map(\.card.checkState) == [.unchecked, .checked])
+    #expect(!viewModel.busy)
+}
+
+@MainActor
+@Test func tutorialContinueUnlocksOnlyAfterTheTour() async {
+    let router = AppRouter()
+    let viewModel = QuizTutorialViewModel(router: router, tipDelay: .zero)
+    #expect(!viewModel.canContinue)
+    viewModel.showNextTip()
+    viewModel.finishTutorial()
+    #expect(viewModel.tour == .waiting)
+    #expect(router.path.isEmpty)
+
+    await viewModel.startTour()
+    var visited: [TutorialStep] = []
+    while let step = viewModel.step {
+        visited.append(step)
+        #expect(viewModel.canContinue == (step == .continueButton))
+        viewModel.showNextTip()
+    }
+    #expect(visited == TutorialStep.allCases)
+    #expect(viewModel.tour == .finished)
+
+    await viewModel.startTour()
+    #expect(viewModel.tour == .finished)
+    viewModel.finishTutorial()
+    #expect(router.path == [.quiz])
+}
+
+@MainActor
+@Test func leavingBeforeTheDelayKeepsTheTourPending() async {
+    let viewModel = QuizTutorialViewModel(router: AppRouter(), tipDelay: .seconds(60))
+    let task = Task { await viewModel.startTour() }
+    task.cancel()
+    await task.value
+    #expect(viewModel.tour == .waiting)
 }
 
 @MainActor
 @Test(arguments: [DynamicTypeSize.large, .accessibility5])
 func programmingExperienceRendersOnCompactScreens(textSize: DynamicTypeSize) {
     let viewModel = ProgrammingExperienceViewModel()
-    viewModel.select(.beginner)
     let screen = ProgrammingExperienceView(viewModel: viewModel)
         .environment(\.dynamicTypeSize, textSize)
         .environment(\.colorScheme, textSize.isAccessibilitySize ? .light : .dark)

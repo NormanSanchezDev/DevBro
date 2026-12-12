@@ -12,7 +12,7 @@ func onboardingFieldsAndActionsFitCompactWidth(scheme: ColorScheme) throws {
         DBInput(model: .init(title: "New password", kind: .newPassword), value: .constant(""))
         DBButton(model: .init(title: "Continue")) {}
         DBButton(model: .init(title: "I already have an account", type: .tertiary)) {}
-        DBButtonCard(model: .init(title: "Answer", checkState: .checked)) {}
+        DBButtonCard(model: .init(title: "Answer")) {}
     }
     let image = try #require(ImageRenderer(content: view
         .environment(\.colorScheme, scheme)

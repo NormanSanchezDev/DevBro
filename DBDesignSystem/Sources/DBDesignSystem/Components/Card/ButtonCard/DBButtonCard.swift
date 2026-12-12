@@ -7,11 +7,10 @@
 
 import SwiftUI
 
-/// Presents a full-width button with a title, subtitle, and optional check.
+/// Presents a full-width button with a title and an optional subtitle.
 ///
-/// Use the action to update selection in the caller. The card reserves the same
-/// space for a checked or unchecked indicator so its text stays in place.
-/// A checked card exposes its selected state to assistive technologies.
+/// The card only triggers its action, such as opening another screen. It holds no
+/// selection; use ``DBCheck`` for choices that stay selected.
 ///
 /// ## Example
 ///
@@ -19,10 +18,9 @@ import SwiftUI
 /// DBButtonCard(model: .init(
 ///     title: "level_beginner",
 ///     subtitle: "level_beginner_detail",
-///     checkState: selection == .beginner ? .checked : .unchecked,
 ///     bundle: .module
 /// )) {
-///     selection = .beginner
+///     router.push(.introduction)
 /// }
 /// ```
 public struct DBButtonCard: View {
@@ -33,8 +31,8 @@ public struct DBButtonCard: View {
     /// Creates a button card from a model and calls the action when pressed.
     ///
     /// - Parameters:
-    ///   - model: The texts, prominence and selection state.
-    ///   - onAction: Runs when the card is pressed. A disabled check blocks it.
+    ///   - model: The texts and prominence.
+    ///   - onAction: Runs when the card is pressed.
     public init(model: DBButtonCardModel, onAction: @escaping () -> Void) {
         self.model = model
         self.onAction = onAction
@@ -43,25 +41,18 @@ public struct DBButtonCard: View {
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: DBRadius.radius24)
         Button(action: onAction) {
-            HStack(alignment: .top, spacing: DBSpacing.space8) {
-                VStack(alignment: .leading, spacing: DBSpacing.space5) {
-                    Text(model.title, bundle: model.bundle ?? .module)
-                        .dbTypography(theme.typography.cardTitle)
-                        .foregroundStyle(isProminent ? theme.colors.onPrimary : theme.colors.primaryText)
-                    if let subtitle = model.subtitle {
-                        Text(subtitle, bundle: model.bundle ?? .module)
-                            .dbTypography(theme.typography.body)
-                            .foregroundStyle(isProminent ? DBColor.Violet.pale : theme.colors.action)
-                    }
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                if let state = model.checkState {
-                    DBCheck(model: .init(state: state))
-                        .foregroundStyle(isProminent ? theme.colors.onPrimary : theme.colors.action)
+            VStack(alignment: .leading, spacing: DBSpacing.space5) {
+                Text(model.title, bundle: model.bundle ?? .module)
+                    .dbTypography(theme.typography.cardTitle)
+                    .foregroundStyle(isProminent ? theme.colors.onPrimary : theme.colors.primaryText)
+                if let subtitle = model.subtitle {
+                    Text(subtitle, bundle: model.bundle ?? .module)
+                        .dbTypography(theme.typography.body)
+                        .foregroundStyle(isProminent ? DBColor.Violet.pale : theme.colors.action)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .multilineTextAlignment(.leading)
             .padding(.horizontal, DBSpacing.space27)
             .padding(.vertical, model.subtitle == nil ? DBSpacing.small : DBSpacing.space20)
@@ -82,8 +73,6 @@ public struct DBButtonCard: View {
             .contentShape(shape)
         }
         .buttonStyle(.plain)
-        .disabled(model.checkState == .disabled)
-        .accessibilityAddTraits(model.checkState == .checked ? .isSelected : [])
     }
 
     private var isProminent: Bool { model.variant == .prominent }

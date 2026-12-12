@@ -11,6 +11,7 @@ import SwiftUI
 public struct QuizTutorialView: View {
 
     @State var viewModel: QuizTutorialViewModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     // MARK: - Initializer
     public init(viewModel: QuizTutorialViewModel) {
@@ -19,13 +20,28 @@ public struct QuizTutorialView: View {
 
     // MARK: - Body
     public var body: some View {
-        DBBackground {
-            ScrollView {
-                content
+        ScrollViewReader { proxy in
+            DBBackground {
+                ScrollView {
+                    content
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                actions
+            }
+            .onChange(of: viewModel.step) { _, step in
+                guard let step else { return }
+                withAnimation(reduceMotion ? nil : .smooth) {
+                    proxy.scrollTo(step.target, anchor: .center)
+                }
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            actions
+        .dbSpotlight(target: viewModel.step?.target, tip: viewModel.step?.tip) {
+            viewModel.showNextTip()
+        }
+        .navigationBarBackButtonHidden(viewModel.step != nil)
+        .task {
+            await viewModel.startTour()
         }
     }
 
@@ -42,6 +58,7 @@ public struct QuizTutorialView: View {
 
             DBQuestionCard(
                 model: .init(
+                    caption: uiState.progress,
                     questionTitle: .init(
                         LocalizedStringKey(uiState.question.title),
                         type: .title,
@@ -83,7 +100,8 @@ public struct QuizTutorialView: View {
                 model: .init(title: viewModel.uiState.buttonTitle, bundle: .module),
                 onAction: viewModel.finishTutorial
             )
-            .disabled(viewModel.busy)
+            .disabled(!viewModel.canContinue)
+            .dbSpotlightTarget(TutorialStep.continueButton)
         }
     }
 }

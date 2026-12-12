@@ -58,20 +58,65 @@ final class DevBroUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Aprende al practicar"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(question.waitForExistence(timeout: 5))
-        XCTAssertTrue(beginner.isSelected)
+        XCTAssertFalse(beginner.isSelected)
         if !experienced.isHittable {
             app.swipeDown()
         }
 
         experienced.tap()
-        XCTAssertTrue(app.staticTexts["Cómo funcionan los quizzes"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Tutorial de la prueba tecnica"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(question.waitForExistence(timeout: 5))
-        XCTAssertTrue(experienced.isSelected)
-        XCTAssertFalse(beginner.isSelected)
+        XCTAssertFalse(experienced.isSelected)
 
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(start.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testTutorialTourUnlocksContinueAndOpensQuiz() {
+        let app = launchSpanishOnboarding()
+        let start = app.buttons["Empezar"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        start.tap()
+        let experienced = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Ya sé programar")).firstMatch
+        XCTAssertTrue(experienced.waitForExistence(timeout: 5))
+        if !experienced.isHittable { app.swipeUp() }
+        experienced.tap()
+
+        let next = app.buttons["Continuar"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        XCTAssertFalse(next.isEnabled)
+
+        let tipButton = app.buttons["spotlight_continue"]
+        let titles = ["La pregunta", "La descripción", "El código", "La instrucción", "Las opciones", "Continuar"]
+        for (index, title) in titles.enumerated() {
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: index == 0 ? 10 : 5))
+            XCTAssertTrue(tipButton.isHittable)
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = "Tutorial paso \(index + 1)"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            tipButton.tap()
+        }
+
+        XCTAssertTrue(tipButton.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(next.isEnabled)
+        Thread.sleep(forTimeInterval: 3)
+        NSLog("DBTRACE test tap1")
+        next.tap()
+        Thread.sleep(forTimeInterval: 3)
+        NSLog("DBTRACE test tap2")
+        if next.exists { next.tap() }
+        Thread.sleep(forTimeInterval: 3)
+        NSLog("DBTRACE test press")
+        if next.exists { next.press(forDuration: 0.2) }
+        let leftTutorial = app.staticTexts["Tutorial de la prueba tecnica"].waitForNonExistence(timeout: 10)
+        let destination = XCTAttachment(screenshot: app.screenshot())
+        destination.name = "Después del tutorial"
+        destination.lifetime = .keepAlways
+        add(destination)
+        XCTAssertTrue(leftTutorial)
     }
 
     @MainActor

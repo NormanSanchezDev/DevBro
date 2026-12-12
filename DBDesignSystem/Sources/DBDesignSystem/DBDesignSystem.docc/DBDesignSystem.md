@@ -52,6 +52,14 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBCheck``
 - ``DBCheckModel``
 - ``DBCheckState``
+- ``DBQuestionCard``
+- ``DBQuestionCardModel``
+- ``DBQuestionCardPart``
+
+### Guiding the user through a screen
+
+- ``DBSpotlightTip``
+- ``DBSpotlightTipModel``
 
 ### Presenting messages, code, and loading states
 

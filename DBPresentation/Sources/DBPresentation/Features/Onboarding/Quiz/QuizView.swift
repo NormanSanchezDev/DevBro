@@ -44,10 +44,12 @@ public struct QuizView: View {
                 DBCodeVisualizer(code: code).frame(minHeight: DBSize.size132)
             }
             ForEach(question.options.indices, id: \.self) { option in
-                DBButtonCard(model: .init(title: LocalizedStringKey(question.options[option]),
-                                          checkState: viewModel.selection == option ? .checked : .unchecked)) {
-                    viewModel.select(option)
-                }
+                DBCheck(model: .init(
+                    title: .init(LocalizedStringKey(question.options[option])),
+                    state: viewModel.selection == option ? .checked : .unchecked,
+                    onChange: { _ in viewModel.select(option) }
+                ))
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .disabled(viewModel.busy)
             }
         }

@@ -579,6 +579,22 @@
         }
       }
     },
+    "flow_finish" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finalizar"
+          }
+        }
+      }
+    },
     "flow_retry" : {
       "localizations" : {
         "en" : {
@@ -1075,6 +1091,198 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Cuál es el significado de `función` en el contexto de programación?"
+          }
+        }
+      }
+    },
+    "quiz.tip.answers.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the answer you believe is correct."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la respuesta que consideres correcta."
+          }
+        }
+      }
+    },
+    "quiz.tip.answers.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las opciones"
+          }
+        }
+      }
+    },
+    "quiz.tip.code.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review this snippet before answering. You can scroll it and copy it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa este fragmento antes de responder. Puedes desplazarlo y copiarlo."
+          }
+        }
+      }
+    },
+    "quiz.tip.code.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El código"
+          }
+        }
+      }
+    },
+    "quiz.tip.continue.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With this button you move on to the next question."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con este botón pasas a la siguiente pregunta."
+          }
+        }
+      }
+    },
+    "quiz.tip.continue.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
+    },
+    "quiz.tip.description.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It gives you the context you need to solve the question."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te da el contexto que necesitas para resolver la pregunta."
+          }
+        }
+      }
+    },
+    "quiz.tip.description.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The description"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descripción"
+          }
+        }
+      }
+    },
+    "quiz.tip.disclaimer.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It tells you how to answer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te indica cómo debes responder."
+          }
+        }
+      }
+    },
+    "quiz.tip.disclaimer.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The instruction"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La instrucción"
+          }
+        }
+      }
+    },
+    "quiz.tip.title.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is what you are being asked. Read it calmly before answering."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí está lo que se te pregunta. Léelo con calma antes de responder."
+          }
+        }
+      }
+    },
+    "quiz.tip.title.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pregunta"
           }
         }
       }

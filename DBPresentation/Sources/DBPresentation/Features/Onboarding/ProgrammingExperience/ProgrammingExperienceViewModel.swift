@@ -12,12 +12,11 @@ import Observation
 @Observable
 public final class ProgrammingExperienceViewModel {
     private let session: AppSessionViewModel?
-    public private(set) var uiState: ProgrammingExperienceUI
+    public let uiState = ProgrammingExperienceUI()
 
     // MARK: - Initializer
     public init(session: AppSessionViewModel? = nil) {
         self.session = session
-        uiState = ProgrammingExperienceUI(selection: session?.progress.experience)
     }
 
     var busy: Bool { session?.saving ?? false }
@@ -25,10 +24,7 @@ public final class ProgrammingExperienceViewModel {
 
     // MARK: - Actions
     public func select(_ experience: ProgrammingExperience) {
-        guard !busy else { return }
-        uiState = ProgrammingExperienceUI(selection: experience)
-        if let session {
-            Task { await session.changeExperience(experience) }
-        }
+        guard !busy, let session else { return }
+        Task { await session.changeExperience(experience) }
     }
 }

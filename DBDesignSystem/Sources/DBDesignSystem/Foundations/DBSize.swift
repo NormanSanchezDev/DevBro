@@ -29,4 +29,5 @@ public enum DBSize {
     public static let size132: CGFloat = 132
     public static let size168: CGFloat = 168
     public static let size200: CGFloat = 200
+    public static let size280: CGFloat = 280
 }
