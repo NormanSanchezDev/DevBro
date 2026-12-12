@@ -38,7 +38,7 @@ public struct AuthenticationForm: View {
                     SignInWithAppleButton(.continue, onRequest: model.prepareApple) { result in
                         perform { await model.completeApple(result) }
                     }
-                    .frame(minHeight: 44)
+                    .frame(minHeight: DBSize.minimumTouchTarget)
                     .disabled(model.busy)
                 }
             }

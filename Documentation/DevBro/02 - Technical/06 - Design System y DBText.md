@@ -17,6 +17,19 @@ Components/<Nombre>/
 - El tema se lee con `@Environment(\.dbTheme)`.
 - Cada declaración pública lleva documentación `///`.
 
+## Tokens de layout
+
+No se escriben números de layout en las vistas.
+
+| Token | Para qué |
+| --- | --- |
+| `DBSpacing` | `padding` y `spacing` |
+| `DBSize` | anchos, altos, `hairline` y objetivo táctil |
+| `DBRadius` | radios de esquina |
+| `DBShadow` | radio y desplazamiento de sombras |
+
+Si falta un valor, se añade el token. Las coordenadas que colocan el arte dentro de una ilustración no son spacings: van en un tipo propio de la feature, como `ProgrammingExperienceArtwork`.
+
 ## DBText
 
 Tres archivos en `Components/Text/`:

@@ -19,7 +19,7 @@ public struct QuizView: View {
                     Text("quiz_progress \(index + 1) \(viewModel.total)", bundle: .module)
                 }
                 if let code = question.swiftCode, !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    CodeVisualizer(code: code).frame(minHeight: 132)
+                    CodeVisualizer(code: code).frame(minHeight: DBSize.size132)
                 }
                 ForEach(question.options.indices, id: \.self) { option in
                     DBButtonCard(model: .init(title: LocalizedStringKey(question.options[option]),

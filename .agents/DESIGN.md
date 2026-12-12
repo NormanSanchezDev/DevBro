@@ -6,7 +6,7 @@
 
 | Directorio | Contenido |
 | --- | --- |
-| [Foundations](../DBDesignSystem/Sources/DBDesignSystem/Foundations) | `DBTheme`, `DBColor`, `DBTypography`, `DBSpacing`, `DBRadius`, `DBSize` y `DBGradient`. |
+| [Foundations](../DBDesignSystem/Sources/DBDesignSystem/Foundations) | `DBTheme`, `DBColor`, `DBTypography`, `DBSpacing`, `DBRadius`, `DBSize`, `DBShadow` y `DBGradient`. |
 | [Components](../DBDesignSystem/Sources/DBDesignSystem/Components) | Botón, texto, imagen, tarjetas, fondo, carga y visualizador de código. |
 | [ComplexComponents](../DBDesignSystem/Sources/DBDesignSystem/ComplexComponents) | Composiciones reutilizables como el encabezado y los elementos de chat. |
 | [Resources](../DBDesignSystem/Sources/DBDesignSystem/Resources) | `DBColors.xcassets`, `Media.xcassets`, fuentes con licencias y catálogo de textos del paquete. |
@@ -57,9 +57,9 @@ Verifica el contraste en el fondo final, incluidas opacidad, materiales, imágen
 | Fundamento | Uso |
 | --- | --- |
 | [DBTypography](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBTypography.swift) | Aplica `.dbTypography(theme.typography.<estilo>)` para usar fuente, altura y tracking con Dynamic Type. `display`, `title` y `subtitle` usan Plus Jakarta Sans SemiBold. `body` usa Inter Regular, `label` usa Inter SemiBold y `data` usa JetBrains Mono Regular. |
-| [DBSpacing](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBSpacing.swift) | Escala de 4, 8, 12, 16, 22, 24, 32, 48, 64 y 72 pt. Los alias `small`, `medium`, `large` y `extraLarge` equivalen a 16, 24, 32 y 48 pt. |
+| [DBSpacing](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBSpacing.swift) | Escala en puntos: 0 (`none`), 4, 5, 8, 10, 12, 16, 18, 19, 20, 22, 24, 27, 28, 30, 32, 44, 48, 64 y 72. Alias `small` 16, `medium` 24, `large` 32 y `extraLarge` 48. Ningún padding ni spacing se escribe como número. |
 | [DBRadius](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBRadius.swift) | 4, 8, 10, 12, 14 y 24 pt, más `pill` de 100 pt. |
-| [DBSize](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBSize.swift) | 16, 20 y 24 pt para tamaños y 44 pt como objetivo mínimo táctil. |
+| [DBSize](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBSize.swift) | Tamaños de componentes, `hairline` de 1 pt y `minimumTouchTarget` de 44 pt. Las sombras viven en `DBShadow`. |
 | [DBGradient](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBGradient.swift) | `brand`, `coverBase` y `coverGlow` encapsulan los gradientes de marca y portada. |
 
 La escala de tipografía se expresa en puntos. Los valores siguientes son los de base y escalan con la categoría de Dynamic Type asignada en el código. [DBTypography.swift](../DBDesignSystem/Sources/DBDesignSystem/Foundations/DBTypography.swift)

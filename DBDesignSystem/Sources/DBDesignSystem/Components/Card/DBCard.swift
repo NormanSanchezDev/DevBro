@@ -19,7 +19,7 @@ public struct DBCard: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: DBSpacing.space12) {
             text(model.title)
             if let subtitle = model.subtitle {
                 text(subtitle)
@@ -29,7 +29,7 @@ public struct DBCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(20)
+        .padding(DBSpacing.space20)
         .background {
             ZStack {
                 backgroundColor
@@ -50,9 +50,9 @@ public struct DBCard: View {
         }
         .overlay {
             RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous)
-                .stroke(borderColor, lineWidth: 1)
+                .stroke(borderColor, lineWidth: DBSize.hairline)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, DBSpacing.space20)
     }
 
     private var backgroundColor: Color {

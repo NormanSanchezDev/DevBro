@@ -17,6 +17,8 @@ Pendientes conocidos a 11/12/2026, por prioridad.
 - Varias vistas declaran `@State var viewModel` sin `private`.
 - `dismissKeyboardOnTap` no hace nada porque su `FocusState` no está enlazado, y nadie lo usa.
 - `DBChatBubble`, `DBProgress`, `DBImageLoader`, `DBBackground` y `CodeVisualizer` no tienen modelo de configuración.
+- La escala de `DBSpacing` tiene pasos sueltos (5, 19, 27) heredados de las pantallas. Conviene confirmarlos en Figma y unificarlos.
+- `CodeVisualizer` usa una fuente de 13 pt fija, fuera de `DBTypography`, así que no crece con Dynamic Type.
 
 ## Proyecto
 

@@ -18,7 +18,7 @@ public struct DBImageLoader: View {
     public init() {}
 
     public var body: some View {
-        RoundedRectangle(cornerRadius: 16, style: .continuous)
+        RoundedRectangle(cornerRadius: DBRadius.radius16, style: .continuous)
             .fill(
                 colorScheme == .dark
                     ? Color.white.opacity(0.07)
@@ -57,7 +57,7 @@ public struct DBImageLoader: View {
                 }
                 .clipShape(
                     RoundedRectangle(
-                        cornerRadius: 16,
+                        cornerRadius: DBRadius.radius16,
                         style: .continuous
                     )
                 )

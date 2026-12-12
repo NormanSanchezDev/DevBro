@@ -24,7 +24,7 @@ public struct DBChatTypingIndicator: View {
                 ForEach(0..<3, id: \.self) { index in
                     Circle()
                         .fill(theme.colors.secondary)
-                        .frame(width: 8, height: 8)
+                        .frame(width: DBSize.size8, height: DBSize.size8)
                         .opacity(reduceMotion || isAnimating ? 1 : 0.3)
                         .animation(
                             reduceMotion ? nil : .easeInOut(duration: 0.6)

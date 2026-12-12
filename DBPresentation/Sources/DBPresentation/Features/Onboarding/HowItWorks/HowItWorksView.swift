@@ -22,7 +22,7 @@ struct HowItWorksView: View {
                 switch index {
                 case 0:
                     CodeVisualizer(code: "let completed = 2\nlet goal = 3\nlet remaining = goal - completed")
-                        .frame(minHeight: 105)
+                        .frame(minHeight: DBSize.size105)
                 case 1:
                     DBText(model: .init("intro_progress_example", isMultiline: true, bundle: .module))
                 default:

@@ -18,13 +18,13 @@ struct ProgrammingExperienceView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let contentWidth = min(geometry.size.width, 480)
+            let contentWidth = min(geometry.size.width, ProgrammingExperienceArtwork.maximumContentWidth)
             ScrollView {
-                VStack(spacing: 0) {
+                VStack(spacing: DBSpacing.none) {
                     illustration(width: contentWidth)
                     Spacer(minLength: DBSpacing.large)
                     choices
-                        .padding(.horizontal, 30)
+                        .padding(.horizontal, DBSpacing.space30)
                 }
                 .padding(.top, DBSpacing.space8)
                 .padding(.bottom, DBSpacing.space8)
@@ -69,44 +69,44 @@ struct ProgrammingExperienceView: View {
     }
 
     private func illustration(width: CGFloat) -> some View {
-        let scale = width / 402
-        return VStack(alignment: .leading, spacing: -37 * scale) {
+        typealias Artwork = ProgrammingExperienceArtwork
+        let scale = width / Artwork.canvasWidth
+        return VStack(alignment: .leading, spacing: -Artwork.bubbleOverlap * scale) {
             Text(viewModel.uiState.introduction, bundle: .module)
                 .dbTypography(theme.typography.subtitle)
                 .foregroundStyle(DBColor.Violet.deep)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, minHeight: 68)
-                .padding(.horizontal, 24)
-                .padding(.top, 19)
-                .padding(.bottom, 44)
+                .frame(maxWidth: .infinity, minHeight: DBSize.size68)
+                .padding(.horizontal, DBSpacing.space24)
+                .padding(.top, DBSpacing.space19)
+                .padding(.bottom, DBSpacing.space44)
                 .background {
                     viewModel.uiState.speechBubble
-                        .resizable(capInsets: EdgeInsets(top: 24, leading: 24, bottom: 46, trailing: 24))
+                        .resizable(capInsets: Artwork.bubbleCapInsets)
                         .accessibilityHidden(true)
                 }
-                .frame(width: max(0, min(287, width - 60)))
-                .padding(.leading, 30)
+                .frame(width: max(0, min(Artwork.bubbleMaximumWidth, width - Artwork.bubbleSideAllowance)))
+                .padding(.leading, DBSpacing.space30)
                 .zIndex(1)
 
             ZStack(alignment: .topLeading) {
                 DBImage(model: viewModel.uiState.cloud)
-                    .frame(width: 155 * scale, height: 86 * scale)
-                    .offset(x: 162 * scale, y: 59 * scale)
+                    .frame(width: Artwork.cloudSize.width * scale, height: Artwork.cloudSize.height * scale)
+                    .offset(x: Artwork.cloudOrigin.x * scale, y: Artwork.cloudOrigin.y * scale)
 
-                // The Figma image layer crops the square source at the right edge of the screen.
                 Rectangle()
                     .fill(.clear)
-                    .frame(width: 213 * scale, height: 238 * scale)
+                    .frame(width: Artwork.mascotWindowWidth * scale, height: Artwork.height * scale)
                     .overlay(alignment: .topLeading) {
                         DBImage(model: viewModel.uiState.mascot, contentMode: .fill)
-                            .frame(width: 338.6 * scale, height: 339.2 * scale)
-                            .offset(y: -45.6 * scale)
+                            .frame(width: Artwork.mascotImageSize.width * scale, height: Artwork.mascotImageSize.height * scale)
+                            .offset(y: Artwork.mascotImageOffset * scale)
                     }
                     .clipped()
-                    .offset(x: 189 * scale)
+                    .offset(x: Artwork.mascotWindowOrigin * scale)
             }
-            .frame(width: width, height: 238 * scale, alignment: .topLeading)
+            .frame(width: width, height: Artwork.height * scale, alignment: .topLeading)
             .accessibilityHidden(true)
         }
     }

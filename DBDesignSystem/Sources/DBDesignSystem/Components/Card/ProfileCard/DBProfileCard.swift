@@ -32,7 +32,7 @@ public struct DBProfileCard: View {
                 Spacer(minLength: DBSpacing.space8)
                 footer
             }
-            .padding(28)
+            .padding(DBSpacing.space28)
         }
         .background {
             ZStack {
@@ -40,7 +40,7 @@ public struct DBProfileCard: View {
                 ambientOverlay
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: DBRadius.radius44, style: .continuous))
     }
 
     // MARK: - Background
@@ -95,7 +95,7 @@ public struct DBProfileCard: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: DBSpacing.space10) {
 
             Text(model.title, bundle: model.bundle ?? .module)
                 .dbTypography(theme.typography.title)
@@ -103,7 +103,7 @@ public struct DBProfileCard: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: 8) {
+            HStack(spacing: DBSpacing.space8) {
 
                 ProgressView()
                     .tint(.white)
@@ -127,10 +127,10 @@ public struct DBProfileCard: View {
         return layout {
 
             DBImage(model: model.avatar)
-                .frame(width: 38, height: 38)
+                .frame(width: DBSize.size38, height: DBSize.size38)
                 .clipShape(Circle())
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DBSpacing.space4) {
 
                 Text(model.username)
                     .dbTypography(theme.typography.body)
@@ -157,13 +157,13 @@ public struct DBProfileCard: View {
                 )
                 .dbTypography(theme.typography.subtitle)
                 .foregroundStyle(.black)
-                .padding(.horizontal, 18)
+                .padding(.horizontal, DBSpacing.space18)
                 .padding(.vertical, DBSpacing.space8)
-                .frame(minHeight: 52)
+                .frame(minHeight: DBSize.size52)
                 .background(
                     .white,
                     in: RoundedRectangle(
-                        cornerRadius: 18,
+                        cornerRadius: DBRadius.radius18,
                         style: .continuous
                     )
                 )
@@ -200,7 +200,7 @@ private struct DBProfileCardExampleImpl: View {
                 ) {
                     print("Add Member tapped")
                 }
-                .padding(16)
+                .padding(DBSpacing.space16)
             }
         }
     }

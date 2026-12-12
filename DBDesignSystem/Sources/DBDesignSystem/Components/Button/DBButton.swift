@@ -1,3 +1,10 @@
+//
+//  DBButton.swift
+//  DBDesignSystem
+//
+//  Created by Norman Sánchez on 10/12/26.
+//
+
 import SwiftUI
 
 /// A themed button with the four variants from the DevBro design system.
@@ -23,7 +30,12 @@ public struct DBButton: View {
         action: @escaping () -> Void
     ) {
         self.init(
-            model: DBButtonModel(title: title, type: type, systemImage: systemImage, bundle: bundle),
+            model: DBButtonModel(
+                title: title,
+                type: type,
+                systemImage: systemImage,
+                bundle: bundle
+            ),
             onAction: action
         )
     }
@@ -54,7 +66,7 @@ public struct DBButton: View {
         Button(action: onAction) {
             label
                 .dbTypography(theme.typography.subtitle)
-                .frame(minWidth: 164, minHeight: 50)
+                .frame(maxWidth: .infinity, minHeight: DBSize.size40)
                 .contentShape(Capsule())
         }
         .buttonBorderShape(.capsule)
@@ -78,13 +90,16 @@ public struct DBButton: View {
 #if DEBUG
 #Preview("DBButton · Variants") {
     DBBackground {
-        VStack(spacing: 16) {
-            DBButton(model: .init(title: "Primary")) {}
-            DBButton(model: .init(title: "Secondary", type: .secondary)) {}
-            DBButton(model: .init(title: "Tertiary", type: .tertiary)) {}
-            DBButton(model: .init(title: "Disabled", type: .disabled)) {}
-        }
-        .padding(24)
+        VStack(spacing: DBSpacing.space16) {
+            ForEach(DBButtonType.allCases) { type in
+                DBButton(
+                    model: .init(
+                        title: LocalizedStringKey(type.rawValue),
+                        type: type
+                    )
+                ).frame(maxWidth: .infinity)
+            }
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
 }

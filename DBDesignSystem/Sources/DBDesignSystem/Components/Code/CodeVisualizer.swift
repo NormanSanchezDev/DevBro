@@ -48,10 +48,10 @@ public struct CodeVisualizer: View {
                             design: .monospaced
                         )
                     )
-                    .lineSpacing(4)
+                    .lineSpacing(DBSpacing.space4)
                     .textSelection(.enabled)
-                    .padding(16)
-                    .padding(.trailing, 48)
+                    .padding(DBSpacing.space16)
+                    .padding(.trailing, DBSpacing.space48)
                     .frame(
                         maxWidth: .infinity,
                         alignment: .leading
@@ -64,23 +64,23 @@ public struct CodeVisualizer: View {
             }
             .buttonStyle(.glass)
             .accessibilityLabel(Text("code_share", bundle: .module))
-            .padding(10)
+            .padding(DBSpacing.space10)
         }
         .background(theme.background)
         .clipShape(
             RoundedRectangle(
-                cornerRadius: 14,
+                cornerRadius: DBRadius.radius14,
                 style: .continuous
             )
         )
         .overlay {
             RoundedRectangle(
-                cornerRadius: 14,
+                cornerRadius: DBRadius.radius14,
                 style: .continuous
             )
             .strokeBorder(
                 .primary.opacity(0.08),
-                lineWidth: 1
+                lineWidth: DBSize.hairline
             )
         }
     }
@@ -210,13 +210,13 @@ public struct CodeVisualizer: View {
     VStack(alignment: .leading){
         Text("Code Visualizer Preview")
             .font(.system(size: 30))
-            .padding(20)
+            .padding(DBSpacing.space20)
             .fontDesign(Font.Design.default)
             .fontWidth(.condensed)
             .fontWeight(.bold)
             .foregroundStyle(Color.primary)
         Text("Use this component to show code to users around DevBro application.")
-            .padding(.horizontal, 20)
+            .padding(.horizontal, DBSpacing.space20)
             .font(.system(size: 18))
             .fontDesign(Font.Design.default)
             .fontWidth(.standard)
@@ -224,10 +224,10 @@ public struct CodeVisualizer: View {
             .foregroundStyle(.black.opacity(0.66))
         
         Text("Way to use:")
-            .padding(.top, 20)
+            .padding(.top, DBSpacing.space20)
             .font(.system(size: 12))
             .fontWeight(.medium)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, DBSpacing.space20)
         CodeVisualizer(code: """
 ```swift
 
@@ -246,7 +246,7 @@ public struct CustomView: View {
 ```
 """
         )
-        .padding(.horizontal, 20)
+        .padding(.horizontal, DBSpacing.space20)
     }
 }
 #endif

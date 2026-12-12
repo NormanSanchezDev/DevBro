@@ -89,7 +89,7 @@ public struct DBChatBubble: View {
 
 #if DEBUG
 #Preview {
-    VStack(spacing: 12) {
+    VStack(spacing: DBSpacing.space12) {
         DBChatBubble(text: "¿Cómo uso `@Observable`?", role: .user)
         DBChatBubble(
             text: "Marca tu clase con `@Observable` y SwiftUI rastrea solo las propiedades que lee cada vista.",

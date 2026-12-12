@@ -27,7 +27,7 @@ public struct DBButtonCard: View {
         let shape = RoundedRectangle(cornerRadius: DBRadius.radius24)
         Button(action: onAction) {
             HStack(alignment: .top, spacing: DBSpacing.space8) {
-                VStack(alignment: .leading, spacing: 5) {
+                VStack(alignment: .leading, spacing: DBSpacing.space5) {
                     Text(model.title, bundle: model.bundle ?? .module)
                         .dbTypography(theme.typography.cardTitle)
                         .foregroundStyle(isProminent ? theme.colors.onPrimary : theme.colors.primaryText)
@@ -46,9 +46,9 @@ public struct DBButtonCard: View {
                 }
             }
             .multilineTextAlignment(.leading)
-            .padding(.horizontal, 27)
-            .padding(.vertical, model.subtitle == nil ? DBSpacing.small : 20)
-            .frame(minHeight: model.subtitle == nil ? DBSize.minimumTouchTarget : 113)
+            .padding(.horizontal, DBSpacing.space27)
+            .padding(.vertical, model.subtitle == nil ? DBSpacing.small : DBSpacing.space20)
+            .frame(minHeight: model.subtitle == nil ? DBSize.minimumTouchTarget : DBSize.size113)
             .background {
                 shape.fill(
                     LinearGradient(

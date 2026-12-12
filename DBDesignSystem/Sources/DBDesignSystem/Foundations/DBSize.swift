@@ -2,8 +2,20 @@ import SwiftUI
 
 /// Component sizing tokens in points.
 public enum DBSize {
+    public static let hairline: CGFloat = 1
+    public static let size8: CGFloat = 8
     public static let size16: CGFloat = 16
     public static let size20: CGFloat = 20
     public static let size24: CGFloat = 24
+    public static let size38: CGFloat = 38
+    public static let size40: CGFloat = 40
     public static let minimumTouchTarget: CGFloat = 44
+    public static let size52: CGFloat = 52
+    public static let size68: CGFloat = 68
+    public static let size105: CGFloat = 105
+    public static let size113: CGFloat = 113
+    public static let size120: CGFloat = 120
+    public static let size132: CGFloat = 132
+    public static let size168: CGFloat = 168
+    public static let size200: CGFloat = 200
 }

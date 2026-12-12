@@ -1,3 +1,10 @@
+//
+//  DBButtonModel.swift
+//  DBDesignSystem
+//
+//  Created by Norman Sánchez on 10/12/26.
+//
+
 import SwiftUI
 
 /// Configures the localized label, optional SF Symbol, and appearance of a button.

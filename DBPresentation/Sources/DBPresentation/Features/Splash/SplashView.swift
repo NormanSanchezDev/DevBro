@@ -31,10 +31,10 @@ public struct SplashView: View {
                 viewModel.icon
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 168, height: 168)
+                    .frame(width: DBSize.size168, height: DBSize.size168)
                     .scaleEffect(isAnimating ? 1 : 0.86)
                     .rotationEffect(.degrees(isAnimating ? 0 : -5))
-                    .shadow(color: theme.colors.accent.opacity(0.32), radius: 28, y: 12)
+                    .shadow(color: theme.colors.accent.opacity(0.32), radius: DBShadow.glowRadius, y: DBShadow.glowOffset)
                     .accessibilityHidden(true)
                 DBText(model: viewModel.name)
             }

@@ -116,7 +116,7 @@ private struct DBImageExampleImpl: View {
                     GridItem(.flexible()),
                     GridItem(.flexible())
                 ],
-                spacing: 24
+                spacing: DBSpacing.space24
             ) {
                 example(
                     "Asset",
@@ -147,7 +147,7 @@ private struct DBImageExampleImpl: View {
                     )
                 )
             }
-            .padding(24)
+            .padding(DBSpacing.space24)
         }
     }
 
@@ -155,9 +155,9 @@ private struct DBImageExampleImpl: View {
         _ title: String,
         model: DBImageModel
     ) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: DBSpacing.space12) {
             DBImage(model: model)
-                .frame(width: 120, height: 120)
+                .frame(width: DBSize.size120, height: DBSize.size120)
 
             Text(title)
                 .font(.caption)

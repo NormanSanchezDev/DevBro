@@ -30,7 +30,7 @@ public struct DBInput: View {
                 }
             }
             .dbTypography(theme.typography.body)
-            .frame(minHeight: 44)
+            .frame(minHeight: DBSize.minimumTouchTarget)
             .padding(.horizontal, DBSpacing.small)
             .background(theme.colors.surface, in: RoundedRectangle(cornerRadius: DBRadius.radius12))
             .overlay {

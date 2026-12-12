@@ -26,17 +26,17 @@ public struct DBCardView<Content: View>: View {
 
     public var body: some View {
         content
-            .padding(16)
+            .padding(DBSpacing.space16)
             .background {
                 RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous)
                     .fill(theme.card.background)
-                    .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 5)
+                    .shadow(color: Color.black.opacity(0.1), radius: DBShadow.cardRadius, x: 0, y: DBShadow.cardOffset)
             }
             .overlay {
                 RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous)
-                    .stroke(theme.card.border, lineWidth: 1)
+                    .stroke(theme.card.border, lineWidth: DBSize.hairline)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, DBSpacing.space20)
     }
 }
 
@@ -52,7 +52,7 @@ public struct DBCardView<Content: View>: View {
                 )
             }
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, DBSpacing.space20)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
 }
