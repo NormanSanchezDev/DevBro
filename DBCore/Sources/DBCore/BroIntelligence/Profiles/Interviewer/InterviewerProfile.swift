@@ -7,6 +7,7 @@
 
 import FoundationModels
 
+/// Supplies the technical interviewer identity used to write assessment questions.
 struct InterviewerProfile: LanguageModelSession.DynamicProfile {
 
     let developerExpert: DeveloperExpert

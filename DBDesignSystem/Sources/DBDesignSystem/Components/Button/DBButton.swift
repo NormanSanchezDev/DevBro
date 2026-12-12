@@ -8,12 +8,33 @@
 import SwiftUI
 
 /// A themed button with the four variants from the DevBro design system.
+///
+/// The button takes the full available width. To group several actions, put them in a
+/// ``DBActionBar`` and leave padding and spacing to the bar.
+///
+/// ## Example
+///
+/// ```swift
+/// DBButton(model: .init(title: "flow_continue", bundle: .module)) {
+///     viewModel.continueFlow()
+/// }
+///
+/// DBButton("flow_retry", type: .secondary, systemImage: "arrow.clockwise", bundle: .module) {
+///     viewModel.retry()
+/// }
+/// ```
 public struct DBButton: View {
     @Environment(\.dbTheme) private var theme
 
     private let model: DBButtonModel
     private let onAction: () -> Void
 
+    /// Creates a button from a model.
+    ///
+    /// - Parameters:
+    ///   - model: The label, variant and optional symbol.
+    ///   - onAction: Runs when the button is pressed. Never runs for
+    ///     ``DBButtonType/disabled``.
     public init(
         model: DBButtonModel,
         onAction: @escaping () -> Void = {}
@@ -22,6 +43,14 @@ public struct DBButton: View {
         self.onAction = onAction
     }
 
+    /// Creates a button without building the model at the call site.
+    ///
+    /// - Parameters:
+    ///   - title: The localization key of the label.
+    ///   - type: The visual prominence of the button.
+    ///   - systemImage: An SF Symbol shown before the title.
+    ///   - bundle: The bundle that owns the key. `nil` uses the design system bundle.
+    ///   - action: Runs when the button is pressed.
     public init(
         _ title: LocalizedStringKey,
         type: DBButtonType = .primary,

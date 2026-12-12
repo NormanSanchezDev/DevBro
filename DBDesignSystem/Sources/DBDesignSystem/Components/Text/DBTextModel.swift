@@ -7,6 +7,20 @@
 
 import SwiftUI
 /// Configures styled text, localization, and an optional whole-label action.
+///
+/// ## Example
+///
+/// ```swift
+/// let title = DBTextModel("main_title", type: .title, isBold: true, bundle: .module)
+/// let caption = DBTextModel(
+///     "main_caption",
+///     type: .caption,
+///     isMultiline: false,
+///     customColor: .secondary,
+///     textAlignment: .center,
+///     bundle: .module
+/// )
+/// ```
 public struct DBTextModel {
     let text: LocalizedStringKey
     let bundle: Bundle?
@@ -23,6 +37,19 @@ public struct DBTextModel {
     /// Pass `nil` for `isMultiline` to inherit the surrounding line limit,
     /// or for `isFromHtml` to detect supported markup in localized strings.
     /// An explicit action takes precedence over inline link activation.
+    ///
+    /// - Parameters:
+    ///   - text: The localization key.
+    ///   - type: The semantic role, which selects the typography.
+    ///   - isBold: Whether the whole label is bold.
+    ///   - isMultiline: `true` removes the line limit, `false` keeps one line and
+    ///     `nil` inherits the surrounding limit.
+    ///   - isFromHtml: `true` parses the localized string as inline markup, `false`
+    ///     never parses it and `nil` parses it when it contains a supported tag.
+    ///   - customColor: A color that replaces the theme's primary text color.
+    ///   - textAlignment: The alignment of wrapped lines.
+    ///   - bundle: The bundle that owns the key. `nil` uses the design system bundle.
+    ///   - onTapClick: An action that turns the whole label into a button.
     public init(
         _ text: LocalizedStringKey,
         type: DBTextType = .body,

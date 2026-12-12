@@ -1,11 +1,31 @@
 import SwiftUI
 
 /// Text styled with the current DevBro theme.
+///
+/// The model supplies the localized key, the semantic role and the optional tap
+/// action. Localized strings can carry `<a href>`, `<b>`, `<strong>` and `<br>`
+/// markup, which renders as links, emphasis and line breaks.
+///
+/// Keys resolve in the design system bundle unless the model names another one, so
+/// pass `bundle: .module` for text that belongs to your feature.
+///
+/// ## Example
+///
+/// ```swift
+/// DBText(model: .init("main_title", type: .title, isBold: true, bundle: .module))
+///
+/// DBText(model: .init("main_terms", type: .footnote, bundle: .module) {
+///     showTerms = true
+/// })
+/// ```
 public struct DBText: View {
     @Environment(\.dbTheme) private var theme
     @Environment(\.locale) private var locale
     private let model: DBTextModel
 
+    /// Creates the text from its model.
+    ///
+    /// - Parameter model: The content, semantic role and behavior of the text.
     public init(model: DBTextModel) {
         self.model = model
     }

@@ -1,6 +1,17 @@
 import SwiftUI
 
 /// Describes the progress and message shown by a ``DBFlowFeedback``.
+///
+/// ## Example
+///
+/// ```swift
+/// let model = DBFlowFeedbackModel(
+///     message: nil,
+///     loadingTitle: "flow_loading",
+///     isBusy: true,
+///     bundle: .module
+/// )
+/// ```
 public struct DBFlowFeedbackModel {
     /// The localized message, or `nil` when there is nothing to report.
     public let message: LocalizedStringKey?

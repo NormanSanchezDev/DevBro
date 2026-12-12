@@ -8,6 +8,17 @@
 import SwiftUI
 
 /// Configures the localized content, appearance, and optional selection state of a button card.
+///
+/// ## Example
+///
+/// ```swift
+/// let model = DBButtonCardModel(
+///     title: "level_beginner",
+///     subtitle: "level_beginner_detail",
+///     checkState: .unchecked,
+///     bundle: .module
+/// )
+/// ```
 public struct DBButtonCardModel {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey?

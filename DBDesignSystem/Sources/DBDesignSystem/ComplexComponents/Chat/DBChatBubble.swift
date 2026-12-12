@@ -8,6 +8,23 @@
 import SwiftUI
 
 /// Displays a user or assistant message with inline Markdown and optional actions.
+///
+/// Only inline Markdown is rendered; block syntax such as headings or code fences
+/// appears as written. The text can be selected.
+///
+/// ## Example
+///
+/// ```swift
+/// DBChatBubble(
+///     text: "Mark your class with `@Observable`.",
+///     role: .assistant,
+///     actions: [
+///         DBChatBubbleAction(id: "code", title: "Show code", systemImage: "curlybraces") {
+///             viewModel.showCode()
+///         }
+///     ]
+/// )
+/// ```
 public struct DBChatBubble: View {
 
     @Environment(\.dbTheme)
@@ -17,6 +34,12 @@ public struct DBChatBubble: View {
     private let role: DBChatRole
     private let actions: [DBChatBubbleAction]
 
+    /// Creates a bubble.
+    ///
+    /// - Parameters:
+    ///   - text: The message, with optional inline Markdown.
+    ///   - role: The sender.
+    ///   - actions: Buttons shown below the message.
     public init(
         text: String,
         role: DBChatRole,

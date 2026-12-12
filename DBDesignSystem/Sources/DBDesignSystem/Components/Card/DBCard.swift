@@ -7,12 +7,32 @@
 
 import SwiftUI
 
-/// A themed card that renders the content described by a DBCardModel.
+/// A themed card that renders the content described by a ``DBCardModel``.
+///
+/// The card takes the full width and adds its own horizontal margin. For custom
+/// content use ``DBCardView``.
+///
+/// ## Example
+///
+/// ```swift
+/// DBCard(
+///     model: .init(
+///         title: .init("card_title", type: .title, bundle: .module),
+///         description: .init("card_detail", bundle: .module)
+///     ),
+///     type: .highlighted
+/// )
+/// ```
 public struct DBCard: View {
     @Environment(\.dbTheme) private var theme
     private let model: DBCardModel
     private let type: DBCardType
 
+    /// Creates a card.
+    ///
+    /// - Parameters:
+    ///   - model: The texts and optional background.
+    ///   - type: The color treatment. Text without a custom color follows it.
     public init(model: DBCardModel, type: DBCardType = .simple) {
         self.model = model
         self.type = type

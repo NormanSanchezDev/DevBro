@@ -6,6 +6,16 @@
 //
 
 /// Describes the text and optional illustration for a ``DBPlaceholder``.
+///
+/// ## Example
+///
+/// ```swift
+/// let model = DBPlaceholderModel(
+///     title: String(localized: "empty_title", bundle: .module),
+///     description: String(localized: "empty_detail", bundle: .module),
+///     image: .init(systemImage: "tray")
+/// )
+/// ```
 public struct DBPlaceholderModel {
     /// The primary line, already localized by the caller when needed.
     public let title: String

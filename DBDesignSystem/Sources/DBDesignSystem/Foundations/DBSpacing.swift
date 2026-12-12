@@ -10,7 +10,20 @@ import SwiftUI
 /// The spacing scale from Figma, expressed in SwiftUI points.
 ///
 /// Every padding and stack spacing comes from here. Add a step before using a new value.
+/// The number in a `space` token's name is its value. Prefer the aliases ``small``,
+/// ``medium``, ``large`` and ``extraLarge`` for layout between blocks.
+///
+/// ## Example
+///
+/// ```swift
+/// VStack(spacing: DBSpacing.space8) {
+///     Text("Title")
+///     Text("Subtitle")
+/// }
+/// .padding(DBSpacing.medium)
+/// ```
 public enum DBSpacing {
+    /// No spacing.
     public static let none: CGFloat = 0
     public static let space4: CGFloat = 4
     public static let space5: CGFloat = 5
@@ -32,8 +45,12 @@ public enum DBSpacing {
     public static let space64: CGFloat = 64
     public static let space72: CGFloat = 72
 
+    /// Separates related blocks. 16 points.
     public static let small = space16
+    /// The page margin. 24 points.
     public static let medium = space24
+    /// Separates sections. 32 points.
     public static let large = space32
+    /// The widest separation. 48 points.
     public static let extraLarge = space48
 }

@@ -8,6 +8,13 @@
 import FoundationModels
 
 /// An operation shared by software engineering and design profiles.
+///
+/// ## Example
+///
+/// ```swift
+/// let route = IntelligenceRequest.Route(specialist: .designer, action: .brainstorm)
+/// route.action.instruction
+/// ```
 @Generable
 public enum ProfileActions: String, CaseIterable, Sendable {
     /// Review supplied work and suggest improvements.

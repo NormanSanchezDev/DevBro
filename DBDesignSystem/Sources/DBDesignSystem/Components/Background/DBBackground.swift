@@ -8,11 +8,28 @@
 import SwiftUI
 
 /// Places content over a themed background with decorative ambient lines.
+///
+/// The background ignores the safe area; the content respects it. The lines are hidden
+/// from assistive technologies and stay still when Reduce Motion is enabled.
+///
+/// ## Example
+///
+/// ```swift
+/// DBBackground(isAnimated: false) {
+///     DBText(model: .init("main_title", type: .title, bundle: .module))
+/// }
+/// ```
 public struct DBBackground<Content: View>: View {
     @Environment(\.dbTheme) private var theme
-    
+
     private let isAnimated: Bool
     private let content: Content
+
+    /// Creates the background around the content.
+    ///
+    /// - Parameters:
+    ///   - isAnimated: Whether the ambient lines move.
+    ///   - content: The views drawn over the background.
     public init(
         isAnimated: Bool = true,
         @ViewBuilder content: () -> Content

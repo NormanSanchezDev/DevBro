@@ -12,12 +12,29 @@ import SwiftUI
 /// Use the action to update selection in the caller. The card reserves the same
 /// space for a checked or unchecked indicator so its text stays in place.
 /// A checked card exposes its selected state to assistive technologies.
+///
+/// ## Example
+///
+/// ```swift
+/// DBButtonCard(model: .init(
+///     title: "level_beginner",
+///     subtitle: "level_beginner_detail",
+///     checkState: selection == .beginner ? .checked : .unchecked,
+///     bundle: .module
+/// )) {
+///     selection = .beginner
+/// }
+/// ```
 public struct DBButtonCard: View {
     @Environment(\.dbTheme) private var theme
     private let model: DBButtonCardModel
     private let onAction: () -> Void
 
     /// Creates a button card from a model and calls the action when pressed.
+    ///
+    /// - Parameters:
+    ///   - model: The texts, prominence and selection state.
+    ///   - onAction: Runs when the card is pressed. A disabled check blocks it.
     public init(model: DBButtonCardModel, onAction: @escaping () -> Void) {
         self.model = model
         self.onAction = onAction

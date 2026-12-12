@@ -77,6 +77,8 @@ public struct WelcomeView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     WelcomeView(viewModel: WelcomeViewModel(router: AppRouter()))
 }
+#endif

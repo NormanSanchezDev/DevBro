@@ -1,6 +1,18 @@
 import Foundation
 
 /// A request, routing, or availability failure reported by DevBro Intelligence.
+///
+/// ## Example
+///
+/// ```swift
+/// do {
+///     answer = try await intelligence.generate(prompt)
+/// } catch IntelligenceError.needsInformation(let question) {
+///     followUpQuestion = question
+/// } catch IntelligenceError.modelUnavailable(.appleIntelligenceNotEnabled) {
+///     showsSettingsHint = true
+/// }
+/// ```
 public enum IntelligenceError: LocalizedError, Equatable, Sendable {
     /// Why the default on-device model is unavailable.
     public enum Unavailability: Sendable, Equatable {

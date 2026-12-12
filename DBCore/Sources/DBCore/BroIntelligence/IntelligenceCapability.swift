@@ -4,6 +4,20 @@ import FoundationModels
 ///
 /// The catalog checks each required capability against the selected route.
 /// A capability case describes a need and may be unavailable at runtime.
+///
+/// The model covers ``codeGeneration``, ``codeReview`` and ``designKnowledge``. The
+/// other cases need a registered tool, and the standard catalog has none, so requiring
+/// one throws ``IntelligenceError/unsupportedCapability(_:)``.
+///
+/// ## Example
+///
+/// ```swift
+/// let route = IntelligenceRequest.Route(
+///     specialist: .developer(.iOS),
+///     action: .edit,
+///     requiredCapabilities: [.codeReview]
+/// )
+/// ```
 @Generable
 public enum IntelligenceCapability: String, CaseIterable, Sendable {
     /// Model-authored code or examples.

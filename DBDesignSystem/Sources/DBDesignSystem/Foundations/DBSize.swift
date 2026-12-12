@@ -1,7 +1,17 @@
 import SwiftUI
 
 /// Component sizing tokens in points.
+///
+/// The number in a `size` token's name is its value. Add a token before using a new value.
+///
+/// ## Example
+///
+/// ```swift
+/// Circle()
+///     .frame(width: DBSize.size38, height: DBSize.size38)
+/// ```
 public enum DBSize {
+    /// The width of a border or divider.
     public static let hairline: CGFloat = 1
     public static let size8: CGFloat = 8
     public static let size16: CGFloat = 16
@@ -9,6 +19,7 @@ public enum DBSize {
     public static let size24: CGFloat = 24
     public static let size38: CGFloat = 38
     public static let size40: CGFloat = 40
+    /// The smallest comfortable size of an interactive element.
     public static let minimumTouchTarget: CGFloat = 44
     public static let size52: CGFloat = 52
     public static let size68: CGFloat = 68

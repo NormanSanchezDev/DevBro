@@ -1,8 +1,30 @@
 import FoundationModels
 
 /// A text request with an optional execution route supplied by the caller.
+///
+/// ## Example
+///
+/// ```swift
+/// let inferred = IntelligenceRequest("How can I improve this layout?")
+///
+/// let routed = IntelligenceRequest(
+///     "How can I improve this layout?",
+///     route: .init(specialist: .designer, action: .edit)
+/// )
+/// ```
 public struct IntelligenceRequest: Sendable {
     /// Supplies the routing information needed to skip analysis.
+    ///
+    /// ## Example
+    ///
+    /// ```swift
+    /// let route = IntelligenceRequest.Route(
+    ///     specialist: .developer(.iOS),
+    ///     action: .create,
+    ///     language: .swift,
+    ///     requiredCapabilities: [.codeGeneration]
+    /// )
+    /// ```
     public struct Route: Sendable {
         /// The specialist responsible for the request's main deliverable.
         public let specialist: IntelligenceSpecialist

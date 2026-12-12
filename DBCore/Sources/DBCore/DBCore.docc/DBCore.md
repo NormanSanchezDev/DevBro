@@ -1,27 +1,52 @@
 # ``DBCore``
 
-Generate text for software engineering and interface design tasks using Apple's on-device language model.
+Generate developer education and interface design answers with Apple's on-device
+language model.
 
 ## Overview
 
-Use ``BroIntelligenceCore`` with a free-form prompt or create an ``IntelligenceRequest`` with an explicit route. The route specifies a specialist, an action and any requirements the calling feature already knows. The core reports request and availability failures as ``IntelligenceError`` values and can also surface errors from Foundation Models or cancellation.
+``BroIntelligenceCore`` is the entry point. Give it a prompt and it infers the
+specialist and the action, or give it an ``IntelligenceRequest`` with a route when the
+feature already knows them.
+
+```swift
+let intelligence = BroIntelligenceCore()
+
+do {
+    let answer = try await intelligence.generate("Explain actors with a short Swift example.")
+    print(answer)
+} catch let error as IntelligenceError {
+    print(error.localizedDescription)
+}
+```
+
+The model must be available on the device. ``IntelligenceError`` describes why a
+request can't run.
 
 ## Topics
 
-### Generating text
+### Generating answers
 
-- <doc:ChoosingAnIntelligenceRoute>
 - ``BroIntelligenceCore``
 - ``IntelligenceRequest``
-- ``IntelligenceRequest/Route``
+- ``IntelligenceError``
 
-### Describing the task
+### Routing a request
 
 - ``IntelligenceSpecialist``
+- ``DeveloperExpert``
+- ``DeveloperProfile``
 - ``ProfileActions``
 - ``ProgrammingLanguage``
 - ``IntelligenceCapability``
 
-### Handling request failures
+### Assessing a learner
 
-- ``IntelligenceError``
+- ``GeneratedAssessmentQuestion``
+
+### Types not yet connected to the routing catalog
+
+- ``CoderTool``
+- ``DesignTool``
+- ``DesignStyle``
+- ``ModelProcessingMode``

@@ -8,11 +8,33 @@
 import SwiftUI
 
 /// Displays a remote, bundled, or system image and can make it an accessible button.
+///
+/// The image fills the space it is given, so set a frame. A remote image shows
+/// ``DBImageLoader`` while it downloads and the placeholder if it fails.
+///
+/// ## Example
+///
+/// ```swift
+/// DBImage(model: .init(systemImage: "swift", bundle: .module, accessibilityLabel: "swift_logo"))
+///     .frame(width: DBSize.size120, height: DBSize.size120)
+///
+/// DBImage(
+///     model: .init(url: avatarURL, action: openProfile, accessibilityActionLabel: "open_profile"),
+///     contentMode: .fill
+/// )
+/// .frame(width: DBSize.size52, height: DBSize.size52)
+/// .clipShape(Circle())
+/// ```
 public struct DBImage: View {
 
     private let model: DBImageModel
     private let contentMode: DBImageContentMode
 
+    /// Creates an image view.
+    ///
+    /// - Parameters:
+    ///   - model: The source, fallback, accessibility labels and action.
+    ///   - contentMode: How the image occupies its frame.
     public init(model: DBImageModel, contentMode: DBImageContentMode = .fit) {
         self.model = model
         self.contentMode = contentMode

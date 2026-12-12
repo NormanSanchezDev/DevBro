@@ -8,6 +8,13 @@
 import FoundationModels
 
 /// A dynamic profile that supplies a software engineering identity and technical standards.
+///
+/// ## Example
+///
+/// ```swift
+/// let session = LanguageModelSession(profile: DeveloperProfile(developerExpert: .backend))
+/// let response = try await session.respond(to: "When should I add a cache?")
+/// ```
 public struct DeveloperProfile: LanguageModelSession.DynamicProfile {
 
     let developerExpert: DeveloperExpert

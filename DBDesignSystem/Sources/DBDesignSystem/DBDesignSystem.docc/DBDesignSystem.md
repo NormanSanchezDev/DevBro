@@ -25,9 +25,18 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBBackground``
 - ``DBHeaderView``
 - ``DBHeaderModel``
+- ``DBInput``
+- ``DBInputModel``
 - ``DBPlaceholder``
 - ``DBPlaceholderModel``
 - ``DBPlaceholderImagePlacement``
+
+### Laying out a flow
+
+- ``DBFlowPage``
+- ``DBActionBar``
+- ``DBFlowFeedback``
+- ``DBFlowFeedbackModel``
 
 ### Presenting and selecting cards
 
@@ -58,6 +67,7 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 
 - ``DBProgress``
 - ``DBLottie``
+- ``DBLottieModel``
 
 ### Applying the theme
 
@@ -68,3 +78,4 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBRadius``
 - ``DBSize``
 - ``DBGradient``
+- ``DBShadow``

@@ -12,15 +12,30 @@ import Foundation
 ///
 /// Supply plain source or a fenced Swift block. The share sheet, which offers Copy,
 /// receives the same source shown in the view, with the surrounding fence removed.
+/// Long lines scroll horizontally.
+///
+/// ## Example
+///
+/// ```swift
+/// CodeVisualizer(code: """
+///     let name = "DevBro"
+///     print(name)
+///     """)
+///     .frame(height: DBSize.size200)
+/// ```
 @available(iOS 26.0, macOS 26.0, *)
 @MainActor
 public struct CodeVisualizer: View {
-    
+
+    /// The source as supplied, including any surrounding fence.
     public let code: String
-    
+
     @Environment(\.colorScheme)
     private var colorScheme
 
+    /// Creates a viewer for a snippet.
+    ///
+    /// - Parameter code: Plain Swift source, or a fenced block.
     public init(code: String) {
         self.code = code
     }

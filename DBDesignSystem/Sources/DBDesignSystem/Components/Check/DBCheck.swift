@@ -12,11 +12,30 @@ import SwiftUI
 /// A standalone check reports the next selection through its callback. Supply
 /// an updated model to reflect the selection. A decorative check reserves its
 /// space in each state and leaves accessibility semantics to its parent.
+///
+/// ## Example
+///
+/// ```swift
+/// struct TermsRow: View {
+///     @State private var accepted = false
+///
+///     var body: some View {
+///         DBCheck(model: .init(
+///             title: .init("terms_title", bundle: .module),
+///             state: accepted ? .checked : .unchecked,
+///             onChange: { accepted = $0 }
+///         ))
+///     }
+/// }
+/// ```
 public struct DBCheck: View {
     @Environment(\.dbTheme) private var theme
     @ScaledMetric(relativeTo: .body) private var indicatorSize = DBSize.size20
     private let model: DBCheckModel
 
+    /// Creates the check from its model.
+    ///
+    /// - Parameter model: A labeled control or a decorative indicator.
     public init(model: DBCheckModel) {
         self.model = model
     }

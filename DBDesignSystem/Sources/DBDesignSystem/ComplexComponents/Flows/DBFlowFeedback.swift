@@ -5,6 +5,8 @@ import SwiftUI
 /// The component knows nothing about app errors. The caller maps its own states to
 /// localized keys and passes the bundle that owns them.
 ///
+/// ## Example
+///
 /// ```swift
 /// DBFlowFeedback(model: .init(
 ///     message: "flow_save_failed",
@@ -17,6 +19,8 @@ public struct DBFlowFeedback: View {
     private let model: DBFlowFeedbackModel
 
     /// Creates the feedback from its model.
+    ///
+    /// - Parameter model: The progress state and message. With neither, nothing shows.
     public init(model: DBFlowFeedbackModel) {
         self.model = model
     }

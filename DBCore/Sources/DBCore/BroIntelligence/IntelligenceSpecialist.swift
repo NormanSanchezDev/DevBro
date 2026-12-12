@@ -1,4 +1,11 @@
 /// The expertise used to configure a specialist session.
+///
+/// ## Example
+///
+/// ```swift
+/// let engineer = IntelligenceSpecialist.developer(.backend)
+/// let designer = IntelligenceSpecialist.designer
+/// ```
 public enum IntelligenceSpecialist: Hashable, Sendable {
     /// A software engineering specialist with the associated expertise.
     case developer(DeveloperExpert)

@@ -8,19 +8,46 @@
 import SwiftUI
 
 /// Provides colors for the code surface and its Swift syntax tokens.
+///
+/// ``CodeVisualizer`` applies it automatically. Create one to color your own code view.
+///
+/// ## Example
+///
+/// ```swift
+/// @Environment(\.colorScheme) private var colorScheme
+///
+/// let theme = SwiftSyntaxTheme.xcode(colorScheme: colorScheme)
+/// Text("let answer = 42")
+///     .foregroundStyle(theme.foreground)
+///     .background(theme.background)
+/// ```
 public struct SwiftSyntaxTheme {
 
+    /// The fill behind the code.
     public let background: Color
+    /// Text that matches no token.
     public let foreground: Color
+    /// Language keywords such as `let` and `func`.
     public let keyword: Color
+    /// Type names.
     public let type: Color
+    /// Names introduced by a declaration.
     public let declaration: Color
+    /// Function and method calls.
     public let function: Color
+    /// String literals.
     public let string: Color
+    /// Numeric literals.
     public let number: Color
+    /// Comments.
     public let comment: Color
+    /// Attributes such as `@State`.
     public let attribute: Color
 
+    /// The colors modeled on Xcode's default themes.
+    ///
+    /// - Parameter colorScheme: The appearance the colors follow.
+    /// - Returns: The light or dark syntax theme.
     public static func xcode(
         colorScheme: ColorScheme
     ) -> SwiftSyntaxTheme {

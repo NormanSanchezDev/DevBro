@@ -8,6 +8,17 @@
 import SwiftUI
 
 /// Displays a profile over an image, with an avatar, metadata, and a footer action.
+///
+/// The footer stacks vertically at accessibility text sizes.
+///
+/// ## Example
+///
+/// ```swift
+/// DBProfileCard(model: profile) {
+///     viewModel.addMember()
+/// }
+/// .padding(DBSpacing.space16)
+/// ```
 public struct DBProfileCard: View {
     @Environment(\.dbTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -15,6 +26,11 @@ public struct DBProfileCard: View {
     private let model: DBProfileCardModel
     private let onAction: () -> Void
 
+    /// Creates a profile card.
+    ///
+    /// - Parameters:
+    ///   - model: The texts, images and footer button.
+    ///   - onAction: Runs when the footer button is pressed.
     public init(
         model: DBProfileCardModel,
         onAction: @escaping () -> Void = {}

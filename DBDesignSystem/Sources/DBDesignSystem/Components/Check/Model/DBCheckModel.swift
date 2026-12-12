@@ -6,6 +6,19 @@
 //
 
 /// Configures a selection indicator or a labeled selection control.
+///
+/// ## Example
+///
+/// ```swift
+/// let indicator = DBCheckModel(state: .checked)
+///
+/// let control = DBCheckModel(
+///     title: .init("terms_title", bundle: .module),
+///     body: .init("terms_detail", type: .caption, bundle: .module),
+///     state: .unchecked,
+///     onChange: { viewModel.acceptTerms($0) }
+/// )
+/// ```
 public struct DBCheckModel {
     let title: DBTextModel?
     let body: DBTextModel?
@@ -15,6 +28,8 @@ public struct DBCheckModel {
     /// Configures the visual indicator used inside another control.
     ///
     /// The indicator is visible when checked and keeps its footprint in every state.
+    ///
+    /// - Parameter state: The current selection state.
     public init(state: DBCheckState) {
         self.state = state
         title = nil

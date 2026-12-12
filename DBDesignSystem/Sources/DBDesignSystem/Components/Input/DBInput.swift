@@ -1,10 +1,33 @@
 import SwiftUI
 
+/// A labeled text field for the email and password steps of authentication.
+///
+/// The kind in the model selects the keyboard, the autofill content type and whether
+/// the text is hidden.
+///
+/// ## Example
+///
+/// ```swift
+/// struct Credentials: View {
+///     @State private var email = ""
+///     @State private var password = ""
+///
+///     var body: some View {
+///         DBInput(model: .init(title: "email", kind: .email, bundle: .module), value: $email)
+///         DBInput(model: .init(title: "password", kind: .password, bundle: .module), value: $password)
+///     }
+/// }
+/// ```
 public struct DBInput: View {
     @Environment(\.dbTheme) private var theme
     @Binding private var value: String
     private let model: DBInputModel
 
+    /// Creates a field bound to a value.
+    ///
+    /// - Parameters:
+    ///   - model: The label and the kind of field.
+    ///   - value: The text the field edits.
     public init(model: DBInputModel, value: Binding<String>) {
         self.model = model
         _value = value

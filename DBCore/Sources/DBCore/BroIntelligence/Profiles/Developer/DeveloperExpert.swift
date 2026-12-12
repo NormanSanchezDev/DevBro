@@ -8,13 +8,27 @@
 import FoundationModels
 
 /// A software engineering specialization shared by request analysis and developer profiles.
+///
+/// ## Example
+///
+/// ```swift
+/// for expert in DeveloperExpert.allCases {
+///     print(expert.title, expert.expertise)
+/// }
+/// ```
 @Generable
 public enum DeveloperExpert: String, CaseIterable, Sendable {
+    /// Apple platforms.
     case iOS
+    /// Android.
     case android
+    /// Servers, APIs and data stores.
     case backend
+    /// Web interfaces.
     case frontend
+    /// Machine learning and language models.
     case ai
+    /// Data analysis and statistics.
     case dataScience
 
     /// The role name used to establish a developer profile's identity.

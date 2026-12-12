@@ -8,6 +8,14 @@
 import SwiftUI
 
 /// Indicates that the assistant is typing. The dots stay static when Reduce Motion is enabled.
+///
+/// ## Example
+///
+/// ```swift
+/// if viewModel.isResponding {
+///     DBChatTypingIndicator()
+/// }
+/// ```
 public struct DBChatTypingIndicator: View {
 
     @Environment(\.dbTheme)
@@ -16,6 +24,7 @@ public struct DBChatTypingIndicator: View {
 
     @State private var isAnimating = false
 
+    /// Creates the indicator.
     public init() {}
 
     public var body: some View {

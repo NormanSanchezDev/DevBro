@@ -8,6 +8,16 @@
 import SwiftUI
 
 /// Displays an image-loading surface with a shimmer that respects Reduce Motion.
+///
+/// It fills the space it is given, so set a frame. ``DBImage`` shows it while a
+/// remote image downloads.
+///
+/// ## Example
+///
+/// ```swift
+/// DBImageLoader()
+///     .frame(width: DBSize.size120, height: DBSize.size120)
+/// ```
 public struct DBImageLoader: View {
 
     @Environment(\.colorScheme) private var colorScheme
@@ -15,6 +25,7 @@ public struct DBImageLoader: View {
 
     @State private var isAnimating = false
 
+    /// Creates the loading surface.
     public init() {}
 
     public var body: some View {
