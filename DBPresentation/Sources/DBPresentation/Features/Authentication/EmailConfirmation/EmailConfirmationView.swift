@@ -27,6 +27,7 @@ struct EmailConfirmationView: View {
                     )
                 )
             }
+        } actions: {
             DBFlowFeedback(
                 model: .init(
                     message: viewModel.feedback,

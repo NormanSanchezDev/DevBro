@@ -41,9 +41,24 @@ case .welcome:
 - Tipos `internal` salvo que la app los necesite fuera del paquete.
 - Verifica Dynamic Type, VoiceOver, Reduce Motion, claro y oscuro.
 
+## Botones de acción
+
+En Auth y onboarding los botones van fijos abajo, en `.safeAreaInset(edge: .bottom)`, nunca dentro del contenido con scroll. `DBActionBar` pone los márgenes y la separación, así que los botones no llevan padding propio. El orden es: feedback, acción principal y acciones secundarias.
+
+```swift
+DBFlowPage(header: header) {
+    contenido
+} actions: {
+    DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+    DBButton(model: .init(title: "flow_continue", bundle: .module)) { ... }
+}
+```
+
+`Welcome` no usa `DBFlowPage`, pero aplica la misma regla con `safeAreaInset` y `DBActionBar`. Las tarjetas de selección son contenido, no acciones.
+
 ## Varias pantallas con la misma forma
 
-El onboarding comparte `Component/OnboardingPage`: recibe `OnboardingPageViewModel` y un `@ViewBuilder` con el contenido propio. Encabezado, feedback y botón principal salen del ViewModel según `OnboardingPageKind`. Úsalo solo cuando las pantallas compartan de verdad estructura y comportamiento.
+El onboarding comparte `Component/OnboardingPage`: recibe `OnboardingPageViewModel`, un `@ViewBuilder` con el contenido propio y, opcionalmente, `secondaryActions:`. Encabezado, feedback y botón principal salen del ViewModel según `OnboardingPageKind`. Úsalo solo cuando las pantallas compartan de verdad estructura y comportamiento.
 
 ## Navegación
 

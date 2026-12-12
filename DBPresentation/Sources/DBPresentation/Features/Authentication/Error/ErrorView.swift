@@ -19,6 +19,7 @@ struct ErrorView: View {
                 bundle: .module
             )
         ) {
+        } actions: {
             DBButton(
                 model: .init(
                     title: "flow_retry",

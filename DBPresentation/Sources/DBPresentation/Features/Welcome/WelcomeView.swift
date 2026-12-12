@@ -28,7 +28,7 @@ public struct WelcomeView: View {
             }
             
         }.safeAreaInset(edge: .bottom, content: {
-            VStack(spacing: DBSpacing.space8) {
+            DBActionBar {
                 DBFlowFeedback(
                     model: .init(
                         message: viewModel.feedback,
@@ -38,7 +38,6 @@ public struct WelcomeView: View {
                 startButton
                 addSignInIfNeeded
             }
-            .padding(.horizontal, DBSpacing.small)
         })
     }
     
@@ -74,8 +73,6 @@ public struct WelcomeView: View {
             model: viewModel.uiState.buttonModel,
             onAction: viewModel.start
         )
-        .frame(maxWidth: .infinity)
-        .padding(DBSpacing.medium)
         .disabled(viewModel.busy)
     }
 }

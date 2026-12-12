@@ -20,6 +20,7 @@ public struct AuthenticationForm: View {
             DBInput(model: .init(title: "auth_email", kind: .email, bundle: .module), value: $model.email)
             DBInput(model: .init(title: "auth_password", kind: registering ? .newPassword : .password, bundle: .module),
                     value: $model.password)
+        } actions: {
             DBFlowFeedback(model: .init(message: model.message ?? model.callbackMessage, busy: model.busy))
             DBButton(model: .init(title: registering ? "auth_sign_up" : "auth_sign_in", bundle: .module)) {
                 perform { await model.submit() }
@@ -38,7 +39,7 @@ public struct AuthenticationForm: View {
                     SignInWithAppleButton(.continue, onRequest: model.prepareApple) { result in
                         perform { await model.completeApple(result) }
                     }
-                    .frame(minHeight: DBSize.minimumTouchTarget)
+                    .frame(height: DBSize.size52)
                     .disabled(model.busy)
                 }
             }

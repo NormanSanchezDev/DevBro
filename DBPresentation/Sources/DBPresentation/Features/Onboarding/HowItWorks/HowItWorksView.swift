@@ -32,7 +32,8 @@ struct HowItWorksView: View {
             .id(index)
             .transition(.opacity)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: index)
-            if index > 0 {
+        } secondaryActions: {
+            if viewModel.introductionIndex > 0 {
                 DBButton(model: .init(title: "flow_previous", type: .tertiary, bundle: .module),
                          onAction: viewModel.previousIntroduction)
             }

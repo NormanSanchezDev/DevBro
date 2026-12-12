@@ -1,20 +1,30 @@
 import SwiftUI
 
-/// The scrolling page layout of a flow step: background, header, and content.
+/// The layout of a flow step: background, header, scrolling content and bottom actions.
+///
+/// Actions stay pinned in the bottom safe area while the content scrolls.
 ///
 /// ```swift
 /// DBFlowPage(header: .init(title: "main_title", subtitle: "main_summary", bundle: .module)) {
+///     DBText(model: .init("main_detail", bundle: .module))
+/// } actions: {
 ///     DBButton(model: .init(title: "flow_continue", bundle: .module))
 /// }
 /// ```
-public struct DBFlowPage<Content: View>: View {
+public struct DBFlowPage<Content: View, Actions: View>: View {
     private let header: DBHeaderModel
     private let content: Content
+    private let actions: Actions
 
-    /// Creates a page with a header and the content shown below it.
-    public init(header: DBHeaderModel, @ViewBuilder content: () -> Content) {
+    /// Creates a page with a header, the content shown below it and its actions.
+    public init(
+        header: DBHeaderModel,
+        @ViewBuilder content: () -> Content,
+        @ViewBuilder actions: () -> Actions
+    ) {
         self.header = header
         self.content = content()
+        self.actions = actions()
     }
 
     public var body: some View {
@@ -31,6 +41,20 @@ public struct DBFlowPage<Content: View>: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
+        .safeAreaInset(edge: .bottom) {
+            DBActionBar {
+                actions
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+extension DBFlowPage where Actions == EmptyView {
+    /// Creates a page without bottom actions.
+    public init(header: DBHeaderModel, @ViewBuilder content: () -> Content) {
+        self.init(header: header, content: content) {
+            EmptyView()
+        }
     }
 }

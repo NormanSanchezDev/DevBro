@@ -17,6 +17,7 @@ struct QuizTutorialView: View {
                 )
             )
             questionBuilder()
+        } secondaryActions: {
             DBButton(
                 model: .init(
                     title: "tutorial_next_example",

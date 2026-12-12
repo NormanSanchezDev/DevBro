@@ -28,6 +28,10 @@ public struct QuizView: View {
                     }
                     .disabled(viewModel.busy)
                 }
+            }
+        } actions: {
+            if viewModel.question != nil {
+                let index = viewModel.index
                 DBButton(model: .init(title: "flow_continue", bundle: .module)) {
                     Task { await viewModel.advance(expectedIndex: index) }
                 }

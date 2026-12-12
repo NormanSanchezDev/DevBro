@@ -107,5 +107,6 @@ No se usa UIKit, ni en producción ni en pruebas.
 
 ## Componentes de flujo
 
-- `DBFlowPage`: fondo, encabezado y contenido con scroll.
+- `DBFlowPage`: fondo, encabezado, contenido con scroll y acciones fijas abajo.
+- `DBActionBar`: márgenes y separación de los botones de una pantalla.
 - `DBFlowFeedback`: progreso y mensaje. Recibe claves y bundle, no errores de la app.
