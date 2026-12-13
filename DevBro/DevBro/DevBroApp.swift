@@ -87,6 +87,9 @@ struct DevBroApp: App {
                 signUp: .init(
                     repository: authentication
                 ),
+                validateEmailDomain: .init(
+                    repository: EmailDomainRepositoryImpl()
+                ),
                 provider: .init(
                     repository: authentication
                 ),

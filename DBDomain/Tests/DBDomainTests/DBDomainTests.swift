@@ -39,7 +39,7 @@ func rejectsInvalidAddresses(email: String) {
 @Test func authenticationOperationsForwardToTheRepository() async throws {
     let repository = AuthRepository()
     let session = repository.session
-    let credentials = try SignUpCredentials(email: "dev@example.com", password: "a-password")
+    let credentials = try SignUpCredentials(email: "dev@example.com", password: "A-password-1")
     let signUp = try await SignUpUseCase(repository: repository).execute(credentials: credentials)
     guard case .confirmationRequired(let userID) = signUp else { Issue.record("Expected confirmation"); return }
     #expect(userID == session.user.id)

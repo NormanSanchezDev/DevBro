@@ -12,5 +12,6 @@ public enum AuthenticationError: Error, Equatable, Sendable {
     case invalidCredentials
     case confirmationRequired
     case invalidCallback
+    case emailTaken
     case unavailable
 }

@@ -11,6 +11,7 @@ import Foundation
 public struct AuthenticationUseCases: Sendable {
     let signIn: SignInWithEmailUseCase
     let signUp: SignUpUseCase
+    let validateEmailDomain: ValidateEmailDomainUseCase
     let provider: SignInWithProviderUseCase
     let resend: ResendConfirmationUseCase
     let current: GetCurrentSessionUseCase
@@ -20,6 +21,7 @@ public struct AuthenticationUseCases: Sendable {
     public init(
         signIn: SignInWithEmailUseCase,
         signUp: SignUpUseCase,
+        validateEmailDomain: ValidateEmailDomainUseCase,
         provider: SignInWithProviderUseCase,
         resend: ResendConfirmationUseCase,
         current: GetCurrentSessionUseCase,
@@ -28,6 +30,7 @@ public struct AuthenticationUseCases: Sendable {
     ) {
         self.signIn = signIn
         self.signUp = signUp
+        self.validateEmailDomain = validateEmailDomain
         self.provider = provider
         self.resend = resend
         self.current = current

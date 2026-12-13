@@ -13,5 +13,6 @@ public struct SignInUI {
     let email = DBInputModel(title: "auth_email", kind: .email, bundle: .module)
     let password = DBInputModel(title: "auth_password", kind: .password, bundle: .module)
     let submitButton = DBButtonModel(title: "auth_sign_in", bundle: .module)
+    let googleButton = DBGoogleButtonModel(title: "auth_google", bundle: .module)
     let providers: [AuthProvider]
 }

@@ -27,6 +27,10 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBHeaderModel``
 - ``DBInput``
 - ``DBInputModel``
+- ``DBRequirementList``
+- ``DBRequirementListModel``
+- ``DBGoogleButton``
+- ``DBGoogleButtonModel``
 - ``DBPlaceholder``
 - ``DBPlaceholderModel``
 - ``DBPlaceholderImagePlacement``

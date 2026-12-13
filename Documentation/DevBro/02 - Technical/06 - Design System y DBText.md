@@ -112,3 +112,9 @@ No se usa UIKit, ni en producción ni en pruebas.
 - `DBFlowPage`: fondo, encabezado, contenido con scroll y acciones fijas abajo.
 - `DBActionBar`: márgenes y separación de los botones de una pantalla.
 - `DBFlowFeedback`: progreso y mensaje. Recibe claves y bundle, no errores de la app.
+
+## Componentes de formulario
+
+- `DBInput`: con `DBInputModel.showing(error:)` marca el borde con `theme.colors.error` y escribe el mensaje debajo. Los campos de contraseña tienen un botón para mostrar el texto. `onEditingChange` avisa cuando gana o pierde el teclado.
+- `DBRequirementList`: reglas que se marcan solas. Cada fila se anuncia como cumplida o pendiente.
+- `DBGoogleButton`: sigue las [guías de marca de Google](https://developers.google.com/identity/branding-guidelines). Sus colores, márgenes, fuente (Google Sans Medium, licencia OFL en `Resources/Fonts`) y la «G» de `Media.xcassets/google_g` no salen de la paleta DevBro y no se modifican.

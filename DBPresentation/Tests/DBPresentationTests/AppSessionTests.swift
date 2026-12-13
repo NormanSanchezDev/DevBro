@@ -7,7 +7,7 @@ import Testing
 
 @MainActor
 func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool = false,
-                    assessments: TestAssessments = .init(), remote: TestRemote = .init())
+                    assessments: TestAssessments = .init(), remote: TestRemote = .init(), domain: EmailDomainStatus = .accepts)
     -> (model: AppSessionViewModel, dependencies: AppDependencies, auth: TestAuth, progress: TestProgress,
         assessments: TestAssessments, remote: TestRemote) {
     let auth = TestAuth(authenticated: authenticated)
@@ -16,6 +16,7 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
         splashIcon: Image(systemName: "swift"),
         splashDuration: .zero,
         authentication: .init(signIn: .init(repository: auth), signUp: .init(repository: auth),
+                              validateEmailDomain: .init(repository: TestDomains(status: domain)),
                               provider: .init(repository: auth), resend: .init(repository: auth),
                               current: .init(repository: auth), observe: .init(repository: auth),
                               signOut: .init(repository: auth)),
@@ -102,7 +103,9 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     let form = SignUpViewModel( session: model, useCases: fixture.dependencies.authentication,
                                providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
     form.email = "dev@example.com"
-    form.password = "password"
+    form.password = "Passw0rd!"
+    form.confirmation = "Passw0rd!"
+    await form.checkEmailDomain()
     await form.submit()
     #expect(model.router.root == .confirmation)
     #expect(form.password.isEmpty)
@@ -137,7 +140,9 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     let form = SignInViewModel(session: model, useCases: fixture.dependencies.authentication,
                                providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
     await form.submit()
-    #expect(form.message == .invalidInput)
+    #expect(form.emailError == "email_error_empty")
+    #expect(form.passwordError == "password_error_empty")
+    #expect(model.router.current == .signIn)
     form.email = "dev@example.com"
     form.password = "wrong"
     await form.submit()
@@ -181,6 +186,9 @@ actor TestAuth: AuthenticationRepository {
     var authenticated: Bool
     var callbacks = 0
     var retainsCallbackSession = true
+    var signUpError: AuthenticationError?
+
+    func failSignUp(with error: AuthenticationError?) { signUpError = error }
 
     func dropCallbackSession() { retainsCallbackSession = false }
 
@@ -190,7 +198,10 @@ actor TestAuth: AuthenticationRepository {
         authenticated = true
         return session
     }
-    func signUp(email: String, password: String) -> SignUpResult { .confirmationRequired(userID: session.user.id) }
+    func signUp(email: String, password: String) throws -> SignUpResult {
+        if let signUpError { throw signUpError }
+        return .confirmationRequired(userID: session.user.id)
+    }
     func beginOAuth(_ provider: AuthProvider) -> URL { URL(string: "https://example.com")! }
     func completeCallback(_ url: URL) throws -> AuthSession {
         callbacks += 1
@@ -276,7 +287,9 @@ actor TestProgress: OnboardingRepository {
                                                providers: [], oauthURL: fixture.dependencies.callbackURLs[1])
     try render(SignUpView(viewModel: registration))
     registration.email = "dev@example.com"
-    registration.password = "password"
+    registration.password = "Passw0rd!"
+    registration.confirmation = "Passw0rd!"
+    await registration.checkEmailDomain()
     await registration.submit()
     try render(EmailConfirmationView(viewModel: .init(session: model, resend: fixture.dependencies.authentication.resend)))
     try render(ErrorView(viewModel: .init(router: model.router, message: .invalidCredentials)))
@@ -356,7 +369,7 @@ func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
     #expect(model.router.current == .signUp)
     #expect(model.session == nil)
     #expect(model.progress.pendingOAuthRegistration == nil)
-    #expect(viewModel.message == .unavailable)
+    #expect(viewModel.failure == .provider(.unavailable))
     #expect(!viewModel.busy)
 }
 

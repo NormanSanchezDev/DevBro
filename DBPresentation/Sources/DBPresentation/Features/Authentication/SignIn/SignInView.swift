@@ -34,8 +34,10 @@ public struct SignInView: View {
     // MARK: - Content
     @ViewBuilder
     private var content: some View {
-        DBInput(model: viewModel.uiState.email, value: $viewModel.email)
-        DBInput(model: viewModel.uiState.password, value: $viewModel.password)
+        DBInput(model: viewModel.emailField, value: $viewModel.email) { isEditing in
+            if !isEditing { viewModel.emailDidEndEditing() }
+        }
+        DBInput(model: viewModel.passwordField, value: $viewModel.password)
     }
 
     // MARK: - Actions
@@ -49,20 +51,24 @@ public struct SignInView: View {
 
         ForEach(viewModel.uiState.providers, id: \.self) { provider in
             switch provider {
-            case .google, .linkedin:
-                DBButton(model: .init(title: provider == .google ? "auth_google" : "auth_linkedin",
-                                      type: .tertiary, bundle: .module)) {
+            case .google:
+                DBGoogleButton(model: viewModel.uiState.googleButton) {
                     perform {
                         await viewModel.signIn(with: provider, authorize: webAuthenticationSession.authorize)
                     }
                 }
-                .disabled(viewModel.busy)
+            case .linkedin:
+                DBButton(model: .init(title: "auth_linkedin", type: .tertiary, bundle: .module)) {
+                    perform {
+                        await viewModel.signIn(with: provider, authorize: webAuthenticationSession.authorize)
+                    }
+                }
             case .apple:
                 SignInWithAppleButton(.continue, onRequest: viewModel.prepareApple) { result in
                     perform { await viewModel.completeApple(result) }
                 }
                 .frame(height: DBSize.size52)
-                .disabled(viewModel.busy)
+                .clipShape(Capsule())
             }
         }
     }

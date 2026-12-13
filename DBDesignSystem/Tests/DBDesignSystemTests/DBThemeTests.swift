@@ -51,6 +51,7 @@ struct DBThemeTests {
             (typography.title, "PlusJakartaSans-SemiBold"),
             (typography.body, "Inter-Regular"),
             (typography.label, "Inter-SemiBold"),
+            (typography.providerButton, "GoogleSans-TextMedium"),
             (typography.data, "JetBrainsMono-Regular"),
         ]
         for (style, name) in faces {

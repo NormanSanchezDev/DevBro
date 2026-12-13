@@ -11,7 +11,8 @@ import SwiftUI
 
 /// An in-memory repository that only feeds SwiftUI previews.
 struct PreviewRepository: AuthenticationRepository, OnboardingRepository,
-    QuestionBankRepository, AssessmentRepository, AssessmentRemoteRepository, AssessmentInsightRepository {
+    QuestionBankRepository, AssessmentRepository, AssessmentRemoteRepository, AssessmentInsightRepository,
+    EmailDomainRepository {
 
     // MARK: - Authentication
     func signIn(email: String, password: String) async throws -> AuthSession { throw AuthenticationError.unavailable }
@@ -23,6 +24,9 @@ struct PreviewRepository: AuthenticationRepository, OnboardingRepository,
     func signOut() async throws {}
     func getCurrentSession() async throws -> AuthSession? { nil }
     func observeAuthState() -> AsyncStream<AuthState> { AsyncStream { $0.finish() } }
+
+    // MARK: - Email domain
+    func status(of domain: String) async -> EmailDomainStatus { .accepts }
 
     // MARK: - Onboarding
     func load() async throws -> OnboardingProgress { .init() }
@@ -45,6 +49,7 @@ extension AppDependencies {
             authentication: .init(
                 signIn: .init(repository: repository),
                 signUp: .init(repository: repository),
+                validateEmailDomain: .init(repository: repository),
                 provider: .init(repository: repository),
                 resend: .init(repository: repository),
                 current: .init(repository: repository),

@@ -20,6 +20,8 @@ public struct TouchPointRegistrationView: View {
     // MARK: - Body
     public var body: some View {
         DBFlowPage(header: viewModel.uiState.header) {
+            DBImage(model: viewModel.uiState.signUpImage)
+                .fixedSize(horizontal: false, vertical: false)
         } actions: {
             actions
         }

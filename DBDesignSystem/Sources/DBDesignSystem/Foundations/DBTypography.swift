@@ -28,6 +28,7 @@ public struct DBTypography: Sendable {
     public let label = Style(.interSemiBold, size: 12, lineHeight: 18, relativeTo: .caption)
     /// Numbers and metadata. JetBrains Mono Regular, 10 pt, follows `.caption2`.
     public let data = Style(.jetBrainsRegular, size: 10, lineHeight: 15, relativeTo: .caption2)
+    let providerButton = Style(.googleSansMedium, size: 14, lineHeight: 20, relativeTo: .body)
 
     /// The font metrics of one step of the type scale.
     public struct Style: Sendable {
@@ -58,6 +59,7 @@ public struct DBTypography: Sendable {
             let design: Font.Design = face == .jetBrainsRegular ? .monospaced : .default
             let weight: Font.Weight = switch face {
             case .jakartaSemiBold, .interSemiBold: .semibold
+            case .googleSansMedium: .medium
             case .interRegular, .jetBrainsRegular: .regular
             }
             return .system(relativeTo, design: design).weight(weight)
@@ -69,6 +71,7 @@ public struct DBTypography: Sendable {
         case interRegular = "Inter-Regular"
         case interSemiBold = "Inter-SemiBold"
         case jetBrainsRegular = "JetBrainsMono-Regular"
+        case googleSansMedium = "GoogleSans-TextMedium"
 
         static let registeredNames: Set<String> = Set(allCases.compactMap { face in
             let name = face.rawValue

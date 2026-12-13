@@ -234,10 +234,37 @@ final class DevBroUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(ready.waitForExistence(timeout: 8))
         app.buttons["Crear cuenta"].tap()
-        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.secureTextFields.firstMatch.exists)
-        app.buttons["Crear cuenta"].tap()
-        XCTAssertTrue(app.staticTexts["Revisa tu correo y contraseña."].waitForExistence(timeout: 5))
+        let email = app.textFields.firstMatch
+        XCTAssertTrue(email.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Crear cuenta"].isEnabled)
+        keepScreenshot(of: app, named: "Registro vacío")
+        email.tap()
+        email.typeText("dev")
+        let password = app.secureTextFields.firstMatch
+        password.tap()
+        XCTAssertTrue(app.staticTexts["Al correo le falta la @."].waitForExistence(timeout: 5))
+        let suggestion = app.buttons["xmark"]
+        if suggestion.waitForExistence(timeout: 3) {
+            suggestion.tap()
+            password.tap()
+        }
+        password.typeText("Passw0rd")
+        XCTAssertTrue(app.descendants(matching: .any)["1 carácter especial"].waitForExistence(timeout: 5))
+        keepScreenshot(of: app, named: "Registro requisitos")
+        password.typeText("!")
+        let confirmation = app.secureTextFields["Repite tu contraseña"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Continuar con Google"].exists)
+        app.buttons["input_reveal"].firstMatch.tap()
+        keepScreenshot(of: app, named: "Registro contraseña visible")
+        XCTAssertTrue(app.staticTexts["Crea una cuenta para conservar tu progreso de aprendizaje."].isHittable)
+        XCTAssertFalse(app.buttons["Crear cuenta"].exists)
+        app.typeText("\n")
+        XCTAssertTrue(confirmation.isHittable)
+        XCTAssertTrue(app.buttons["Continuar con Google"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Continuar con Google"].isEnabled)
+        XCTAssertFalse(app.buttons["Crear cuenta"].isEnabled)
+        keepScreenshot(of: app, named: "Registro sin teclado")
         try app.performAccessibilityAudit(for: [.sufficientElementDescription, .trait, .hitRegion])
     }
 

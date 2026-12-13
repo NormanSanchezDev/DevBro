@@ -6,9 +6,11 @@
 //
 
 import AuthenticationServices
+import DBDesignSystem
 import DBDomain
 import Foundation
 import Observation
+import SwiftUI
 
 @MainActor
 @Observable
@@ -16,8 +18,14 @@ public final class SignInViewModel {
 
     public private(set) var uiState: SignInUI
     var email = ""
-    var password = ""
+    var password = "" {
+        didSet {
+            if !password.isEmpty { isPasswordMissing = false }
+        }
+    }
     private(set) var message: FlowMessage?
+    private var emailTouched = false
+    private var isPasswordMissing = false
     let router: AppRouter
     private let session: AppSessionViewModel
     private let useCases: AuthenticationUseCases
@@ -40,11 +48,29 @@ public final class SignInViewModel {
     var busy: Bool { session.authenticating }
     var feedback: FlowMessage? { message ?? session.error }
 
+    // MARK: - Fields
+    var emailField: DBInputModel { uiState.email.showing(error: emailError) }
+
+    var passwordField: DBInputModel { uiState.password.showing(error: passwordError) }
+
+    var emailError: LocalizedStringKey? {
+        emailTouched ? EmailAddressRule.issue(in: email)?.message : nil
+    }
+
+    var passwordError: LocalizedStringKey? {
+        isPasswordMissing ? "password_error_empty" : nil
+    }
+
+    func emailDidEndEditing() {
+        emailTouched = true
+    }
+
     // MARK: - Email
     public func submit() async {
-        let credentials: SignInCredentials
-        do { credentials = try .init(email: email, password: password) }
-        catch { message = .invalidInput; return }
+        emailTouched = true
+        isPasswordMissing = password.isEmpty
+        guard EmailAddressRule.issue(in: email) == nil,
+              let credentials = try? SignInCredentials(email: email, password: password) else { return }
         guard session.beginAuthentication() else { return }
         message = nil
         do {

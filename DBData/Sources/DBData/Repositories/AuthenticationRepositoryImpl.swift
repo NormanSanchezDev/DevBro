@@ -123,6 +123,7 @@ public struct AuthenticationRepositoryImpl: AuthenticationRepository {
         switch error.errorCode {
         case .invalidCredentials: return AuthenticationError.invalidCredentials
         case .emailNotConfirmed: return AuthenticationError.confirmationRequired
+        case .emailExists, .userAlreadyExists: return AuthenticationError.emailTaken
         case .validationFailed, .weakPassword: return AuthenticationError.invalidInput
         default: return AuthenticationError.unavailable
         }

@@ -90,6 +90,8 @@ public struct DBColor: Sendable {
         public static let mintInk = Color("estado-menta-tinta", bundle: .module)
         /// The light mint of a success pair.
         public static let mint = Color("estado-menta", bundle: .module)
+        /// The red that marks an invalid value in light appearance.
+        public static let red = Color("estado-rojo", bundle: .module)
     }
 
     private let colorScheme: ColorScheme
@@ -143,6 +145,8 @@ public struct DBColor: Sendable {
     public var warningBackground: Color { resolve(light: Feedback.coral, dark: Feedback.coralInk) }
     /// Text over ``warningBackground``.
     public var warningText: Color { resolve(light: Feedback.coralInk, dark: Feedback.coral) }
+    /// The border and message of an invalid value.
+    public var error: Color { resolve(light: Feedback.red, dark: Feedback.coral) }
 
     private func resolve(light: Color, dark: Color) -> Color {
         colorScheme == .dark ? dark : light

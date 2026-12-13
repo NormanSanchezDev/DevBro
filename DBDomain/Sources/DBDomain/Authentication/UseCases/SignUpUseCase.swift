@@ -6,6 +6,10 @@ public struct SignUpUseCase: Sendable {
     }
 
     public func execute(credentials: SignUpCredentials) async throws -> SignUpResult {
-        try await repository.signUp(email: credentials.email, password: credentials.password)
+        guard EmailAddressRule.issue(in: credentials.email) == nil,
+              PasswordRequirement.allSatisfied(by: credentials.password) else {
+            throw AuthenticationError.invalidInput
+        }
+        return try await repository.signUp(email: credentials.email, password: credentials.password)
     }
 }
