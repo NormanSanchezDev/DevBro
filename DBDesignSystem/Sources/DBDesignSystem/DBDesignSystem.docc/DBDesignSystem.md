@@ -38,6 +38,7 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 ### Laying out a flow
 
 - ``DBFlowPage``
+- ``DBChildView``
 - ``DBActionBar``
 - ``DBFlowFeedback``
 - ``DBFlowFeedbackModel``
@@ -90,6 +91,8 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBChatBubbleAction``
 - ``DBChatRole``
 - ``DBChatTypingIndicator``
+- ``DBChatComposer``
+- ``DBChatComposerModel``
 - ``CodeVisualizer``
 - ``SwiftSyntaxTheme``
 - ``DBImageLoader``

@@ -13,6 +13,8 @@ public enum GlobalConstants {
     static let environmentVariableUITestRun: String = "DEVBRO_UI_TEST_RUN"
     static let progressFilePath: String = "DevBro/onboarding.json"
     static let assessmentsFilePath: String = "DevBro/assessments.json"
+    static let quizzesFilePath: String = "DevBro/quizzes.json"
+    static let chatStorePath: String = "DevBro/chat.store"
     static let httpProtocol: String = "http"
     static let secureHttpProtocol: String = "https"
     static let devProviders: String = "DEVBRO_AUTH_PROVIDERS"
@@ -33,5 +35,15 @@ public enum GlobalConstants {
     /// The temporary assessments file of one UI test run.
     static func getTemporaryAssessmentsPath(_ id: UUID) -> String {
         "DevBro/UI-tests/\(id)-assessments.json"
+    }
+
+    /// The temporary quizzes file of one UI test run.
+    static func getTemporaryQuizzesPath(_ id: UUID) -> String {
+        "DevBro/UI-tests/\(id)-quizzes.json"
+    }
+
+    /// The temporary chat store of one UI test run.
+    static func getTemporaryChatPath(_ id: UUID) -> String {
+        "DevBro/UI-tests/\(id)-chat.store"
     }
 }

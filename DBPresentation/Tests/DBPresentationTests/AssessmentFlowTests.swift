@@ -37,11 +37,10 @@ import Testing
     #expect(await fixture.assessments.stored.first?.syncStatus == .synced)
     #expect(await fixture.remote.stored.count == 1)
 
-    let main = MainContainerViewModel(user: fixture.auth.session.user, session: model,
-                                      signOut: fixture.dependencies.authentication.signOut,
-                                      assessments: fixture.dependencies.assessment.get)
-    await main.load()
-    #expect(main.learningLevel == DeveloperKnowledgeLevel.senior.alignmentKey)
+    let home = HomeViewModel(user: fixture.auth.session.user, session: model, router: MainRouter(),
+                             assessments: fixture.dependencies.assessment.get)
+    await home.load()
+    #expect(home.learningLevel == DeveloperKnowledgeLevel.senior.alignmentKey)
 }
 
 @MainActor

@@ -5,17 +5,44 @@
 //  Created by Norman Sánchez on 13/12/26.
 //
 
-import Foundation
+import DBDomain
 import Observation
+import SwiftUI
 
-@Observable
 @MainActor
-public final class HomeViewModel {
-    public private(set) var uiState: HomeUI = .init()
-    
-    let router: AppRouter
-    
-    public init(router: AppRouter) {
+@Observable
+final class HomeViewModel {
+    let uiState = HomeUI()
+    private(set) var level: DeveloperKnowledgeLevel?
+    private let user: AuthUser
+    private let session: AppSessionViewModel
+    private let router: MainRouter
+    private let assessments: GetAssessmentUseCase
+
+    // MARK: - Initializer
+    init(user: AuthUser, session: AppSessionViewModel, router: MainRouter, assessments: GetAssessmentUseCase) {
+        self.user = user
+        self.session = session
         self.router = router
+        self.assessments = assessments
+    }
+
+    var name: String? { user.displayName ?? user.email }
+    var learningLevel: LocalizedStringKey? { level?.alignmentKey }
+
+    // MARK: - Actions
+
+    /// Reads the account's assessment once any upload in progress has finished.
+    func load() async {
+        await session.finishSynchronization()
+        level = try? await assessments.latest(for: user.id)?.result.estimatedLevel
+    }
+
+    func openChat() {
+        router.select(.bro)
+    }
+
+    func openQuizzes() {
+        router.select(.quizzes)
     }
 }

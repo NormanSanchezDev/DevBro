@@ -108,6 +108,63 @@ public struct BroIntelligenceCore: Sendable {
         try await orchestrator.execute(request)
     }
 
+    /// Answers a message that continues a conversation.
+    ///
+    /// Each call routes the message to a specialist and rebuilds its session with the
+    /// context, trimmed to the model's window. The answer follows the message's language. A
+    /// missing detail or a request out of scope is answered in the conversation instead of
+    /// failing.
+    ///
+    /// - Parameters:
+    ///   - message: The person's new message.
+    ///   - context: The recent turns, the summary of older ones and recalled memories.
+    /// - Returns: The model's answer.
+    /// - Throws: An ``IntelligenceError``, a Foundation Models error, or `CancellationError`.
+    ///
+    /// ## Example
+    ///
+    /// ```swift
+    /// let answer = try await intelligence.reply(
+    ///     to: "Show me an example of that.",
+    ///     context: .init(turns: [.init(speaker: .user, text: "What is an actor?")])
+    /// )
+    /// ```
+    public func reply(to message: String, context: ConversationContext = .init()) async throws -> String {
+        try await orchestrator.reply(to: message, context: context)
+    }
+
+    /// Condenses older messages so that a long conversation keeps fitting in the window.
+    ///
+    /// - Parameter transcript: The messages, and the previous summary when there is one.
+    /// - Returns: A short summary.
+    /// - Throws: An ``IntelligenceError``, a Foundation Models error, or `CancellationError`.
+    ///
+    /// ## Example
+    ///
+    /// ```swift
+    /// let summary = try await intelligence.summarize("Person: What is an actor?")
+    /// ```
+    public func summarize(_ transcript: String) async throws -> String {
+        try await orchestrator.summarize(transcript)
+    }
+
+    /// Extracts what is worth remembering from one exchange.
+    ///
+    /// - Parameters:
+    ///   - question: The person's message.
+    ///   - answer: DevBro's answer.
+    /// - Returns: A fact and the concepts that link it with other memories.
+    /// - Throws: An ``IntelligenceError``, a Foundation Models error, or `CancellationError`.
+    ///
+    /// ## Example
+    ///
+    /// ```swift
+    /// let memory = try await intelligence.extractMemory(question: "What is a test double?", answer: "A stand-in.")
+    /// ```
+    public func extractMemory(question: String, answer: String) async throws -> MemoryExtraction {
+        try await orchestrator.extractMemory("Person: \(question)\nDevBro: \(answer.prefix(800))")
+    }
+
     /// Writes a short, personalized explanation of an assessment result in a request-local
     /// session. It only words the result: scoring stays with the caller.
     ///

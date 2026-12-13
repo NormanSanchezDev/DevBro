@@ -16,6 +16,22 @@ public enum FlowMessage: CaseIterable, Sendable {
     case rateLimited
     case quizFailed
     case emailSent
+    case practiceFailed
+    case assistantNotEligible
+    case assistantNotEnabled
+    case assistantNotReady
+    case assistantFailed
+    case storageFailed
+
+    /// Translates an assistant failure. Unknown errors become ``assistantFailed``.
+    public init(assistant error: any Error) {
+        switch error as? AssistantError {
+        case .unavailable(.deviceNotEligible): self = .assistantNotEligible
+        case .unavailable(.notEnabled): self = .assistantNotEnabled
+        case .unavailable(.notReady): self = .assistantNotReady
+        case .failed, nil: self = .assistantFailed
+        }
+    }
 
     /// Translates an authentication failure. Unknown errors become ``unavailable``.
     public init(authentication error: any Error) {
@@ -44,6 +60,12 @@ public enum FlowMessage: CaseIterable, Sendable {
         case .rateLimited: "flow_rate_limited"
         case .quizFailed: "flow_quiz_failed"
         case .emailSent: "flow_email_sent"
+        case .practiceFailed: "flow_practice_failed"
+        case .assistantNotEligible: "flow_assistant_not_eligible"
+        case .assistantNotEnabled: "flow_assistant_not_enabled"
+        case .assistantNotReady: "flow_assistant_not_ready"
+        case .assistantFailed: "flow_assistant_failed"
+        case .storageFailed: "flow_storage_failed"
         }
     }
 
@@ -53,7 +75,8 @@ public enum FlowMessage: CaseIterable, Sendable {
         case .linkFailed, .linkExpired, .linkNeedsSignIn: "notice_link_title"
         case .invalidInput, .invalidCredentials, .emailUnconfirmed: "auth_error_title"
         case .emailSent: "notice_email_sent_title"
-        case .saveFailed, .quizFailed, .unavailable, .rateLimited: "notice_error_title"
+        case .saveFailed, .quizFailed, .unavailable, .rateLimited, .practiceFailed, .storageFailed,
+             .assistantNotEligible, .assistantNotEnabled, .assistantNotReady, .assistantFailed: "notice_error_title"
         }
     }
 

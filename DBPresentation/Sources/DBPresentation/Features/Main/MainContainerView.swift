@@ -1,57 +1,86 @@
 //
-//  MainContainerView 2.swift
+//  MainContainerView.swift
 //  DBPresentation
 //
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import SwiftUI
 import DBDesignSystem
+import SwiftUI
 
-public struct MainContainerView: View {
+struct MainContainerView: View {
     @State var viewModel: MainContainerViewModel
-    
-    public init(viewModel: MainContainerViewModel) {
+    private let dependencies: AppDependencies
+
+    // MARK: - Initializer
+    init(viewModel: MainContainerViewModel, dependencies: AppDependencies) {
         _viewModel = State(initialValue: viewModel)
+        self.dependencies = dependencies
     }
 
-    public var body: some View {
-        DBFlowPage(
-            header: .init(
-                title: "main_title",
-                subtitle: "main_summary",
-                bundle: .module
-            )
-        ) {
-            if let name = viewModel.user.displayName ?? viewModel.user.email {
-                DBText(
-                    model: .init(
-                        LocalizedStringKey(name),
-                        isMultiline: true
-                    )
-                )
+    // MARK: - Body
+    var body: some View {
+        @Bindable var router = viewModel.router
+        DBTabBar(model: viewModel.uiState.tabBar, selection: $router.selection) { tab in
+            if let section = MainTab(rawValue: tab.id) {
+                stack(for: section)
             }
-            if let recommendation = viewModel.learningLevel {
-                DBText(
-                    model: .init(
-                        recommendation,
-                        isMultiline: true,
-                        bundle: .module
-                    )
-                )
-            }
-            DBFlowFeedback(model: .init(busy: viewModel.busy))
-            DBButton(
-                model: .init(
-                    title: "auth_sign_out",
-                    type: .tertiary,
-                    bundle: .module
-                )
-            ) {
-                Task { await viewModel.leave() }
-            }
-            .disabled(viewModel.busy)
         }
-        .task { await viewModel.load() }
+    }
+
+    // MARK: - Navigation
+    private func stack(for tab: MainTab) -> some View {
+        @Bindable var router = viewModel.router
+        return NavigationStack(path: $router[path: tab]) {
+            screen(for: tab)
+                .navigationDestination(for: MainRoute.self) { route in
+                    destination(for: route)
+                }
+        }
+    }
+
+    @ViewBuilder
+    private func screen(for tab: MainTab) -> some View {
+        switch tab {
+        case .home:
+            HomeView(viewModel: .init(user: viewModel.user, session: viewModel.session,
+                                      router: viewModel.router, assessments: dependencies.assessment.get))
+        case .achievements:
+            AchievementsView(viewModel: .init(user: viewModel.user, session: viewModel.session,
+                                              get: dependencies.practice.achievements))
+        case .quizzes:
+            QuizesView(viewModel: .init(user: viewModel.user, session: viewModel.session,
+                                        router: viewModel.router, list: dependencies.practice.list))
+        case .settings:
+            SettingsView(viewModel: .init(user: viewModel.user, session: viewModel.session,
+                                          signOut: dependencies.authentication.signOut,
+                                          forget: dependencies.assistant.forget))
+        case .bro:
+            ChatView(viewModel: .init(user: viewModel.user, session: viewModel.session,
+                                      router: viewModel.router, assistant: dependencies.assistant))
+        }
+    }
+
+    @ViewBuilder
+    private func destination(for route: MainRoute) -> some View {
+        switch route {
+        case .quiz(let area):
+            PracticeQuizView(viewModel: .init(area: area, user: viewModel.user, session: viewModel.session,
+                                              router: viewModel.router, practice: dependencies.practice,
+                                              assessments: dependencies.assessment.get))
+        case .chatHistory:
+            ChatHistoryView(viewModel: .init(user: viewModel.user, session: viewModel.session,
+                                             router: viewModel.router, assistant: dependencies.assistant))
+        }
     }
 }
+
+// MARK: - Preview
+#if DEBUG
+#Preview {
+    MainContainerView(
+        viewModel: .init(user: .preview, session: .preview(root: .main)),
+        dependencies: .preview
+    )
+}
+#endif

@@ -31,6 +31,12 @@ request can't run.
 - ``IntelligenceRequest``
 - ``IntelligenceError``
 
+### Keeping a conversation
+
+- ``ConversationContext``
+- ``MemoryExtraction``
+- ``TextEmbedder``
+
 ### Routing a request
 
 - ``IntelligenceSpecialist``

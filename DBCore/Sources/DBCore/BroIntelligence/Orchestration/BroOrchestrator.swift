@@ -29,6 +29,79 @@ struct BroOrchestrator: Sendable {
         return try await generate(request.text, task: task, configuration: configuration)
     }
 
+    /// Answers a message that continues a conversation. The analyzer sees an excerpt of it,
+    /// so that "show me an example of that" routes to the right specialist.
+    func reply(to message: String, context: ConversationContext) async throws -> String {
+        try Task.checkCancellation()
+        guard !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw IntelligenceError.emptyRequest
+        }
+        try model.checkAvailability()
+        let analysis = try await model.analyze(
+            analysisInput(message, context: context), catalogDescription: catalog.analyzerDescription
+        )
+        try Task.checkCancellation()
+        let (configuration, task) = try conversationPlan(analysis)
+        let answer = try await model.converse(
+            message, task: task, configuration: configuration, context: context
+        )
+        try Task.checkCancellation()
+        return answer
+    }
+
+    /// A conversation never dead ends on the classification: a missing detail, a request out
+    /// of scope or an incoherent analysis still get a reply in the person's language.
+    private func conversationPlan(_ analysis: RequestAnalysis) throws -> (SpecialistConfiguration, String?) {
+        let guide = IntelligenceRequest.Route(specialist: .developer(.iOS), action: .think)
+        let clarify = "Ask one short question to get what is missing before answering."
+        let decline = """
+            Do not fulfil this request. Say briefly that you only help with software development
+            and interface design, and offer help with those.
+            """
+        switch analysis.disposition {
+        case .needsInformation:
+            return (try catalog.resolve(guide), clarify)
+        case .unsupported:
+            return (try catalog.resolve(guide), decline)
+        case .ready:
+            do {
+                let (route, task) = try resolve(analysis)
+                return (try catalog.resolve(route), task)
+            } catch IntelligenceError.invalidAnalysis {
+                return (try catalog.resolve(guide), nil)
+            } catch IntelligenceError.unsupportedCapability {
+                return (try catalog.resolve(guide), decline)
+            }
+        }
+    }
+
+    func summarize(_ transcript: String) async throws -> String {
+        try Task.checkCancellation()
+        try model.checkAvailability()
+        return try await model.summarize(transcript)
+    }
+
+    func extractMemory(_ exchange: String) async throws -> MemoryExtraction {
+        try Task.checkCancellation()
+        try model.checkAvailability()
+        return try await model.extractMemory(exchange)
+    }
+
+    private func analysisInput(_ message: String, context: ConversationContext) -> String {
+        let recent = context.turns.suffix(2).map { turn in
+            "\(turn.speaker == .user ? "Person" : "DevBro"): \(turn.text.prefix(300))"
+        }
+        let earlier = [context.summary].compactMap { $0 } + recent
+        guard !earlier.isEmpty else { return message }
+        return """
+            Earlier in this conversation:
+            \(earlier.joined(separator: "\n"))
+
+            Current request:
+            \(message)
+            """
+    }
+
     func explainAssessment(_ summary: String, language: String) async throws -> String {
         try Task.checkCancellation()
         try model.checkAvailability()

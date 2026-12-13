@@ -9,8 +9,8 @@ import SwiftUI
 
 /// Displays a user or assistant message with inline Markdown and optional actions.
 ///
-/// Only inline Markdown is rendered; block syntax such as headings or code fences
-/// appears as written. The text can be selected.
+/// Fenced code blocks are shown in a ``DBCodeVisualizer``. Apart from them only inline
+/// Markdown is rendered; other block syntax appears as written. The text can be selected.
 ///
 /// ## Example
 ///
@@ -69,12 +69,12 @@ public struct DBChatBubble: View {
         )
     }
 
-    private var renderedText: AttributedString {
+    private func rendered(_ prose: String) -> AttributedString {
         let options = AttributedString.MarkdownParsingOptions(
             interpretedSyntax: .inlineOnlyPreservingWhitespace
         )
-        return (try? AttributedString(markdown: text, options: options))
-            ?? AttributedString(text)
+        return (try? AttributedString(markdown: prose, options: options))
+            ?? AttributedString(prose)
     }
 
     public var body: some View {
@@ -82,12 +82,20 @@ public struct DBChatBubble: View {
             if isUser { Spacer(minLength: DBSpacing.space48) }
 
             VStack(alignment: .leading, spacing: DBSpacing.space12) {
-                Text(renderedText)
-                    .dbTypography(theme.typography.body)
-                    .foregroundStyle(textColor)
-                    .tint(textColor)
-                    .multilineTextAlignment(.leading)
-                    .textSelection(.enabled)
+                ForEach(Array(DBChatSegment.segments(of: text).enumerated()), id: \.offset) { _, segment in
+                    switch segment {
+                    case .prose(let prose):
+                        Text(rendered(prose))
+                            .dbTypography(theme.typography.body)
+                            .foregroundStyle(textColor)
+                            .tint(textColor)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .textSelection(.enabled)
+                    case .code(let code):
+                        DBCodeVisualizer(code: code)
+                    }
+                }
 
                 ForEach(actions) { action in
                     Button(action: action.handler) {

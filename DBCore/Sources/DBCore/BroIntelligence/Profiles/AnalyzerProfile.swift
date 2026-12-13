@@ -29,9 +29,17 @@ struct AnalyzerProfile: LanguageModelSession.DynamicProfile {
                 inspection, code execution or validation, and external retrieval.
                 Mark a request unsupported if it requires an unavailable capability or is
                 outside developer education and interface design. Include the required
-                capability when one matches the schema. Ask a focused clarification question
-                when essential input is missing. For ready requests, restate the task while
-                preserving its constraints.
+                capability when one matches the schema. For ready requests, restate the task
+                while preserving its constraints.
+
+                Almost every request is ready. A question about what a programming term is or
+                how it works is ready, even when the term has other meanings outside software:
+                use think, iOS when Swift or no platform is mentioned, and no capability.
+                A greeting is ready: the task is to greet back and offer help.
+                Use needsInformation only when the request refers to code, a design or a file
+                that was not supplied.
+                Write the reason as a short message to the person, in the language of the
+                request. Never describe the classification or name capabilities in it.
                 """
             }
         }

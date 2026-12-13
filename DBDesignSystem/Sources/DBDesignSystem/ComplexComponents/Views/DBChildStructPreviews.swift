@@ -9,77 +9,49 @@ import SwiftUI
 
 struct ChildViewWithTwoButtons: View {
     var body: some View {
-        DBChildView(
-            header: .init(
-                title: LocalizedStringKey("Dummy Title"),
-                subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-                bundle: .module
-            ),
-            actions: (
-                primary: DBButtonModel.init(
-                    title: LocalizedStringKey("Primary button"),
-                    type: .primary
-                ),
-                secondary: DBButtonModel.init(
-                    title: LocalizedStringKey("Secondary button"),
-                    type: .secondary
-                ),
-                tertiary: nil
-            ),
-            content: {
-                DBText(model: .init(LocalizedStringKey("Child View"), type: .title, textAlignment: .leading, bundle: .module))
-            }
-        )
+        DBChildView(header: ChildViewSample.header) {
+            ChildViewSample.text
+        } actions: {
+            DBButton(model: .init(title: "Primary button"))
+            DBButton(model: .init(title: "Secondary button", type: .secondary))
+        }
     }
 }
 
 struct ChildViewWithThreeButtons: View {
     var body: some View {
-        DBChildView(
-            header: .init(
-                title: LocalizedStringKey("Dummy Title"),
-                subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-                bundle: .module
-            ),
-            actions: (
-                primary: DBButtonModel.init(
-                    title: LocalizedStringKey("Primary button"),
-                    type: .primary
-                ),
-                secondary: DBButtonModel.init(
-                    title: LocalizedStringKey("Secondary button"),
-                    type: .secondary
-                ),
-                tertiary: DBButtonModel.init(
-                    title: LocalizedStringKey("Tertiary button"),
-                    type: .tertiary
-                )
-            )
-        ) {
-            DBText(model: .init(LocalizedStringKey("Child View"), type: .title, textAlignment: .leading, bundle: .module))
+        DBChildView(header: ChildViewSample.header) {
+            ChildViewSample.text
+        } actions: {
+            DBButton(model: .init(title: "Primary button"))
+            DBButton(model: .init(title: "Secondary button", type: .secondary))
+            DBButton(model: .init(title: "Tertiary button", type: .tertiary))
         }
     }
 }
 
 struct ChildViewWithSingleButton: View {
     var body: some View {
-        DBChildView(
-            header: .init(
-                title: LocalizedStringKey("Dummy Title"),
-                subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-                bundle: .module
-            ),
-            actions: (
-                primary: DBButtonModel.init(
-                    title: LocalizedStringKey("Primary button"),
-                    type: .primary
-                ),
-                secondary: nil,
-                tertiary: nil
-            ),
-            content: {
-                DBText(model: .init(LocalizedStringKey("Child View"), type: .title, textAlignment: .leading, bundle: .module))
-            }
+        DBChildView(header: ChildViewSample.header) {
+            ChildViewSample.text
+        } actions: {
+            DBButton(model: .init(title: "Primary button"))
+        }
+    }
+}
+
+// MARK: - Sample Content
+@MainActor
+private enum ChildViewSample {
+    static var header: DBHeaderModel {
+        .init(
+            title: "Dummy Title",
+            subtitle: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            bundle: .module
         )
+    }
+
+    static var text: DBText {
+        DBText(model: .init("Child View", type: .title, textAlignment: .leading, bundle: .module))
     }
 }

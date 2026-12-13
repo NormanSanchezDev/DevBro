@@ -12,7 +12,25 @@ import SwiftUI
 /// An in-memory repository that only feeds SwiftUI previews.
 struct PreviewRepository: AuthenticationRepository, OnboardingRepository,
     QuestionBankRepository, AssessmentRepository, AssessmentRemoteRepository, AssessmentInsightRepository,
-    EmailDomainRepository {
+    EmailDomainRepository, QuizRepository, ConversationRepository, MemoryRepository,
+    ChatAssistantRepository, TextEmbeddingRepository {
+
+    // MARK: - Practice
+    func attempts(ownerID: UUID) async throws -> [QuizAttempt] { [] }
+    func save(_ attempt: QuizAttempt) async throws {}
+
+    // MARK: - Assistant
+    func conversations(ownerID: UUID) async throws -> [Conversation] { [] }
+    func messages(conversationID: UUID) async throws -> [ChatMessage] { [] }
+    func save(_ conversation: Conversation, appending messages: [ChatMessage]) async throws {}
+    func delete(conversationID: UUID) async throws {}
+    func memories(ownerID: UUID) async throws -> [MemoryItem] { [] }
+    func add(_ memory: MemoryItem) async throws {}
+    func deleteMemories(ownerID: UUID) async throws {}
+    func reply(to message: String, context: AssistantContext) async throws -> String { message }
+    func summarize(previous: String?, messages: [ChatMessage]) async throws -> String { "" }
+    func memory(question: String, answer: String) async throws -> MemoryDraft { .init(text: question, concepts: []) }
+    func vector(for text: String) async -> [Float]? { nil }
 
     // MARK: - Authentication
     func signIn(email: String, password: String) async throws -> AuthSession { throw AuthenticationError.unavailable }
@@ -62,10 +80,18 @@ extension AppDependencies {
                 complete: .init(repository: repository)
             ),
             assessment: .init(bank: repository, local: repository, remote: repository, insight: repository),
+            practice: .init(bank: repository, quizzes: repository, assessments: repository, conversations: repository),
+            assistant: .init(conversations: repository, memory: repository, assistant: repository, embedding: repository),
             providers: [.google, .apple],
             confirmationURL: URL(filePath: "/preview/confirm"),
             oauthURL: URL(filePath: "/preview/oauth")
         )
+    }
+}
+
+extension AuthUser {
+    static var preview: AuthUser {
+        .init(id: UUID(), email: "bro@devbro.app", displayName: "Bro", avatarURL: nil, isEmailVerified: true)
     }
 }
 

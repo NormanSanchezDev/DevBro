@@ -300,6 +300,23 @@ private actor ModelStub: IntelligenceModelExecution {
         "\(language): \(summary)"
     }
 
+    private(set) var conversationContexts: [ConversationContext] = []
+
+    func converse(
+        _ text: String, task: String?, configuration: SpecialistConfiguration, context: ConversationContext
+    ) async throws -> String {
+        conversationContexts.append(context)
+        return try await generate(text, task: task, configuration: configuration)
+    }
+
+    func summarize(_ transcript: String) async throws -> String {
+        "summary: \(transcript)"
+    }
+
+    func extractMemory(_ exchange: String) async throws -> MemoryExtraction {
+        .init(fact: exchange, concepts: ["swift"])
+    }
+
     func analyze(_ text: String, catalogDescription: String) async throws -> RequestAnalysis {
         analyzedRequests.append(text)
         return try await analysis(text)
@@ -423,4 +440,75 @@ func errorsHavePresentationMessages(error: IntelligenceError) {
     } else {
         #expect(throws: IntelligenceError.self) { try instance.checkAvailability() }
     }
+}
+
+// MARK: - Conversations
+
+@Test func replyRoutesWithAnExcerptAndPassesTheContext() async throws {
+    let model = ModelStub()
+    let core = BroIntelligenceCore(orchestrator: .init(model: model, catalog: .standard))
+    let context = ConversationContext(
+        turns: [.init(speaker: .user, text: "first"), .init(speaker: .assistant, text: "second"),
+                .init(speaker: .user, text: "third")],
+        summary: "resumen",
+        memories: ["Prefers Swift."]
+    )
+    #expect(try await core.reply(to: "show me that", context: context) == "show me that")
+    let analyzed = try #require(await model.analyzedRequests.last)
+    #expect(analyzed.contains("resumen") && analyzed.contains("DevBro: second") && analyzed.contains("Person: third"))
+    #expect(!analyzed.contains("Person: first"))
+    #expect(await model.conversationContexts == [context])
+    _ = try await core.reply(to: "alone")
+    #expect(await model.analyzedRequests.last == "alone")
+    await #expect(throws: IntelligenceError.emptyRequest) { try await core.reply(to: "  ") }
+    #expect(try await core.summarize("talk") == "summary: talk")
+    let memory = try await core.extractMemory(question: "q", answer: "a")
+    #expect(memory.fact.contains("q") && memory.fact.contains("a"))
+    #expect(memory.concepts == ["swift"])
+}
+
+@Test func budgetKeepsTheNewestTurnsAndBoundsMemoriesAndSummary() async {
+    let budget = ContextBudget(contextSize: 80) { $0.count }
+    let context = ConversationContext(
+        turns: [.init(speaker: .user, text: String(repeating: "a", count: 40)),
+                .init(speaker: .assistant, text: String(repeating: "b", count: 20))],
+        summary: String(repeating: "s", count: 10),
+        memories: [String(repeating: "m", count: 8), String(repeating: "n", count: 8)]
+    )
+    let fitted = await budget.fit(context, prompt: "")
+    #expect(fitted.memories.count == 1)
+    #expect(fitted.summary == context.summary)
+    #expect(fitted.turns == [context.turns[1]])
+    let tiny = await ContextBudget(contextSize: 16) { $0.count }.fit(context, prompt: "")
+    #expect(tiny == ConversationContext())
+}
+
+@Test(.timeLimit(.minutes(1))) func embedderNeverWaitsForTheAssetDownload() async {
+    let embedder = TextEmbedder()
+    #expect(await embedder.vector(for: "") == nil)
+    for _ in 0..<2 {
+        if let vector = await embedder.vector(for: "How do actors protect state?") {
+            #expect(vector.contains { $0 != 0 })
+        }
+    }
+}
+
+@Test(arguments: [
+    RequestAnalysis(disposition: .needsInformation, requiredCapabilities: [], reason: nil),
+    RequestAnalysis(disposition: .unsupported, requiredCapabilities: [], reason: "out"),
+    RequestAnalysis(disposition: .ready, requiredCapabilities: []),
+    RequestAnalysis(disposition: .ready, domain: .softwareEngineering, developerExpert: .iOS, action: .think,
+                    task: "look", requiredCapabilities: [.imageAnalysis])
+])
+private func aConversationAlwaysGetsAReply(analysis: RequestAnalysis) async throws {
+    let model = ModelStub(analysis: { _ in analysis })
+    let core = BroIntelligenceCore(orchestrator: .init(model: model, catalog: .standard))
+    #expect(try await core.reply(to: "hola") == "hola")
+    let call = try #require(await model.generationCalls.last)
+    #expect(call.configuration.route.specialist == .developer(.iOS))
+}
+
+@Test func theReplyLanguageFollowsTheText() {
+    #expect(FoundationModelsExecution.languageName(of: "Dame un ejemplo corto de eso, por favor") == "Spanish")
+    #expect(FoundationModelsExecution.languageName(of: "Show me a short example of that, please") == "English")
 }

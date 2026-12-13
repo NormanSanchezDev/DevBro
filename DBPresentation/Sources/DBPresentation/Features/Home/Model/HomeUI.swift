@@ -5,17 +5,10 @@
 //  Created by Norman Sánchez on 13/12/26.
 //
 
-import SwiftUI
 import DBDesignSystem
 
-public struct HomeUI {
-    public let header: DBHeaderModel
-    
-    public init() {
-        self.header = .init(
-            title: LocalizedStringKey("home.header.title"),
-            subtitle: LocalizedStringKey("home.header.subtitle"),
-            bundle: .module
-        )
-    }
+struct HomeUI {
+    let header = DBHeaderModel(title: "home.header.title", subtitle: "home.header.subtitle", bundle: .module)
+    let chatButton = DBButtonModel(title: "home_open_bro", systemImage: "apple.intelligence", bundle: .module)
+    let quizzesButton = DBButtonModel(title: "home_open_quizzes", type: .secondary, bundle: .module)
 }

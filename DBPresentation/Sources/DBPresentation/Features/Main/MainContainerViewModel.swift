@@ -5,50 +5,20 @@
 //  Created by Norman Sánchez on 11/12/26.
 //
 
-import DBDesignSystem
 import DBDomain
 import Observation
-import SwiftUI
 
+/// Owns the router and the account of the flow after sign in.
 @MainActor
 @Observable
-public final class MainContainerViewModel {
-    private let session: AppSessionViewModel
-    private let signOut: SignOutUseCase
+final class MainContainerViewModel {
     let user: AuthUser
-    private(set) var level: DeveloperKnowledgeLevel?
-    private let assessments: GetAssessmentUseCase
+    let session: AppSessionViewModel
+    let router = MainRouter()
+    let uiState = MainContainerUI()
 
-    public init(
-        user: AuthUser,
-        session: AppSessionViewModel,
-        signOut: SignOutUseCase,
-        assessments: GetAssessmentUseCase
-    ) {
-        self.assessments = assessments
+    init(user: AuthUser, session: AppSessionViewModel) {
         self.user = user
         self.session = session
-        self.signOut = signOut
-    }
-
-    public var learningLevel: LocalizedStringKey? { level?.alignmentKey }
-
-    public var busy: Bool { session.authenticating }
-
-    /// Reads the account's assessment once any upload in progress has finished.
-    public func load() async {
-        await session.finishSynchronization()
-        level = try? await assessments.latest(for: user.id)?.result.estimatedLevel
-    }
-
-    public func leave() async {
-        guard session.beginAuthentication() else { return }
-        do {
-            try await signOut.execute()
-            await session.finishSignOut()
-        } catch {
-            await session.finishAuthentication()
-            session.report(.init(authentication: error))
-        }
     }
 }

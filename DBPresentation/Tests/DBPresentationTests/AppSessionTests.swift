@@ -23,6 +23,8 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
         onboarding: .init(load: .init(repository: store), save: .init(repository: store),
                           complete: .init(repository: store)),
         assessment: .init(bank: TestBank(), local: assessments, remote: remote, insight: TestInsight()),
+        practice: AppDependencies.preview.practice,
+        assistant: AppDependencies.preview.assistant,
         providers: [.google],
         confirmationURL: URL(string: "devbro://auth/confirm")!,
         oauthURL: URL(string: "devbro://auth/oauth")!
@@ -159,9 +161,10 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     await form.submit()
     #expect(model.router.root == .main)
     #expect(model.router.path.isEmpty)
-    let main = MainContainerViewModel(user: fixture.auth.session.user, session: model, signOut: fixture.dependencies.authentication.signOut,
-                                     assessments: fixture.dependencies.assessment.get)
-    await main.leave()
+    let settings = SettingsViewModel(user: fixture.auth.session.user, session: model,
+                                     signOut: fixture.dependencies.authentication.signOut,
+                                     forget: fixture.dependencies.assistant.forget)
+    await settings.leave()
     #expect(model.router.root == .signIn)
 }
 
@@ -306,9 +309,8 @@ actor TestProgress: OnboardingRepository {
     await registration.checkEmailDomain()
     await registration.submit()
     try render(EmailConfirmationView(viewModel: .init(session: model, resend: fixture.dependencies.authentication.resend)))
-    try render(MainContainerView(viewModel: .init(user: fixture.auth.session.user, session: model,
-                                                 signOut: fixture.dependencies.authentication.signOut,
-                                                 assessments: fixture.dependencies.assessment.get)))
+    try render(MainContainerView(viewModel: .init(user: fixture.auth.session.user, session: model),
+                                 dependencies: fixture.dependencies))
     try render(DBFlowFeedback(model: .init(busy: true)))
     for message in FlowMessage.allCases {
         model.report(message)

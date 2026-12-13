@@ -7,79 +7,95 @@
 
 import SwiftUI
 
-public struct DBChildView<Content: View>: View {
-    let header: DBHeaderModel?
-    let content: Content
-    let actions: DBButtonActions?
-    
+/// The layout of a screen inside a section of the app: themed background, optional header,
+/// scrolling content and optional actions pinned at the bottom.
+///
+/// Unlike ``DBFlowPage``, it keeps the navigation title style of the screen that uses it
+/// and aligns its content to the leading edge.
+///
+/// ## Example
+///
+/// ```swift
+/// DBChildView(header: .init(title: "main_title", subtitle: "main_summary", bundle: .module)) {
+///     DBText(model: .init("main_detail", bundle: .module))
+/// } actions: {
+///     DBButton(model: .init(title: "flow_continue", bundle: .module)) {
+///         viewModel.continueFlow()
+///     }
+/// }
+/// ```
+public struct DBChildView<Content: View, Actions: View>: View {
+    private let header: DBHeaderModel?
+    private let content: Content
+    private let actions: Actions
+
+    /// Creates a screen with its content, its actions and an optional header.
+    ///
+    /// - Parameters:
+    ///   - header: The title and subtitle at the top of the scrolling content. `nil` shows none.
+    ///   - content: The views below the header, stacked vertically.
+    ///   - actions: The buttons of the bottom bar, primary action first.
     public init(
         header: DBHeaderModel? = nil,
-        actions: DBButtonActions? = nil,
-        @ViewBuilder content: () -> Content
+        @ViewBuilder content: () -> Content,
+        @ViewBuilder actions: () -> Actions
     ) {
-        self.content = content()
         self.header = header
-        self.actions = actions
-    }
-    
-    public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DBSpacing.small) {
-                if let header {
-                    DBHeaderView(model: header)
-                }
-                content
-                    .padding(.top, DBSpacing.medium)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.horizontal, DBSpacing.medium)
-        .safeAreaInset(edge: .bottom) {
-            resolveTripleActions
-        }
+        self.content = content()
+        self.actions = actions()
     }
 
-    @ViewBuilder
-    private var resolveTripleActions: some View {
-        if let actions {
-            Group {
-                if actions.secondary != nil && actions.tertiary != nil {
-                    VStack(spacing: DBSpacing.small) {
-                        if let tertiary = actions.tertiary {
-                            DBButton(model: tertiary)
-                        }
-                        if let secondary = actions.secondary {
-                            DBButton(model: secondary)
-                        }
-                        DBButton(model: actions.primary)
+    public var body: some View {
+        DBBackground {
+            ScrollView {
+                VStack(alignment: .leading, spacing: DBSpacing.small) {
+                    if let header {
+                        DBHeaderView(model: header)
+                            .accessibilityAddTraits(.isHeader)
                     }
-                } else {
-                    HStack(spacing: DBSpacing.small) {
-                        if let tertiary = actions.tertiary {
-                            DBButton(model: tertiary)
-                        }
-                        if let secondary = actions.secondary {
-                            DBButton(model: secondary)
-                        }
-                        DBButton(model: actions.primary)
+                    VStack(alignment: .leading, spacing: DBSpacing.small) {
+                        content
                     }
+                    .padding(.top, DBSpacing.medium)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, DBSpacing.medium)
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if Actions.self != EmptyView.self {
+                DBActionBar {
+                    actions
                 }
             }
-            .padding(.horizontal, DBSpacing.small)
         }
     }
 }
 
+extension DBChildView where Actions == EmptyView {
+    /// Creates a screen without bottom actions.
+    ///
+    /// - Parameters:
+    ///   - header: The title and subtitle at the top of the scrolling content. `nil` shows none.
+    ///   - content: The views below the header, stacked vertically.
+    public init(header: DBHeaderModel? = nil, @ViewBuilder content: () -> Content) {
+        self.init(header: header, content: content) {
+            EmptyView()
+        }
+    }
+}
+
+// MARK: - Preview
 #if DEBUG
-#Preview {
+#Preview("Single action") {
     ChildViewWithSingleButton()
 }
 
-#Preview{
+#Preview("Two actions") {
     ChildViewWithTwoButtons()
 }
 
-#Preview {
+#Preview("Three actions") {
     ChildViewWithThreeButtons()
 }
 #endif

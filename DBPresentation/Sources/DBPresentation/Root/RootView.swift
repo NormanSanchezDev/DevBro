@@ -27,27 +27,7 @@ public struct RootView: View {
     }
 
     public var body: some View {
-        NavigationStack(path: $router.path) {
-            Group {
-                switch session.startup {
-                case .loading:
-                    DBBackground(isAnimated: false) {
-                        ProgressView { Text("flow_loading", bundle: .module) }
-                    }
-                case .failed:
-                    DBFlowPage(header: .init(title: "flow_startup_title", subtitle: "flow_unavailable", bundle: .module)) {
-                        DBButton(model: .init(title: "flow_retry", bundle: .module)) {
-                            Task { await session.restore() }
-                        }
-                    }
-                case .ready:
-                    handleNavigation(for: router.root)
-                }
-            }
-            .navigationDestination(for: AppRoute.self) { route in
-                handleNavigation(for: route)
-            }
-        }
+        flow
         .dbPopup(noticePopup) {
             session.dismissNotice()
         }
@@ -71,6 +51,37 @@ public struct RootView: View {
             if phase == .active { session.synchronize() }
         }
         .onOpenURL { url in Task { await session.receive(url) } }
+    }
+
+    /// The main flow has its own stacks, one per section, so it stays outside the one of sign in.
+    @ViewBuilder
+    private var flow: some View {
+        if session.startup == .ready, router.root == .main, let user = session.session?.user {
+            MainContainerView(viewModel: .init(user: user, session: session), dependencies: dependencies)
+                .id(user.id)
+        } else {
+            NavigationStack(path: $router.path) {
+                Group {
+                    switch session.startup {
+                    case .loading:
+                        DBBackground(isAnimated: false) {
+                            ProgressView { Text("flow_loading", bundle: .module) }
+                        }
+                    case .failed:
+                        DBFlowPage(header: .init(title: "flow_startup_title", subtitle: "flow_unavailable", bundle: .module)) {
+                            DBButton(model: .init(title: "flow_retry", bundle: .module)) {
+                                Task { await session.restore() }
+                            }
+                        }
+                    case .ready:
+                        handleNavigation(for: router.root)
+                    }
+                }
+                .navigationDestination(for: AppRoute.self) { route in
+                    handleNavigation(for: route)
+                }
+            }
+        }
     }
 
     private var noticePopup: DBPopupModel? {
@@ -103,12 +114,6 @@ public struct RootView: View {
         case .confirmation:
             EmailConfirmationView(viewModel: .init(session: session, resend: dependencies.authentication.resend))
         case .main:
-            if let user = session.session?.user {
-                MainContainerView(viewModel: .init(user: user, session: session, signOut: dependencies.authentication.signOut,
-                                                     assessments: dependencies.assessment.get))
-                    .id(user.id)
-            }
-        case .chat:
             EmptyView()
         }
     }
