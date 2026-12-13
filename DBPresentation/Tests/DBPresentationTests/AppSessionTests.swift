@@ -114,23 +114,26 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     #expect(resumed.model.router.root == .confirmation)
     let confirmation = EmailConfirmationViewModel(session: model, resend: fixture.dependencies.authentication.resend)
     await confirmation.resendLink()
-    #expect(confirmation.feedback == .emailSent)
+    #expect(model.notice == .emailSent)
     await model.receive(URL(string: "devbro://other/confirm?code=valid")!)
     #expect(model.router.root == .confirmation)
     await model.receive(URL(string: "devbro://auth/confirm?code=bad")!)
-    #expect(model.error == .linkFailed)
+    #expect(model.notice == .linkNeedsSignIn)
     #expect(model.router.root == .confirmation)
+    #expect(model.router.current == .signIn)
+    await model.receive(URL(string: "devbro://auth/confirm?error_code=otp_expired")!)
+    #expect(model.notice == .linkExpired)
     let valid = URL(string: "devbro://auth/confirm?code=valid")!
     await model.receive(valid)
     await model.receive(valid)
     #expect(model.router.root == .main)
     #expect(model.progress.pendingUserID == nil)
     #expect(model.progress.completedUserIDs.contains(fixture.auth.session.user.id))
-    #expect(await fixture.auth.callbacks == 2)
+    #expect(await fixture.auth.callbacks == 3)
 }
 
 @MainActor
-@Test func failedSignInPreservesEmailAndRetriesWithEmptyStack() async {
+@Test func failedSignInShowsADialogAndKeepsTheEmail() async {
     var progress = OnboardingProgress()
     progress.hasAuthenticated = true
     let fixture = sessionFixture(progress: progress)
@@ -146,11 +149,12 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     form.email = "dev@example.com"
     form.password = "wrong"
     await form.submit()
-    #expect(model.router.current == .authenticationError)
-    #expect(model.signInError == .invalidCredentials)
+    #expect(model.router.current == .signIn)
+    #expect(model.notice == .invalidCredentials)
     #expect(form.email == "dev@example.com")
     #expect(form.password.isEmpty)
-    model.router.pop()
+    model.dismissNotice()
+    #expect(model.notice == nil)
     form.password = "password"
     await form.submit()
     #expect(model.router.root == .main)
@@ -187,8 +191,14 @@ actor TestAuth: AuthenticationRepository {
     var callbacks = 0
     var retainsCallbackSession = true
     var signUpError: AuthenticationError?
+    var callbackError: (any Error)?
+    var resendError: AuthenticationError?
 
     func failSignUp(with error: AuthenticationError?) { signUpError = error }
+
+    func failCallback(with error: (any Error)?) { callbackError = error }
+
+    func failResend(with error: AuthenticationError?) { resendError = error }
 
     func dropCallbackSession() { retainsCallbackSession = false }
 
@@ -205,6 +215,8 @@ actor TestAuth: AuthenticationRepository {
     func beginOAuth(_ provider: AuthProvider) -> URL { URL(string: "https://example.com")! }
     func completeCallback(_ url: URL) throws -> AuthSession {
         callbacks += 1
+        if let callbackError { throw callbackError }
+        if url.query == "error_code=otp_expired" { throw AuthenticationError.linkExpired }
         guard url.query == "code=valid" else { throw AuthenticationError.invalidCallback }
         authenticated = retainsCallbackSession
         return session
@@ -213,7 +225,9 @@ actor TestAuth: AuthenticationRepository {
     func signOut() { authenticated = false }
     func getCurrentSession() -> AuthSession? { authenticated ? session : nil }
     nonisolated func observeAuthState() -> AsyncStream<AuthState> { AsyncStream { $0.finish() } }
-    func resendConfirmation(email: String) {}
+    func resendConfirmation(email: String) throws {
+        if let resendError { throw resendError }
+    }
 }
 
 actor TestProgress: OnboardingRepository {
@@ -292,19 +306,22 @@ actor TestProgress: OnboardingRepository {
     await registration.checkEmailDomain()
     await registration.submit()
     try render(EmailConfirmationView(viewModel: .init(session: model, resend: fixture.dependencies.authentication.resend)))
-    try render(ErrorView(viewModel: .init(router: model.router, message: .invalidCredentials)))
     try render(MainContainerView(viewModel: .init(user: fixture.auth.session.user, session: model,
                                                  signOut: fixture.dependencies.authentication.signOut,
                                                  assessments: fixture.dependencies.assessment.get)))
+    try render(DBFlowFeedback(model: .init(busy: true)))
     for message in FlowMessage.allCases {
-        try render(DBFlowFeedback(model: .init(message: message, busy: true)))
+        model.report(message)
+        try render(RootView(dependencies: fixture.dependencies, session: model, showsSplash: false))
+        try render(DBPopup(model: .init(notice: message), onConfirm: model.dismissNotice))
     }
 }
 
 @Test(arguments: FlowMessage.allCases)
-func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
-    let localized = String(localized: String.LocalizationValue(message.key), bundle: .module)
-    #expect(localized != message.key)
+func everyFlowMessageHasATitleAndTextInThePresentationCatalog(message: FlowMessage) {
+    for key in [message.key, message.titleKey] {
+        #expect(String(localized: String.LocalizationValue(key), bundle: .module) != key)
+    }
 }
 
 @MainActor
@@ -348,10 +365,10 @@ func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
 
     await fixture.progress.failNextSave()
     await model.advance(from: .welcome, to: .experience)
-    #expect(model.error == .saveFailed)
+    #expect(model.notice == .saveFailed)
     #expect(model.router.current == .welcome)
     await model.advance(from: .welcome, to: .experience)
-    #expect(model.error == nil)
+    #expect(model.notice == nil)
     #expect(model.router.current == .programmingExperience)
 }
 
@@ -369,7 +386,8 @@ func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
     #expect(model.router.current == .signUp)
     #expect(model.session == nil)
     #expect(model.progress.pendingOAuthRegistration == nil)
-    #expect(viewModel.failure == .provider(.unavailable))
+    #expect(model.notice == .unavailable)
+    #expect(viewModel.popup == nil)
     #expect(!viewModel.busy)
 }
 
@@ -381,7 +399,7 @@ func everyFlowMessageHasTextInThePresentationCatalog(message: FlowMessage) {
     let viewModel = SignInViewModel(session: model, useCases: fixture.dependencies.authentication,
                                             providers: [.google], oauthURL: fixture.dependencies.callbackURLs[1])
     await viewModel.signIn(with: .google) { _, _ in throw CancellationError() }
-    #expect(viewModel.message == nil)
+    #expect(model.notice == nil)
     #expect(model.session == nil)
     #expect(!viewModel.busy)
 }

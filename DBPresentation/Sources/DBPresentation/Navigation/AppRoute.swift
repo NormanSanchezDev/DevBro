@@ -19,6 +19,5 @@ public enum AppRoute: Hashable, Sendable {
     case signUp
     case confirmation
     case signIn
-    case authenticationError
     case main
 }

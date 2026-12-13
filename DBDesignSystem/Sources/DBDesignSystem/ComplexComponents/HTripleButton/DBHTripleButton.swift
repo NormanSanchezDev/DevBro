@@ -8,9 +8,9 @@
 import SwiftUI
 
 public struct DBHTripleButton: View {
-    let actions: DBTripleAction
+    let actions: DBButtonActions
     
-    public init(actions: DBTripleAction) {
+    public init(actions: DBButtonActions) {
         self.actions = actions
     }
     

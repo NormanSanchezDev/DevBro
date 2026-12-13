@@ -16,7 +16,6 @@ public final class MainContainerViewModel {
     private let session: AppSessionViewModel
     private let signOut: SignOutUseCase
     let user: AuthUser
-    private(set) var message: FlowMessage?
     private(set) var level: DeveloperKnowledgeLevel?
     private let assessments: GetAssessmentUseCase
 
@@ -35,7 +34,6 @@ public final class MainContainerViewModel {
     public var learningLevel: LocalizedStringKey? { level?.alignmentKey }
 
     public var busy: Bool { session.authenticating }
-    public var feedback: FlowMessage? { message ?? session.error }
 
     /// Reads the account's assessment once any upload in progress has finished.
     public func load() async {
@@ -49,8 +47,8 @@ public final class MainContainerViewModel {
             try await signOut.execute()
             await session.finishSignOut()
         } catch {
-            message = .init(authentication: error)
             await session.finishAuthentication()
+            session.report(.init(authentication: error))
         }
     }
 }

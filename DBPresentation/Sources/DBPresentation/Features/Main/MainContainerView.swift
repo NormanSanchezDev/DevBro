@@ -40,12 +40,7 @@ public struct MainContainerView: View {
                     )
                 )
             }
-            DBFlowFeedback(
-                model: .init(
-                    message: viewModel.feedback,
-                    busy: viewModel.busy
-                )
-            )
+            DBFlowFeedback(model: .init(busy: viewModel.busy))
             DBButton(
                 model: .init(
                     title: "auth_sign_out",

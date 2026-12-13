@@ -13,7 +13,7 @@ import Observation
 public final class QuizViewModel {
 
     public private(set) var loading = false
-    public private(set) var error: FlowMessage?
+    private var attempted = false
     public private(set) var selection: Set<String> = []
     let router: AppRouter
     private let session: AppSessionViewModel
@@ -29,7 +29,7 @@ public final class QuizViewModel {
 
     public let uiState = QuizUI()
     var busy: Bool { loading || session.saving }
-    var feedback: FlowMessage? { error ?? session.error }
+    var needsRetry: Bool { attempted && !busy && question == nil && router.current == .quiz }
     var answeredCount: Int { session.progress.assessment?.answers.count ?? 0 }
     var phase: AssessmentPhase { AdaptiveAssessment.phase(after: answeredCount) }
     var questionInPhase: Int {
@@ -50,7 +50,7 @@ public final class QuizViewModel {
     public func load(language: String) async {
         guard !busy, router.current == .quiz else { return }
         loading = true
-        error = nil
+        attempted = true
         defer { loading = false }
         do {
             let started = try await useCases.start.execute(
@@ -71,7 +71,7 @@ public final class QuizViewModel {
         } catch is CancellationError {
             return
         } catch {
-            self.error = .quizFailed
+            session.report(.quizFailed)
         }
     }
 
@@ -104,7 +104,6 @@ public final class QuizViewModel {
               !selection.isEmpty, let bank, let assessment = session.progress.assessment,
               let answered = try? useCases.answer.execute(optionIDs: selection, session: assessment, bank: bank)
         else { return }
-        error = nil
         if answered.isFinished {
             loading = true
             defer { loading = false }
@@ -123,7 +122,7 @@ public final class QuizViewModel {
         do {
             _ = try await useCases.complete.execute(assessment)
         } catch {
-            self.error = .saveFailed
+            session.report(.saveFailed)
             return
         }
         await session.advance(from: .quiz, to: .result) { $0.assessment = assessment }

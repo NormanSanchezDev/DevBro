@@ -79,7 +79,7 @@ public struct HowItWorksView: View {
     // MARK: - Actions
     private var actions: some View {
         DBActionBar {
-            DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+            DBFlowFeedback(model: .init(busy: viewModel.busy))
             DBButton(model: viewModel.uiState.continueButton) {
                 Task { await viewModel.finish() }
             }

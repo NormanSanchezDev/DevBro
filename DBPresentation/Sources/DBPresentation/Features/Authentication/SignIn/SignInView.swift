@@ -43,7 +43,7 @@ public struct SignInView: View {
     // MARK: - Actions
     @ViewBuilder
     private var actions: some View {
-        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+        DBFlowFeedback(model: .init(busy: viewModel.busy))
         DBButton(model: viewModel.uiState.submitButton) {
             perform { await viewModel.submit() }
         }

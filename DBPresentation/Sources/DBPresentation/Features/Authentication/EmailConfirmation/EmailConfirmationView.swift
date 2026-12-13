@@ -37,7 +37,7 @@ public struct EmailConfirmationView: View {
     // MARK: - Actions
     @ViewBuilder
     private var actions: some View {
-        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+        DBFlowFeedback(model: .init(busy: viewModel.busy))
         DBButton(model: viewModel.uiState.resendButton) {
             Task { await viewModel.resendLink() }
         }

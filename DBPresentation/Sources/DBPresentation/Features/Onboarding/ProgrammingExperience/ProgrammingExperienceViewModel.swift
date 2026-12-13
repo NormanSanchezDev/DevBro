@@ -20,7 +20,6 @@ public final class ProgrammingExperienceViewModel {
     }
 
     var busy: Bool { session?.saving ?? false }
-    var feedback: FlowMessage? { session?.error }
 
     // MARK: - Actions
     public func select(_ experience: ProgrammingExperience) {

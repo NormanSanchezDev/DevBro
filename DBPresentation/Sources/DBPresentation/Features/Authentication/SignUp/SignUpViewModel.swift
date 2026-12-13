@@ -16,11 +16,6 @@ import SwiftUI
 @Observable
 public final class SignUpViewModel {
 
-    enum Failure: Equatable {
-        case submission(FlowMessage)
-        case provider(FlowMessage)
-    }
-
     public private(set) var uiState: SignUpUI
     var email = "" {
         didSet {
@@ -31,7 +26,7 @@ public final class SignUpViewModel {
     }
     var password = ""
     var confirmation = ""
-    private(set) var failure: Failure?
+    private(set) var failure: FlowMessage?
     private(set) var domainStatus: EmailDomainStatus?
     private var isEmailTaken = false
     private var emailTouched = false
@@ -56,7 +51,6 @@ public final class SignUpViewModel {
     }
 
     var busy: Bool { session.authenticating }
-    var feedback: FlowMessage? { session.error }
 
     // MARK: - Fields
     var emailField: DBInputModel { uiState.email.showing(error: emailError) }
@@ -106,22 +100,15 @@ public final class SignUpViewModel {
     }
 
     // MARK: - Popup
-    var popup: DBPopupModel? {
-        switch failure {
-        case .submission(let message): uiState.submissionPopup(message: message)
-        case .provider(let message): uiState.providerPopup(message: message)
-        case nil: nil
-        }
-    }
+    var popup: DBPopupModel? { failure.map(uiState.submissionPopup) }
 
     func dismissPopup() {
         failure = nil
     }
 
     func confirmPopup() async {
-        let retries = if case .submission = failure { true } else { false }
         failure = nil
-        if retries { await submit() }
+        await submit()
     }
 
     // MARK: - Email
@@ -152,7 +139,7 @@ public final class SignUpViewModel {
         if error as? AuthenticationError == .emailTaken {
             isEmailTaken = true
         } else {
-            failure = .submission(.init(authentication: error))
+            failure = .init(authentication: error)
         }
     }
 
@@ -163,7 +150,7 @@ public final class SignUpViewModel {
 
     // MARK: - Providers
     public func signIn(with provider: AuthProvider, authorize: @MainActor (URL, URL) async throws -> URL) async {
-        await self.provider.signIn(with: provider, authorize: authorize) { failure = $0.map(Failure.provider) }
+        await self.provider.signIn(with: provider, authorize: authorize)
     }
 
     public func prepareApple(_ request: ASAuthorizationAppleIDRequest) {
@@ -171,6 +158,6 @@ public final class SignUpViewModel {
     }
 
     public func completeApple(_ result: Result<ASAuthorization, any Error>) async {
-        await provider.complete(result) { failure = $0.map(Failure.provider) }
+        await provider.complete(result)
     }
 }

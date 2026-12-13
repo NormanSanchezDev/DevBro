@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import OSLog
 import DBDomain
 import Supabase
 
@@ -28,6 +29,7 @@ public struct AuthenticationRepositoryImpl: AuthenticationRepository {
         try await perform {
             let result = try await source.signUp(email: email, password: password)
             if let session = result.session { return .authenticated(Self.map(session)) }
+            if result.user.identities?.isEmpty == true { throw AuthenticationError.emailTaken }
             return .confirmationRequired(userID: result.user.id)
         }
     }
@@ -49,7 +51,10 @@ public struct AuthenticationRepositoryImpl: AuthenticationRepository {
             throw CancellationError()
         } catch is URLError {
             throw AuthenticationError.unavailable
+        } catch SupabaseAuthenticationDataSource.CallbackError.expired {
+            throw AuthenticationError.linkExpired
         } catch {
+            Self.logger.error("Callback rejected: \(Self.reason(error), privacy: .public)")
             throw AuthenticationError.invalidCallback
         }
     }
@@ -104,6 +109,13 @@ public struct AuthenticationRepositoryImpl: AuthenticationRepository {
         catch { throw Self.map(error) }
     }
 
+    private static let logger = Logger(subsystem: "dev.normansanchez.DevBro", category: "auth")
+
+    /// Only the server code or the error type: descriptions can carry the callback URL.
+    private static func reason(_ error: any Error) -> String {
+        (error as? AuthError)?.errorCode.rawValue ?? String(describing: type(of: error))
+    }
+
     static func map(_ session: Session) -> AuthSession {
         let user = session.user
         return AuthSession(
@@ -125,6 +137,7 @@ public struct AuthenticationRepositoryImpl: AuthenticationRepository {
         case .emailNotConfirmed: return AuthenticationError.confirmationRequired
         case .emailExists, .userAlreadyExists: return AuthenticationError.emailTaken
         case .validationFailed, .weakPassword: return AuthenticationError.invalidInput
+        case .overEmailSendRateLimit, .overRequestRateLimit: return AuthenticationError.rateLimited
         default: return AuthenticationError.unavailable
         }
     }

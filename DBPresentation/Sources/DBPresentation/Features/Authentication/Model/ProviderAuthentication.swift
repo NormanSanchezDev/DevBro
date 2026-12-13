@@ -35,27 +35,25 @@ final class ProviderAuthentication {
     /// and returns the callback URL that the browser ended on.
     func signIn(
         with provider: AuthProvider,
-        authorize: @MainActor (URL, URL) async throws -> URL,
-        report: (FlowMessage?) -> Void
+        authorize: @MainActor (URL, URL) async throws -> URL
     ) async {
         guard session.beginAuthentication() else { return }
         guard await session.prepareOAuth(registering) else {
             await session.finishAuthentication()
             return
         }
-        report(nil)
         do {
             let authorization = try await useCases.provider.begin(provider)
             let callback = try await authorize(authorization, oauthURL)
             await session.receive(callback, fromBrowser: true)
             if session.authenticating {
-                report(.linkFailed)
                 await session.finishAuthentication()
+                session.report(.linkFailed)
             }
         } catch {
             _ = await session.prepareOAuth(false)
             await session.finishAuthentication()
-            if !(error is CancellationError) { report(.init(authentication: error)) }
+            if !(error is CancellationError) { session.report(.init(authentication: error)) }
         }
     }
 
@@ -67,11 +65,10 @@ final class ProviderAuthentication {
         request.nonce = SHA256.hash(data: Data(nonce.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
-    func complete(_ result: Result<ASAuthorization, any Error>, report: (FlowMessage?) -> Void) async {
+    func complete(_ result: Result<ASAuthorization, any Error>) async {
         guard let nonce else { return }
         self.nonce = nil
         guard session.beginAuthentication() else { return }
-        report(nil)
         do {
             guard let credential = try result.get().credential as? ASAuthorizationAppleIDCredential,
                   let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) }) else {
@@ -83,7 +80,7 @@ final class ProviderAuthentication {
         } catch {
             await session.finishAuthentication()
             if (error as? ASAuthorizationError)?.code != .canceled {
-                report(.init(authentication: error))
+                session.report(.init(authentication: error))
             }
         }
     }

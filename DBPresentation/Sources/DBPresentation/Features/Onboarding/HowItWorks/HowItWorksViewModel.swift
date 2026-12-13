@@ -23,7 +23,6 @@ public final class HowItWorksViewModel {
     }
 
     var busy: Bool { session.saving }
-    var feedback: FlowMessage? { session.error }
 
     var showsIntroduction: Bool { tour == .introduction }
 

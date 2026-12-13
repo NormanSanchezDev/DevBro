@@ -14,7 +14,6 @@ import Observation
 public final class EmailConfirmationViewModel {
 
     public private(set) var uiState: EmailConfirmationUI = .init()
-    private(set) var message: FlowMessage?
     let router: AppRouter
     private let session: AppSessionViewModel
     private let resend: ResendConfirmationUseCase
@@ -27,19 +26,20 @@ public final class EmailConfirmationViewModel {
     }
 
     var busy: Bool { session.authenticating || session.saving }
-    var feedback: FlowMessage? { session.error ?? message }
     var email: String? { session.progress.pendingEmail }
 
     // MARK: - Actions
     public func resendLink() async {
         guard let email, session.beginAuthentication() else { return }
+        let outcome: FlowMessage
         do {
             try await resend.execute(email: email)
-            message = .emailSent
+            outcome = .emailSent
         } catch {
-            message = .init(authentication: error)
+            outcome = .init(authentication: error)
         }
         await session.finishAuthentication()
+        session.report(outcome)
     }
 
     public func restart() async {

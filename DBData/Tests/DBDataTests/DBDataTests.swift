@@ -70,6 +70,71 @@ import Testing
     #expect(states == [.authenticated(result), .signedOut])
 }
 
+@Test func signUpOfAnExistingAccountReportsTheEmailAsTaken() async {
+    let repository = AuthenticationRepositoryImpl(remoteSource: RemoteSource())
+    await #expect(throws: AuthenticationError.emailTaken) {
+        try await repository.signUp(email: "dev@example.com", password: "existing")
+    }
+}
+
+@Test(arguments: [
+    (ErrorCode.overEmailSendRateLimit, AuthenticationError.rateLimited),
+    (.overRequestRateLimit, .rateLimited),
+    (.invalidCredentials, .invalidCredentials),
+    (.emailNotConfirmed, .confirmationRequired),
+    (.userAlreadyExists, .emailTaken),
+    (.weakPassword, .invalidInput),
+    (.unexpectedFailure, .unavailable),
+])
+func serverCodesMapToDomainErrors(code: ErrorCode, expected: AuthenticationError) {
+    let failure = AuthError.api(message: "", errorCode: code, underlyingData: Data(),
+                                underlyingResponse: HTTPURLResponse())
+    #expect(AuthenticationRepositoryImpl.map(failure) as? AuthenticationError == expected)
+}
+
+@Test(arguments: [
+    "devbro://auth/confirm#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid&sb=",
+    "devbro://auth/confirm?error=access_denied&error_code=otp_expired",
+    "devbro://auth/oauth#error_code=otp_expired",
+])
+func expiredLinksAreRecognizedInTheQueryOrTheFragment(link: String) async {
+    let repository = AuthenticationRepositoryImpl(source: unconfiguredSource())
+    await #expect(throws: AuthenticationError.linkExpired) {
+        try await repository.completeCallback(URL(string: link)!)
+    }
+}
+
+@Test(arguments: [
+    "devbro://auth/oauth?error=access_denied&error_description=The+user+denied",
+    "devbro://auth/oauth?error=access_denied#error=access_denied&sb=",
+])
+func denyingTheProviderConsentIsACancellation(link: String) async {
+    let repository = AuthenticationRepositoryImpl(source: unconfiguredSource())
+    await #expect(throws: CancellationError.self) {
+        try await repository.completeCallback(URL(string: link)!)
+    }
+}
+
+@Test(arguments: [
+    "devbro://auth/oauth?error=server_error&error_code=unexpected_failure#error=server_error&sb=",
+    "devbro://auth/confirm#access_token=fixture&refresh_token=fixture",
+    "devbro://user:secret@auth/confirm?code=fixture",
+])
+func otherRejectedLinksAreInvalid(link: String) async {
+    let repository = AuthenticationRepositoryImpl(source: unconfiguredSource())
+    await #expect(throws: AuthenticationError.invalidCallback) {
+        try await repository.completeCallback(URL(string: link)!)
+    }
+}
+
+private func unconfiguredSource() -> SupabaseAuthenticationDataSource {
+    let options = SupabaseConfiguration(projectURL: URL(string: "https://no-session-\(UUID()).example")!,
+        publishableKey: "sb_publishable_fixture", confirmationURL: URL(string: "devbro://auth/confirm")!,
+        oauthURL: URL(string: "devbro://auth/oauth")!)
+    return SupabaseAuthenticationDataSource(client: SupabaseClientProvider.makeClient(configuration: options),
+                                            configuration: options)
+}
+
 @Test func repositoryMapsMissingSessionsAndCallbackFailures() async throws {
     let repository = AuthenticationRepositoryImpl(remoteSource: RemoteSource(fail: true))
     #expect(try await repository.getCurrentSession() == nil)
@@ -120,7 +185,12 @@ private struct RemoteSource: AuthenticationRemoteDataSource {
         if fail { throw URLError(.notConnectedToInternet) }
         return session
     }
-    func signUp(email: String, password: String) -> AuthResponse { password == "immediate" ? .session(session) : .user(session.user) }
+    func signUp(email: String, password: String) -> AuthResponse {
+        if password == "immediate" { return .session(session) }
+        var user = session.user
+        if password == "existing" { user.identities = [] }
+        return .user(user)
+    }
     func beginOAuth(_ provider: Provider) -> URL { URL(string: "https://example.com/\(provider.rawValue)")! }
     func complete(_ callback: URL) throws -> Session {
         if callback.path == "/offline" { throw URLError(.notConnectedToInternet) }
@@ -155,6 +225,10 @@ private struct RemoteSource: AuthenticationRemoteDataSource {
     await #expect(throws: AuthenticationError.invalidCallback) { try await repository.completeCallback(options.oauthURL) }
     await #expect(throws: AuthenticationError.invalidCallback) {
         try await repository.completeCallback(URL(string: "devbro://auth/confirm?code=missing-verifier")!)
+    }
+    let expired = "devbro://auth/confirm?error=access_denied&error_code=otp_expired#error_code=otp_expired&sb="
+    await #expect(throws: AuthenticationError.linkExpired) {
+        try await repository.completeCallback(URL(string: expired)!)
     }
     var states = source.states().makeAsyncIterator()
     let initial = await states.next()

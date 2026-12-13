@@ -22,7 +22,6 @@ public final class TouchPointRegistrationViewModel {
     }
 
     var busy: Bool { session.saving }
-    var feedback: FlowMessage? { session.error }
 
     // MARK: - Actions
     public func next() async {

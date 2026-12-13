@@ -269,6 +269,76 @@ final class DevBroUITests: XCTestCase {
     }
 
     @MainActor
+    func testExpiredLinkShowsADialogOnEveryAccessScreen() throws {
+        let app = launchSpanishOnboarding()
+        XCTAssertTrue(app.buttons["Empezar"].waitForExistence(timeout: 8))
+        let link = try XCTUnwrap(URL(string:
+            "dev.normansanchez.devbro://auth/confirm#error=access_denied&error_code=otp_expired"))
+        app.open(link)
+        expectExpiredLinkDialog(in: app, screenshot: "Enlace vencido en arranque en frío")
+
+        app.buttons["Ya tengo cuenta"].tap()
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 5))
+        deliver(link, to: app)
+        expectExpiredLinkDialog(in: app, screenshot: "Enlace vencido al iniciar sesión")
+        XCTAssertTrue(app.textFields.firstMatch.exists)
+        app.navigationBars.buttons.firstMatch.tap()
+
+        reachSignUpAsBeginner(in: app)
+        deliver(link, to: app)
+        expectExpiredLinkDialog(in: app, screenshot: "Enlace vencido al crear la cuenta")
+        XCTAssertTrue(app.textFields.firstMatch.exists)
+    }
+
+    /// Hands a link to the running app the way the system does, accepting its confirmation prompt.
+    @MainActor
+    private func deliver(_ link: URL, to app: XCUIApplication) {
+        XCUIDevice.shared.system.open(link)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let accept = springboard.buttons.matching(NSPredicate(format: "label IN %@", ["Open", "Abrir"])).firstMatch
+        if accept.waitForExistence(timeout: 3) { accept.tap() }
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
+    }
+
+    /// Checks that only a dialog reports the rejected link, and that nothing stays on screen after it.
+    @MainActor
+    private func expectExpiredLinkDialog(in app: XCUIApplication, screenshot name: String) {
+        let confirm = app.buttons["popup_confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Sobre tu enlace"].exists)
+        let message = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "Este enlace venció"))
+        XCTAssertEqual(message.count, 1)
+        keepScreenshot(of: app, named: name)
+        confirm.tap()
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(message.firstMatch.exists)
+    }
+
+    @MainActor
+    private func reachSignUpAsBeginner(in app: XCUIApplication) {
+        let start = app.buttons["Empezar"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        start.tap()
+        let beginner = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Empiezo desde cero")).firstMatch
+        XCTAssertTrue(beginner.waitForExistence(timeout: 5))
+        if !beginner.isHittable { app.swipeUp() }
+        beginner.tap()
+        let gotIt = app.buttons["popup_confirm"]
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
+        gotIt.tap()
+        let tipButton = app.buttons["spotlight_continue"]
+        XCTAssertTrue(tipButton.waitForExistence(timeout: 5))
+        while tipButton.waitForExistence(timeout: 2) {
+            tipButton.tap()
+        }
+        app.buttons["Continuar"].tap()
+        let create = app.buttons["Crear cuenta"]
+        XCTAssertTrue(create.waitForExistence(timeout: 5))
+        create.tap()
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     private func keepScreenshot(of app: XCUIApplication, named name: String) {
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = name

@@ -41,15 +41,17 @@ El ViewModel lo expone como `uiState`. Puede ser una propiedad `private(set)` (W
 
 ```swift
 extension DBFlowFeedbackModel {
-    init(message: FlowMessage?, busy: Bool) {
-        self.init(message: message?.text, loadingTitle: "flow_loading", isBusy: busy, bundle: .module)
+    init(busy: Bool) {
+        self.init(loadingTitle: "flow_loading", isBusy: busy, bundle: .module)
     }
 }
 ```
 
 ## Estados y errores de presentación
 
-`FlowMessage` traduce `AuthenticationError` y los fallos del flujo a una clave de texto. Si añades un caso, añade su clave al catálogo. La prueba `everyFlowMessageHasTextInThePresentationCatalog` falla si falta.
+`FlowMessage` traduce `AuthenticationError` y los fallos del flujo a un título y un texto. Si añades un caso, añade sus claves al catálogo. La prueba `everyFlowMessageHasATitleAndTextInThePresentationCatalog` falla si faltan.
+
+Para mostrarlo, el ViewModel llama `session.report(_:)`. `AppSessionViewModel.notice` guarda el aviso y `RootView` lo presenta con `DBPopupModel(notice:)`. Las pantallas no tienen propiedades de mensaje propias.
 
 ## DTO
 

@@ -91,7 +91,7 @@ public struct QuizTutorialView: View {
     // MARK: - Actions
     private var actions: some View {
         DBActionBar {
-            DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+            DBFlowFeedback(model: .init(busy: viewModel.busy))
             DBButton(
                 model: .init(title: viewModel.uiState.buttonTitle, bundle: .module),
                 onAction: viewModel.finishTutorial

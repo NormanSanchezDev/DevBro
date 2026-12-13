@@ -43,13 +43,13 @@ case .welcome:
 
 ## Botones de acción
 
-En Auth y onboarding los botones van fijos abajo, en `.safeAreaInset(edge: .bottom)`, nunca dentro del contenido con scroll. `DBActionBar` pone los márgenes y la separación, así que los botones no llevan padding propio. El orden es: feedback, acción principal y acciones secundarias.
+En Auth y onboarding los botones van fijos abajo, en `.safeAreaInset(edge: .bottom)`, nunca dentro del contenido con scroll. `DBActionBar` pone los márgenes y la separación, así que los botones no llevan padding propio. El orden es: indicador de progreso, acción principal y acciones secundarias. Ningún error ni aviso se pinta en la pantalla: se reporta con `session.report(_:)` y `RootView` lo muestra en un diálogo.
 
 ```swift
 DBFlowPage(header: header) {
     contenido
 } actions: {
-    DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+    DBFlowFeedback(model: .init(busy: viewModel.busy))
     DBButton(model: .init(title: "flow_continue", bundle: .module)) { ... }
 }
 ```

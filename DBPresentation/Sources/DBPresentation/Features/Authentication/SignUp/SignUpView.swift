@@ -78,7 +78,7 @@ public struct SignUpView: View {
     // MARK: - Actions
     @ViewBuilder
     private var actions: some View {
-        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+        DBFlowFeedback(model: .init(busy: viewModel.busy))
         if editing.isEmpty || viewModel.canSubmit {
             DBButton(model: viewModel.uiState.submitButton) {
                 perform { await viewModel.submit() }

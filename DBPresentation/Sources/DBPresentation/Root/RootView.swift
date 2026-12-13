@@ -48,6 +48,9 @@ public struct RootView: View {
                 handleNavigation(for: route)
             }
         }
+        .dbPopup(noticePopup) {
+            session.dismissNotice()
+        }
         .allowsHitTesting(!isShowingSplash)
         .accessibilityHidden(isShowingSplash)
         .environment(\.isIntroFinished, !isShowingSplash && session.startup == .ready)
@@ -68,6 +71,10 @@ public struct RootView: View {
             if phase == .active { session.synchronize() }
         }
         .onOpenURL { url in Task { await session.receive(url) } }
+    }
+
+    private var noticePopup: DBPopupModel? {
+        isShowingSplash ? nil : session.notice.map(DBPopupModel.init(notice:))
     }
 
     @ViewBuilder
@@ -95,8 +102,6 @@ public struct RootView: View {
                                        providers: dependencies.providers, oauthURL: dependencies.callbackURLs[1]))
         case .confirmation:
             EmailConfirmationView(viewModel: .init(session: session, resend: dependencies.authentication.resend))
-        case .authenticationError:
-            ErrorView(viewModel: .init(router: router, message: session.signInError))
         case .main:
             if let user = session.session?.user {
                 MainContainerView(viewModel: .init(user: user, session: session, signOut: dependencies.authentication.signOut,

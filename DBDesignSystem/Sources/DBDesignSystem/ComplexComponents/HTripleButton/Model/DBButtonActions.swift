@@ -7,16 +7,8 @@
 
 import SwiftUI
 
-public typealias DBTripleAction = (
+public typealias DBButtonActions = (
     primary: DBButtonModel,
     secondary: DBButtonModel?,
     tertiary: DBButtonModel?
 )
-
-public struct DBTripleButtonModel {
-    let actions: DBTripleAction
-    
-    public init(actions: DBTripleAction) {
-        self.actions = actions
-    }
-}

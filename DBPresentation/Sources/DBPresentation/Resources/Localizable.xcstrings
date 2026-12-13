@@ -850,6 +850,22 @@
         }
       }
     },
+    "flow_link_expired" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link expired or was already used. If you already confirmed your email, sign in. Otherwise request a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este enlace venció o ya se usó. Si ya confirmaste tu correo, inicia sesión. Si no, pide uno nuevo."
+          }
+        }
+      }
+    },
     "flow_link_failed" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -863,6 +879,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No pudimos verificar este enlace. Es posible que haya vencido."
+          }
+        }
+      }
+    },
+    "flow_link_sign_in" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn’t sign you in from the link. If you already confirmed your email, sign in."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pudimos abrir tu sesión desde el enlace. Si ya confirmaste tu correo, inicia sesión."
           }
         }
       }
@@ -912,6 +944,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No pudimos preparar las preguntas. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "flow_rate_limited" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many attempts. Wait a few minutes and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demasiados intentos. Espera unos minutos e inténtalo de nuevo."
           }
         }
       }
@@ -1386,6 +1435,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Te damos la bienvenida a DevBro"
+          }
+        }
+      }
+    },
+    "notice_email_sent_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email sent"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo enviado"
+          }
+        }
+      }
+    },
+    "notice_error_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo salió mal"
+          }
+        }
+      }
+    },
+    "notice_link_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About your link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre tu enlace"
           }
         }
       }

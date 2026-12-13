@@ -25,8 +25,7 @@ public final class AppSessionViewModel {
     private(set) var progress = OnboardingProgress()
     private(set) var saving = false
     private(set) var authenticating = false
-    private(set) var error: FlowMessage?
-    private(set) var signInError = FlowMessage.unavailable
+    private(set) var notice: FlowMessage?
     private var initialized = false
     private var restoring = false
     private var generation = 0
@@ -69,10 +68,7 @@ public final class AppSessionViewModel {
             }
             if session == nil { routeUnauthenticated() }
             startup = .ready
-            if let url = pendingCallback {
-                pendingCallback = nil
-                await receive(url)
-            }
+            await receivePendingCallback()
         } catch is CancellationError {
             return
         } catch {
@@ -81,6 +77,7 @@ public final class AppSessionViewModel {
                 await apply(deferredState)
                 if session == nil { routeUnauthenticated() }
                 startup = .ready
+                await receivePendingCallback()
             } else {
                 startup = .failed
             }
@@ -95,6 +92,7 @@ public final class AppSessionViewModel {
             } else {
                 await apply(state)
                 if startup == .failed, session != nil { startup = .ready }
+                await receivePendingCallback()
             }
         }
     }
@@ -129,7 +127,7 @@ public final class AppSessionViewModel {
                     guard generation == revision else { return }
                     progress = saved
                 } catch {
-                    self.error = .saveFailed
+                    notice = .saveFailed
                 }
             }
             guard generation == revision else { return }
@@ -176,10 +174,10 @@ public final class AppSessionViewModel {
         do {
             try await onboarding.save.execute(updated)
             progress = updated
-            error = nil
+            if notice == .saveFailed { notice = nil }
             return true
         } catch {
-            self.error = .saveFailed
+            notice = .saveFailed
             return false
         }
     }
@@ -216,7 +214,7 @@ public final class AppSessionViewModel {
     public func beginAuthentication() -> Bool {
         guard !authenticating, !saving else { return false }
         authenticating = true
-        error = nil
+        notice = nil
         return true
     }
 
@@ -225,18 +223,22 @@ public final class AppSessionViewModel {
         let state = deferredState ?? result.map(AuthState.authenticated)
         deferredState = nil
         if let state { await apply(state) }
+        await receivePendingCallback()
+    }
+
+    /// Shows a message in the dialog that covers the current screen.
+    func report(_ message: FlowMessage) {
+        notice = message
+    }
+
+    func dismissNotice() {
+        notice = nil
     }
 
     public func finishSignOut() async {
         authenticating = false
         deferredState = nil
         await apply(.signedOut)
-    }
-
-    public func showSignInError(_ message: FlowMessage) {
-        guard router.current == .signIn else { return }
-        signInError = message
-        router.push(.authenticationError)
     }
 
     /// Uploads the pending assessments of the signed in account without blocking the flow.
@@ -258,9 +260,20 @@ public final class AppSessionViewModel {
     }
 
     public func drainAuthState() async {
-        guard !authenticating, !saving, let state = deferredState else { return }
-        deferredState = nil
-        await apply(state)
+        guard !authenticating, !saving else { return }
+        if let state = deferredState {
+            deferredState = nil
+            await apply(state)
+        }
+        await receivePendingCallback()
+    }
+
+    /// Handles a link that arrived while the app could not take it.
+    private func receivePendingCallback() async {
+        guard startup == .ready, callbackInFlight == nil, !authenticating, !saving,
+              let url = pendingCallback else { return }
+        pendingCallback = nil
+        await receive(url)
     }
 
     public func registerPending(email: String, userID: UUID, confirmation: Bool) async -> Bool {
@@ -299,13 +312,30 @@ public final class AppSessionViewModel {
             pendingCallback = url
             return
         }
-        guard lastCompletedCallback != url, callbackInFlight == nil,
-              fromBrowser ? authenticating : (session == nil && beginAuthentication()) else { return }
+        guard lastCompletedCallback != url else { return }
+        guard callbackInFlight == nil else {
+            if callbackInFlight != url { pendingCallback = url }
+            return
+        }
+        if fromBrowser {
+            guard authenticating else { return }
+        } else {
+            guard session == nil else { return }
+            guard beginAuthentication() else {
+                pendingCallback = url
+                return
+            }
+        }
         callbackInFlight = url
-        defer { callbackInFlight = nil }
+        await complete(url, confirmsEmail: index == 0)
+        callbackInFlight = nil
+        await receivePendingCallback()
+    }
+
+    private func complete(_ url: URL, confirmsEmail: Bool) async {
         do {
             let authenticated = try await authentication.provider.complete(url)
-            if index == 0 {
+            if confirmsEmail {
                 guard authenticated.user.isEmailVerified else { throw AuthenticationError.invalidCallback }
                 guard let current = try await authentication.current.execute(),
                       current.user.id == authenticated.user.id, current.isValid else {
@@ -329,10 +359,27 @@ public final class AppSessionViewModel {
                 await finishAuthentication(authenticated)
             }
         } catch {
-            if index == 1 { _ = await prepareOAuth(false) }
-            self.error = .linkFailed
+            if !confirmsEmail { _ = await prepareOAuth(false) }
             deferredState = nil
             await finishAuthentication()
+            reportRejectedLink(error, confirmsEmail: confirmsEmail)
+        }
+    }
+
+    /// A confirmation link whose code cannot be exchanged, for example on another device, has
+    /// usually confirmed the email already, so the person continues by signing in.
+    private func reportRejectedLink(_ failure: any Error, confirmsEmail: Bool) {
+        guard !(failure is CancellationError) else { return }
+        switch failure as? AuthenticationError {
+        case .linkExpired, .unavailable, .rateLimited:
+            report(.init(authentication: failure))
+        default:
+            guard confirmsEmail else {
+                report(.linkFailed)
+                return
+            }
+            report(.linkNeedsSignIn)
+            if router.root == .confirmation, router.current == .confirmation { router.push(.signIn) }
         }
     }
 }

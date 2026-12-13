@@ -28,7 +28,6 @@ public final class QuizTutorialViewModel {
     }
 
     var busy: Bool { session?.saving ?? false }
-    var feedback: FlowMessage? { session?.error }
 
     var showsIntroduction: Bool { tour == .introduction }
 

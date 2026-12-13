@@ -32,10 +32,24 @@ public struct SupabaseAuthenticationDataSource: AuthenticationRemoteDataSource {
     func complete(_ callback: URL) async throws -> Session {
         guard [configuration.confirmationURL, configuration.oauthURL].contains(where: {
             $0.scheme == callback.scheme && $0.host == callback.host && $0.port == callback.port && $0.path == callback.path
-        }), callback.user == nil, callback.password == nil, callback.fragment == nil else {
+        }), callback.user == nil, callback.password == nil else {
             throw CallbackError.unexpectedURL
         }
+        let parameters = Self.parameters(of: callback)
+        if parameters["error_code"] == "otp_expired" { throw CallbackError.expired }
+        if parameters["error"] == "access_denied", parameters["error_code"] == nil { throw CancellationError() }
+        guard callback.fragment == nil else { throw CallbackError.unexpectedURL }
         return try await client.auth.session(from: callback)
+    }
+
+    /// The parameters of both the query and the fragment: the server reports a failure in either.
+    private static func parameters(of callback: URL) -> [String: String] {
+        let components = URLComponents(url: callback, resolvingAgainstBaseURL: false)
+        var fragment = URLComponents()
+        fragment.percentEncodedQuery = components?.percentEncodedFragment
+        let items = (components?.queryItems ?? []) + (fragment.queryItems ?? [])
+        return Dictionary(items.compactMap { item in item.value.map { (item.name, $0) } },
+                          uniquingKeysWith: { first, _ in first })
     }
 
     func signInWithApple(idToken: String, nonce: String) async throws -> Session {
@@ -54,5 +68,5 @@ public struct SupabaseAuthenticationDataSource: AuthenticationRemoteDataSource {
         try await client.auth.resend(email: email, type: .signup, emailRedirectTo: configuration.confirmationURL)
     }
 
-    enum CallbackError: Error { case unexpectedURL }
+    enum CallbackError: Error { case unexpectedURL, expired }
 }

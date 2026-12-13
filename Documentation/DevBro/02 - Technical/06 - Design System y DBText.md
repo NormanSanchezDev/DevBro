@@ -111,7 +111,7 @@ No se usa UIKit, ni en producción ni en pruebas.
 - `DBPopup` con `showsMascot: true`: la mascota dice el título y el mensaje en un globo.
 - `DBFlowPage`: fondo, encabezado, contenido con scroll y acciones fijas abajo.
 - `DBActionBar`: márgenes y separación de los botones de una pantalla.
-- `DBFlowFeedback`: progreso y mensaje. Recibe claves y bundle, no errores de la app.
+- `DBFlowFeedback`: solo el indicador de progreso. No pinta texto; los avisos y errores van en un popup.
 
 ## Componentes de formulario
 

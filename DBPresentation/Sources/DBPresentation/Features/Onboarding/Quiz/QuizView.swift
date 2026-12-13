@@ -42,7 +42,7 @@ public struct QuizView: View {
     // MARK: - Content
     @ViewBuilder
     private var content: some View {
-        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+        DBFlowFeedback(model: .init(busy: viewModel.busy))
         if let question = viewModel.question {
             DBQuestionCard(
                 model: .init(
@@ -90,7 +90,7 @@ public struct QuizView: View {
                 Task { await viewModel.advance(expectedIndex: index) }
             }
             .disabled(viewModel.selection.isEmpty || viewModel.busy)
-        } else if viewModel.feedback != nil {
+        } else if viewModel.needsRetry {
             DBButton(model: viewModel.uiState.retryButton) { retry += 1 }
                 .disabled(viewModel.busy)
         }

@@ -48,7 +48,8 @@ public struct DBHeaderView: View {
                     bundle: model.bundle
                 )
             )
-        }.frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

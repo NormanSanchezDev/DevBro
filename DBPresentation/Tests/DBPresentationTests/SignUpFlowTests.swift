@@ -95,7 +95,7 @@ private func render(_ view: some View) throws {
     await fill(form)
     await fixture.auth.failSignUp(with: .unavailable)
     await form.submit()
-    #expect(form.failure == .submission(.unavailable))
+    #expect(form.failure == .unavailable)
     #expect(form.popup != nil)
     #expect(form.password == "Passw0rd!")
     try render(SignUpView(viewModel: form))
@@ -128,10 +128,11 @@ private func render(_ view: some View) throws {
     let fixture = await signUpForm()
     let form = fixture.form
     await form.signIn(with: .google) { _, _ in throw AuthenticationError.unavailable }
-    #expect(form.failure == .provider(.unavailable))
+    #expect(fixture.model.notice == .unavailable)
+    #expect(form.popup == nil)
     try render(SignUpView(viewModel: form))
-    await form.confirmPopup()
-    #expect(form.failure == nil)
+    fixture.model.dismissNotice()
+    #expect(fixture.model.notice == nil)
     #expect(fixture.model.router.root != .confirmation)
 }
 

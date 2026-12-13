@@ -190,7 +190,7 @@ import Testing
     await fixture.assessments.setFailing(true)
     let quiz = await completeQuiz(model, dependencies: fixture.dependencies)
     #expect(model.router.current == .quiz)
-    #expect(quiz.feedback == .saveFailed)
+    #expect(model.notice == .saveFailed)
     #expect(quiz.answeredCount == 27)
     await fixture.assessments.setFailing(false)
     quiz.select("a")
@@ -209,7 +209,10 @@ import Testing
                      insight: TestInsight())
     let quiz = QuizViewModel(session: model, useCases: useCases)
     await quiz.load(language: "en")
-    #expect(quiz.feedback == .quizFailed)
+    #expect(model.notice == .quizFailed)
+    #expect(quiz.needsRetry)
+    model.dismissNotice()
+    #expect(quiz.needsRetry)
     #expect(quiz.question == nil)
     #expect(model.router.current == .quiz)
     try render(QuizView(viewModel: quiz))
@@ -244,7 +247,7 @@ private func openQuiz(_ model: AppSessionViewModel) async {
 func completeQuiz(_ model: AppSessionViewModel, dependencies: AppDependencies) async -> QuizViewModel {
     let quiz = QuizViewModel(session: model, useCases: dependencies.assessment)
     await quiz.load(language: "es")
-    while model.router.current == .quiz, quiz.error == nil, quiz.question != nil {
+    while model.router.current == .quiz, model.notice == nil, quiz.question != nil {
         let index = quiz.answeredCount
         answerCorrectly(quiz)
         await quiz.advance(expectedIndex: index)

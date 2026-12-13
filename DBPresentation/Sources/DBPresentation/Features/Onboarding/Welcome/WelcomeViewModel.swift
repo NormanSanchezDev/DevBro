@@ -26,7 +26,6 @@ public final class WelcomeViewModel {
     }
 
     var showsSignIn: Bool { session != nil }
-    var feedback: FlowMessage? { session?.error }
     var busy: Bool { session?.saving ?? false }
 
     func signIn() {

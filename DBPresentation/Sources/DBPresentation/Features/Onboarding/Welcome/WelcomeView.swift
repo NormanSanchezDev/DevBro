@@ -29,12 +29,7 @@ public struct WelcomeView: View {
             
         }.safeAreaInset(edge: .bottom, content: {
             DBActionBar {
-                DBFlowFeedback(
-                    model: .init(
-                        message: viewModel.feedback,
-                        busy: viewModel.busy
-                    )
-                )
+                DBFlowFeedback(model: .init(busy: viewModel.busy))
                 startButton
                 addSignInIfNeeded
             }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Confirma tu correo · DevBro</title>
+</head>
+<body style="margin:0; padding:0; background-color:#F7F7FA; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:#F7F7FA;">Un toque y tu cuenta queda lista. Confirm your email to start learning.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F7F7FA" style="background-color:#F7F7FA;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px; background-color:#FFFFFF; border:1px solid #DBD6E2; border-radius:24px; overflow:hidden;">
+          <tr>
+            <td align="center" bgcolor="#2A0B52" style="background-color:#2A0B52; background-image:linear-gradient(135deg, #16062B 0%, #2A0B52 55%, #4820AE 100%); padding:32px 24px 24px; border-radius:23px 23px 0 0;">
+              <img src="https://awcktvzjmgxyixnmmnzq.supabase.co/storage/v1/object/public/DevBro_email_assets/devbro_greeting.png" width="128" alt="" style="display:block; width:128px; height:auto; border:0;">
+              <div style="margin-top:12px; font-size:32px; line-height:40px; font-weight:700; letter-spacing:-0.5px; color:#FFFFFF;">DevBro</div>
+              <div style="font-size:14px; line-height:20px; color:#D9B8FF;">Tu bro para aprender a programar.</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 32px 8px;">
+              <h1 style="margin:0 0 12px; font-size:24px; line-height:30px; font-weight:700; color:#151319;">Confirma tu correo</h1>
+              <p style="margin:0; font-size:16px; line-height:24px; color:#5E4C6D;">¡Qué onda! Ya casi está. Confirma que <strong style="color:#151319;">{{ .Email }}</strong> es tuyo para activar tu cuenta y guardar tu progreso.</p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:24px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#5B00CD" style="background-color:#5B00CD; border-radius:999px;">
+                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:block; padding:16px 24px; font-size:16px; line-height:20px; font-weight:600; color:#FFFFFF; text-decoration:none; border-radius:999px;">Confirmar mi correo</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td bgcolor="#EEE5F5" style="background-color:#EEE5F5; border-radius:16px; padding:16px; font-size:14px; line-height:20px; color:#151319;">Abre este enlace en el mismo dispositivo donde tienes DevBro. El enlace es de un solo uso y caduca pronto.</td>
+                </tr>
+              </table>
+              <p style="margin:24px 0 4px; font-size:13px; line-height:18px; color:#5E4C6D;">¿El botón no funciona? Copia y pega este enlace:</p>
+              <p style="margin:0; font-size:13px; line-height:18px; word-break:break-all;"><a href="{{ .ConfirmationURL }}" target="_blank" style="color:#5B00CD;">{{ .ConfirmationURL }}</a></p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td lang="en" style="border-top:1px solid #DBD6E2; padding-top:20px; font-size:13px; line-height:20px; color:#5E4C6D;"><strong style="color:#151319;">English:</strong> confirm your email to activate your DevBro account. <a href="{{ .ConfirmationURL }}" target="_blank" style="color:#5B00CD; font-weight:600;">Confirm my email</a>. Open the link on the device where DevBro is installed.</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <p style="max-width:560px; margin:16px auto 0; font-size:12px; line-height:18px; color:#5E4C6D;">¿No creaste una cuenta? Ignora este correo y no pasa nada.<br><span lang="en">Didn't sign up? You can safely ignore this email.</span></p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

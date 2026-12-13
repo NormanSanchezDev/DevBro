@@ -17,7 +17,6 @@ public final class SeniorityAssignedViewModel {
     private let useCases: AssessmentUseCases
     private(set) var record: AssessmentRecord?
     private(set) var loading = false
-    private var failure: FlowMessage?
 
     // MARK: - Initializer
     public init(session: AppSessionViewModel, useCases: AssessmentUseCases) {
@@ -28,17 +27,15 @@ public final class SeniorityAssignedViewModel {
 
     public var uiState: SeniorityAssignedUI { .init(result: record?.result) }
     var busy: Bool { loading || session.saving }
-    var feedback: FlowMessage? { failure ?? session.error }
 
     // MARK: - Actions
     public func load(language: String) async {
         guard record == nil, !loading, let assessment = session.progress.assessment else { return }
         loading = true
-        failure = nil
         do {
             record = try await useCases.complete.execute(assessment)
         } catch {
-            failure = .saveFailed
+            session.report(.saveFailed)
         }
         loading = false
         if record != nil {

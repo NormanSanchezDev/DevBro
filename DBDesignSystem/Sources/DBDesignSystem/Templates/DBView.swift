@@ -12,11 +12,11 @@ public struct DBView<Content: View>: View {
     
     let header: DBHeaderModel?
     let content: Content
-    let footer: DBTripleAction?
+    let footer: DBButtonActions?
     
     public init(
         header: DBHeaderModel? = nil,
-        footer: DBTripleAction? = nil,
+        footer: DBButtonActions? = nil,
         @ViewBuilder content: () -> Content
     ) {
         self.content = content()

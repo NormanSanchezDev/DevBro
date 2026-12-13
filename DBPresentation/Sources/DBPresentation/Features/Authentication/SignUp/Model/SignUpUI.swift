@@ -30,11 +30,6 @@ public struct SignUpUI {
               cancelTitle: "flow_cancel", bundle: .module, showsMascot: true)
     }
 
-    func providerPopup(message: FlowMessage) -> DBPopupModel {
-        .init(title: "auth_error_title", message: message.text, confirmTitle: "popup_understood",
-              bundle: .module, showsMascot: true)
-    }
-
     private static func key(for requirement: PasswordRequirement) -> String {
         switch requirement {
         case .minimumLength: "password_rule_length"

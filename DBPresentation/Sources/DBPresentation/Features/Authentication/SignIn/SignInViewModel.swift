@@ -23,7 +23,6 @@ public final class SignInViewModel {
             if !password.isEmpty { isPasswordMissing = false }
         }
     }
-    private(set) var message: FlowMessage?
     private var emailTouched = false
     private var isPasswordMissing = false
     let router: AppRouter
@@ -46,7 +45,6 @@ public final class SignInViewModel {
     }
 
     var busy: Bool { session.authenticating }
-    var feedback: FlowMessage? { message ?? session.error }
 
     // MARK: - Fields
     var emailField: DBInputModel { uiState.email.showing(error: emailError) }
@@ -72,7 +70,6 @@ public final class SignInViewModel {
         guard EmailAddressRule.issue(in: email) == nil,
               let credentials = try? SignInCredentials(email: email, password: password) else { return }
         guard session.beginAuthentication() else { return }
-        message = nil
         do {
             let authenticated = try await useCases.signIn.execute(email: credentials.email, password: credentials.password)
             password = ""
@@ -80,17 +77,14 @@ public final class SignInViewModel {
         } catch {
             await session.finishAuthentication()
             guard !(error is CancellationError) else { return }
-            message = .init(authentication: error)
-            if router.current == .signIn {
-                password = ""
-                session.showSignInError(.init(authentication: error))
-            }
+            password = ""
+            session.report(.init(authentication: error))
         }
     }
 
     // MARK: - Providers
     public func signIn(with provider: AuthProvider, authorize: @MainActor (URL, URL) async throws -> URL) async {
-        await self.provider.signIn(with: provider, authorize: authorize) { message = $0 }
+        await self.provider.signIn(with: provider, authorize: authorize)
     }
 
     public func prepareApple(_ request: ASAuthorizationAppleIDRequest) {
@@ -98,6 +92,6 @@ public final class SignInViewModel {
     }
 
     public func completeApple(_ result: Result<ASAuthorization, any Error>) async {
-        await provider.complete(result) { message = $0 }
+        await provider.complete(result)
     }
 }
