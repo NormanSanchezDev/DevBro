@@ -84,7 +84,7 @@ public struct HowItWorksView: View {
                 Task { await viewModel.finish() }
             }
             .disabled(!viewModel.canContinue)
-            .dbSpotlightTarget(HowItWorksStep.explore)
+            .dbSpotlightTarget(HowItWorksStep.progress)
         }
     }
 }

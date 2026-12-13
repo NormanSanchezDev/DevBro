@@ -81,7 +81,7 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     guide.dismissIntroduction()
     #expect(!guide.showsIntroduction)
     while guide.step != nil {
-        #expect(guide.canContinue == (guide.step == .explore))
+        #expect(guide.canContinue == (guide.step == .progress))
         guide.showNextTip()
     }
     guide.selectAnswer(at: 9)

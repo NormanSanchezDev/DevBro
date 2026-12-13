@@ -68,7 +68,7 @@ Tres archivos en `Components/Text/`:
 ### Uso desde Presentation
 
 ```swift
-DBText(model: .init("intro_progress_example", isMultiline: true, bundle: .module))
+DBText(model: .init("intro_practice_summary", isMultiline: true, bundle: .module))
 ```
 
 Pasa siempre `bundle: .module` con las claves de Presentation. Sin él, se muestra la clave cruda.

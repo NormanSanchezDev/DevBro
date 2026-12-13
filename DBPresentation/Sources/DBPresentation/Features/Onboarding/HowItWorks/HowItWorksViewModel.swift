@@ -33,7 +33,7 @@ public final class HowItWorksViewModel {
     }
 
     var canContinue: Bool {
-        !busy && (tour == .finished || step == .explore)
+        !busy && (tour == .finished || step == .progress)
     }
 
     // MARK: - Actions

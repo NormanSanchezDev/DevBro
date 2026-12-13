@@ -1,10 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "intro_tip_description" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "The description" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "La descripción" } } } },
-    "intro_tip_description_description" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "It gives you the context you need before answering." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Te da el contexto que necesitas antes de responder." } } } },
-    "intro_tip_copy" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy the code" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Copiar el código" } } } },
-    "intro_tip_copy_description" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Use this button to copy or share the snippet and try it yourself." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Con este botón copias o compartes el fragmento para probarlo." } } } },
     "%@" : {
 
     },
@@ -1002,6 +998,7 @@
       }
     },
     "intro_explore" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1018,6 +1015,7 @@
       }
     },
     "intro_explore_summary" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1189,6 +1187,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lee el código con calma. Puedes desplazarlo."
+          }
+        }
+      }
+    },
+    "intro_tip_copy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar el código"
+          }
+        }
+      }
+    },
+    "intro_tip_copy_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this button to copy or share the snippet and try it yourself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con este botón copias o compartes el fragmento para probarlo."
+          }
+        }
+      }
+    },
+    "intro_tip_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The description"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descripción"
+          }
+        }
+      }
+    },
+    "intro_tip_description_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It gives you the context you need before answering."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te da el contexto que necesitas antes de responder."
           }
         }
       }

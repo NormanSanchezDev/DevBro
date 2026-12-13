@@ -16,9 +16,8 @@ enum HowItWorksStep: CaseIterable {
     case copy
     case answers
     case progress
-    case explore
 
-    /// The last two steps share the continue button, which is marked with ``explore``.
+    /// The last step highlights the continue button, which is marked with ``progress``.
     var target: AnyHashable {
         switch self {
         case .title: DBQuestionCardPart.title
@@ -26,7 +25,7 @@ enum HowItWorksStep: CaseIterable {
         case .code: DBQuestionCardPart.code
         case .copy: DBCodeVisualizerPart.copyButton
         case .answers: DBQuestionCardPart.answers
-        case .progress, .explore: HowItWorksStep.explore
+        case .progress: HowItWorksStep.progress
         }
     }
 
@@ -38,7 +37,6 @@ enum HowItWorksStep: CaseIterable {
         case .copy: tip("intro_tip_copy", "intro_tip_copy_description")
         case .answers: tip("intro_tip_answers", "intro_tip_answers_description")
         case .progress: tip("intro_progress", "intro_progress_summary")
-        case .explore: tip("intro_explore", "intro_explore_summary")
         }
     }
 
@@ -50,7 +48,7 @@ enum HowItWorksStep: CaseIterable {
         .init(
             title: title,
             description: description,
-            buttonTitle: self == .explore ? "flow_finish" : "flow_continue",
+            buttonTitle: self == .progress ? "flow_finish" : "flow_continue",
             bundle: .module
         )
     }

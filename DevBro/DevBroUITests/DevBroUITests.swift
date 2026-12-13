@@ -217,7 +217,7 @@ final class DevBroUITests: XCTestCase {
         keepScreenshot(of: app, named: "Popup para principiantes")
         gotIt.tap()
         let tipButton = app.buttons["spotlight_continue"]
-        let titles = ["La pregunta", "La descripción", "El ejemplo", "Copiar el código", "Practica", "Retoma tu aprendizaje", "Explora con Apple Intelligence"]
+        let titles = ["La pregunta", "La descripción", "El ejemplo", "Copiar el código", "Practica", "Retoma tu aprendizaje"]
         for (index, title) in titles.enumerated() {
             XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
             XCTAssertTrue(tipButton.isHittable)
