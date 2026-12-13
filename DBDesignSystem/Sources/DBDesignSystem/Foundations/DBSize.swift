@@ -13,6 +13,8 @@ import SwiftUI
 public enum DBSize {
     /// The width of a border or divider.
     public static let hairline: CGFloat = 1
+    /// The width of the border that marks a selected item.
+    public static let selectionBorder: CGFloat = 2
     public static let size8: CGFloat = 8
     public static let size16: CGFloat = 16
     public static let size20: CGFloat = 20

@@ -14,12 +14,11 @@ public final class QuizViewModel {
 
     public private(set) var loading = false
     public private(set) var error: FlowMessage?
-    public private(set) var selection: String?
+    public private(set) var selection: Set<String> = []
     let router: AppRouter
     private let session: AppSessionViewModel
     private let useCases: AssessmentUseCases
     private var bank: QuestionBank?
-    private var confirmed = false
 
     // MARK: - Initializer
     public init(session: AppSessionViewModel, useCases: AssessmentUseCases) {
@@ -32,8 +31,16 @@ public final class QuizViewModel {
     var busy: Bool { loading || session.saving }
     var feedback: FlowMessage? { error ?? session.error }
     var answeredCount: Int { session.progress.assessment?.answers.count ?? 0 }
-    var asksToStart: Bool { !confirmed && answeredCount == 0 }
-    var phase: Int { AdaptiveAssessment.phase(after: answeredCount).rawValue }
+    var phase: AssessmentPhase { AdaptiveAssessment.phase(after: answeredCount) }
+    var questionInPhase: Int {
+        let earlier = AssessmentPhase.allCases.filter { $0.rawValue < phase.rawValue }
+        return answeredCount - earlier.reduce(0) { $0 + AssessmentRules.length(of: $1) } + 1
+    }
+    var phaseLength: Int { AssessmentRules.length(of: phase) }
+    var phaseIntroduction: AssessmentPhase? {
+        guard question != nil, phase.rawValue > session.progress.introducedPhase ?? 0 else { return nil }
+        return phase
+    }
     var question: AssessmentQuestion? {
         guard let bank, let assessment = session.progress.assessment else { return nil }
         return AdaptiveAssessment.nextQuestion(for: assessment, in: bank)
@@ -68,8 +75,13 @@ public final class QuizViewModel {
         }
     }
 
-    public func confirmStart() {
-        confirmed = true
+    /// Records that the introduction of the current phase was read, so it is not shown again.
+    public func startPhase() async {
+        guard !busy, router.current == .quiz, let phase = phaseIntroduction else { return }
+        var updated = session.progress
+        updated.introducedPhase = phase.rawValue
+        _ = await session.save(updated)
+        await session.drainAuthState()
     }
 
     /// Gives up before the first question, discarding the onboarding draft.
@@ -79,14 +91,18 @@ public final class QuizViewModel {
     }
 
     public func select(_ optionID: String) {
-        guard !busy, question?.options.contains(where: { $0.id == optionID }) == true else { return }
-        selection = optionID
+        guard !busy, let question, question.options.contains(where: { $0.id == optionID }) else { return }
+        if !question.allowsMultipleSelection {
+            selection = [optionID]
+        } else if selection.remove(optionID) == nil {
+            selection.insert(optionID)
+        }
     }
 
     public func advance(expectedIndex: Int) async {
         guard !busy, answeredCount == expectedIndex, router.current == .quiz,
-              let selection, let bank, let assessment = session.progress.assessment,
-              let answered = try? useCases.answer.execute(optionID: selection, session: assessment, bank: bank)
+              !selection.isEmpty, let bank, let assessment = session.progress.assessment,
+              let answered = try? useCases.answer.execute(optionIDs: selection, session: assessment, bank: bank)
         else { return }
         error = nil
         if answered.isFinished {
@@ -99,7 +115,7 @@ public final class QuizViewModel {
             _ = await session.save(updated)
             await session.drainAuthState()
         }
-        if answeredCount != expectedIndex { self.selection = nil }
+        if answeredCount != expectedIndex { selection = [] }
     }
 
     /// Stores the result before leaving the quiz, so it is never lost on the way.

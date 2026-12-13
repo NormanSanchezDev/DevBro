@@ -11,7 +11,7 @@ func spotlightDimsTheScreenAroundItsTarget(part: DBQuestionCardPart) throws {
             questionDescription: .init("Descripción"),
             questionCode: "print(1)",
             disclaimer: .init("Selecciona una respuesta"),
-            answers: [.init(title: .init("Respuesta"), state: .unchecked, onChange: { _ in })]
+            answers: [.init(letter: "A", title: .init("Respuesta"), isSelected: false) {}]
         ))
         let view = card
             .frame(width: 320, height: 640)
@@ -33,7 +33,7 @@ func spotlightDimsTheScreenAroundItsTarget(part: DBQuestionCardPart) throws {
     let card = DBQuestionCard(model: .init(
         questionTitle: .init("Pregunta", type: .title),
         disclaimer: .init("Selecciona una respuesta"),
-        answers: [.init(title: .init("Respuesta"), state: .checked, onChange: { _ in }, identifier: "answer_a")]
+        answers: [.init(letter: "A", title: .init("Respuesta"), isSelected: true, identifier: "answer_a") {}]
     ))
     let renderer = ImageRenderer(content: card.frame(width: 320, height: 480))
     #expect(try #require(renderer.cgImage).width == 320)

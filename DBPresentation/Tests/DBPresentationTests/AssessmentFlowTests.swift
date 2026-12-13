@@ -66,29 +66,75 @@ import Testing
 
 @Test func everyLevelAndAreaHasCatalogText() {
     let keys = DeveloperKnowledgeLevel.allCases.flatMap { [$0.nameCatalogKey, $0.alignmentCatalogKey] } +
-        KnowledgeArea.allCases.map(\.nameCatalogKey)
+        KnowledgeArea.allCases.map(\.nameCatalogKey) +
+        ["quiz_instruction_single", "quiz_instruction_multiple", "quiz_phase_start"] +
+        AssessmentPhase.allCases.flatMap { ["quiz_phase\($0.rawValue)_title", "quiz_phase\($0.rawValue)_message"] }
     for key in keys {
         #expect(String(localized: String.LocalizationValue(key), bundle: .module) != key)
     }
 }
 
-// MARK: - Start prompt
+// MARK: - Phase introductions
 
 @MainActor
-@Test func theQuizAsksToStartOnlyBeforeTheFirstAnswer() async throws {
+@Test func eachPhaseIsIntroducedOnceAndRestartsItsCounter() async throws {
     let fixture = sessionFixture()
     let model = fixture.model
     await openQuiz(model)
     let quiz = QuizViewModel(session: model, useCases: fixture.dependencies.assessment)
     await quiz.load(language: "es")
-    #expect(quiz.asksToStart)
+    #expect(quiz.phaseIntroduction == .foundations)
     try render(QuizView(viewModel: quiz))
-    quiz.confirmStart()
-    #expect(!quiz.asksToStart)
-    quiz.select("a")
-    await quiz.advance(expectedIndex: 0)
-    let resumed = QuizViewModel(session: model, useCases: fixture.dependencies.assessment)
-    #expect(!resumed.asksToStart)
+    await quiz.startPhase()
+    #expect(quiz.phaseIntroduction == nil)
+    #expect(model.progress.introducedPhase == 1)
+
+    let relaunched = sessionFixture(progress: await fixture.progress.snapshot(), assessments: fixture.assessments)
+    await relaunched.model.restore()
+    let resumed = QuizViewModel(session: relaunched.model, useCases: relaunched.dependencies.assessment)
+    await resumed.load(language: "es")
+    #expect(resumed.phaseIntroduction == nil)
+
+    for index in 0..<AssessmentRules.length(of: .foundations) {
+        #expect(quiz.questionInPhase == index + 1)
+        answerCorrectly(quiz)
+        await quiz.advance(expectedIndex: index)
+    }
+    #expect(quiz.phaseIntroduction == .softwareDesign)
+    #expect(quiz.questionInPhase == 1)
+    #expect(quiz.phaseLength == AssessmentRules.length(of: .softwareDesign))
+    try render(QuizView(viewModel: quiz))
+    await quiz.startPhase()
+    #expect(quiz.phaseIntroduction == nil)
+    #expect(model.progress.introducedPhase == 2)
+}
+
+@MainActor
+@Test func singleAnswersReplaceAndMultipleAnswersToggle() async throws {
+    let fixture = sessionFixture()
+    let model = fixture.model
+    await openQuiz(model)
+    let quiz = QuizViewModel(session: model, useCases: fixture.dependencies.assessment)
+    await quiz.load(language: "en")
+    var seen: Set<Bool> = []
+    while let question = quiz.question, seen.count < 2 {
+        quiz.select("a")
+        quiz.select("b")
+        if question.allowsMultipleSelection {
+            #expect(quiz.selection == ["a", "b"])
+            quiz.select("b")
+            #expect(quiz.selection == ["a"])
+            try render(QuizView(viewModel: quiz))
+            quiz.select("a")
+            #expect(quiz.selection.isEmpty)
+        } else {
+            #expect(quiz.selection == ["b"])
+        }
+        seen.insert(question.allowsMultipleSelection)
+        answerCorrectly(quiz)
+        await quiz.advance(expectedIndex: quiz.answeredCount)
+    }
+    #expect(seen.count == 2)
 }
 
 @MainActor
@@ -118,12 +164,12 @@ import Testing
     let quiz = QuizViewModel(session: model, useCases: fixture.dependencies.assessment)
     await quiz.load(language: "en")
     quiz.select("z")
-    #expect(quiz.selection == nil)
+    #expect(quiz.selection.isEmpty)
     quiz.select("a")
     await quiz.advance(expectedIndex: 0)
     let question = quiz.question
-    #expect(quiz.selection == nil)
-    #expect(quiz.phase == 1)
+    #expect(quiz.selection.isEmpty)
+    #expect(quiz.phase == .foundations)
     quiz.select("a")
     try render(QuizView(viewModel: quiz))
 
@@ -200,11 +246,20 @@ func completeQuiz(_ model: AppSessionViewModel, dependencies: AppDependencies) a
     await quiz.load(language: "es")
     while model.router.current == .quiz, quiz.error == nil, quiz.question != nil {
         let index = quiz.answeredCount
-        quiz.select("a")
+        answerCorrectly(quiz)
         await quiz.advance(expectedIndex: index)
         await quiz.advance(expectedIndex: index)
     }
     return quiz
+}
+
+/// Marks exactly the right answers, assuming nothing is selected yet.
+@MainActor
+private func answerCorrectly(_ quiz: QuizViewModel) {
+    let correct = quiz.question?.correctOptionIDs ?? []
+    for id in correct.sorted() where !quiz.selection.contains(id) {
+        quiz.select(id)
+    }
 }
 
 @MainActor
@@ -228,8 +283,8 @@ struct TestBank: QuestionBankRepository {
             levels.enumerated().map { index, difficulty in
                 AssessmentQuestion(id: "\(area.rawValue)-\(index)", area: area, difficulty: difficulty,
                                    topic: area.rawValue, statement: "Question 100% \(index)?",
-                                   context: "Choose one.", pseudocode: "a = 1", options: options,
-                                   correctOptionID: "a", explanation: "Because.")
+                                   context: "A short scenario.", code: "int a = 1;", options: options,
+                                   correctOptionIDs: index == 2 ? ["a", "b"] : ["a"], explanation: "Because.")
             }
         })
     }

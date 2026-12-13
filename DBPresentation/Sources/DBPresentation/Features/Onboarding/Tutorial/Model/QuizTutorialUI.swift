@@ -15,13 +15,14 @@ public struct QuizTutorialUI {
         confirmTitle: "tutorial_intro_confirm",
         bundle: .module
     )
-    let disclaimer = DBTextModel("quiz.disclaimer", bundle: .module)
+    let disclaimer = DBTextModel("quiz_instruction_single", bundle: .module)
+    let letters = ["A", "B", "C", "D"]
     let buttonTitle: LocalizedStringKey = "flow_continue"
-    let progress = DBTextModel("assessment_progress \(1) \(1)", type: .caption, customColor: .secondary, bundle: .module)
+    let progress = DBTextModel("assessment_progress \(1) \(1) \(8)", type: .caption, customColor: .secondary, bundle: .module)
     var question = Question(
         title: "quiz.question.title",
         description: "quiz.question.description",
-        code: "func exampleFunc() {\n    print(\"Hello, World!\")\n}",
+        code: "static void exampleFunc() {\n    System.out.println(\"Hi!\");\n}",
         options: [
             .init(isChecked: false, text: "quiz.answer.1"),
             .init(isChecked: false, text: "quiz.answer.2"),

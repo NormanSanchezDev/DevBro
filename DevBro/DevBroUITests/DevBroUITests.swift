@@ -119,7 +119,7 @@ final class DevBroUITests: XCTestCase {
         finishedScreenshot.lifetime = .keepAlways
         add(finishedScreenshot)
         next.tap()
-        let leftTutorial = app.staticTexts["Vamos a iniciar con tu test"].waitForExistence(timeout: 10)
+        let leftTutorial = app.staticTexts["Fase 1 — Fundamentos"].waitForExistence(timeout: 10)
         let destination = XCTAttachment(screenshot: app.screenshot())
         destination.name = "Después del tutorial"
         destination.lifetime = .keepAlways
@@ -128,15 +128,16 @@ final class DevBroUITests: XCTestCase {
 
         let confirm = app.buttons["popup_confirm"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["Vamos a iniciar con tu test"].exists)
+        XCTAssertTrue(app.staticTexts["Fase 1 — Fundamentos"].exists)
+        XCTAssertEqual(confirm.label, "Comenzar fase")
         let popupScreenshot = XCTAttachment(screenshot: app.screenshot())
-        popupScreenshot.name = "Popup de inicio"
+        popupScreenshot.name = "Introducción de la fase 1"
         popupScreenshot.lifetime = .keepAlways
         add(popupScreenshot)
         confirm.tap()
         XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
 
-        XCTAssertTrue(app.staticTexts["Pregunta 1 · Fase 1 de 4"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Fase 1 · Pregunta 1 de 8"].waitForExistence(timeout: 8))
         let answer = app.descendants(matching: .any)["answer_a"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 5))
         let firstScreenshot = XCTAttachment(screenshot: app.screenshot())
@@ -146,8 +147,13 @@ final class DevBroUITests: XCTestCase {
         if !answer.isHittable { app.swipeUp() }
         answer.tap()
         XCTAssertTrue(next.isEnabled)
+        XCTAssertTrue(answer.isSelected)
+        let selectionScreenshot = XCTAttachment(screenshot: app.screenshot())
+        selectionScreenshot.name = "Respuesta seleccionada"
+        selectionScreenshot.lifetime = .keepAlways
+        add(selectionScreenshot)
         next.tap()
-        let second = app.staticTexts["Pregunta 2 · Fase 1 de 4"]
+        let second = app.staticTexts["Fase 1 · Pregunta 2 de 8"]
         XCTAssertTrue(second.waitForExistence(timeout: 5))
         let quizScreenshot = XCTAttachment(screenshot: app.screenshot())
         quizScreenshot.name = "Segunda pregunta"

@@ -39,8 +39,14 @@ extension View {
                         .contentShape(Rectangle())
                         .ignoresSafeArea()
                         .accessibilityHidden(true)
-                    DBPopup(model: model, onConfirm: onConfirm, onCancel: onCancel)
+                    let popup = DBPopup(model: model, onConfirm: onConfirm, onCancel: onCancel)
                         .padding(DBSpacing.medium)
+                    ViewThatFits(in: .vertical) {
+                        popup
+                        ScrollView {
+                            popup
+                        }
+                    }
                 }
             }
         }

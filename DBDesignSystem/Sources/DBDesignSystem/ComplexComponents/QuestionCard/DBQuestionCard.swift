@@ -57,7 +57,7 @@ public struct DBQuestionCard: View {
 
             VStack(alignment: .leading, spacing: DBSpacing.space8) {
                 ForEach(model.answers.indices, id: \.self) { index in
-                    DBCheck(model: model.answers[index])
+                    DBAnswerOptionCard(model: model.answers[index])
                 }
             }
             .dbSpotlightTarget(DBQuestionCardPart.answers)

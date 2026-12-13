@@ -28,12 +28,12 @@ public struct QuizView: View {
             actions
         }
         .id(viewModel.question?.id)
-        .dbPopup(viewModel.asksToStart ? viewModel.uiState.readyPopup : nil) {
-            viewModel.confirmStart()
+        .dbPopup(viewModel.phaseIntroduction.map(viewModel.uiState.introduction)) {
+            Task { await viewModel.startPhase() }
         } onCancel: {
             Task { await viewModel.cancel() }
         }
-        .navigationBarBackButtonHidden(viewModel.asksToStart)
+        .navigationBarBackButtonHidden(viewModel.phaseIntroduction != nil)
         .task(id: retry) {
             await viewModel.load(language: locale.language.languageCode?.identifier ?? "en")
         }
@@ -44,11 +44,10 @@ public struct QuizView: View {
     private var content: some View {
         DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
         if let question = viewModel.question {
-            let number = viewModel.answeredCount + 1
             DBQuestionCard(
                 model: .init(
                     caption: .init(
-                        "assessment_progress \(number) \(viewModel.phase)",
+                        "assessment_progress \(viewModel.phase.rawValue) \(viewModel.questionInPhase) \(viewModel.phaseLength)",
                         type: .caption,
                         customColor: .secondary,
                         bundle: .module
@@ -59,11 +58,9 @@ public struct QuizView: View {
                         isBold: true,
                         textAlignment: .leading
                     ),
-                    questionDescription: question.context.map {
-                        .init("\($0)", type: .title2, textAlignment: .leading)
-                    },
-                    questionCode: question.pseudocode,
-                    disclaimer: viewModel.uiState.disclaimer,
+                    questionDescription: .init("\(question.context)", textAlignment: .leading),
+                    questionCode: question.code,
+                    disclaimer: viewModel.uiState.disclaimer(allowsMultipleSelection: question.allowsMultipleSelection),
                     answers: answers(to: question)
                 )
             )
@@ -71,14 +68,16 @@ public struct QuizView: View {
         }
     }
 
-    private func answers(to question: AssessmentQuestion) -> [DBCheckModel] {
-        question.options.map { option in
-            DBCheckModel(
+    private func answers(to question: AssessmentQuestion) -> [DBAnswerOptionCardModel] {
+        zip(viewModel.uiState.letters, question.options).map { letter, option in
+            DBAnswerOptionCardModel(
+                letter: letter,
                 title: .init("\(option.text)", isMultiline: true),
-                state: viewModel.selection == option.id ? .checked : .unchecked,
-                onChange: { _ in viewModel.select(option.id) },
+                isSelected: viewModel.selection.contains(option.id),
                 identifier: "answer_\(option.id)"
-            )
+            ) {
+                viewModel.select(option.id)
+            }
         }
     }
 
@@ -90,7 +89,7 @@ public struct QuizView: View {
             DBButton(model: viewModel.uiState.continueButton) {
                 Task { await viewModel.advance(expectedIndex: index) }
             }
-            .disabled(viewModel.selection == nil || viewModel.busy)
+            .disabled(viewModel.selection.isEmpty || viewModel.busy)
         } else if viewModel.feedback != nil {
             DBButton(model: viewModel.uiState.retryButton) { retry += 1 }
                 .disabled(viewModel.busy)

@@ -9,6 +9,8 @@ import SwiftUI
 
 /// A card with a title, a message, a main action and an optional way out.
 ///
+/// A model with the mascot draws the DevBro bird speaking the title and message.
+///
 /// `dbPopup(_:onConfirm:onCancel:)` centers it over a darkened screen, so features
 /// rarely create it directly.
 ///
@@ -47,13 +49,18 @@ public struct DBPopup: View {
 
     public var body: some View {
         VStack(spacing: DBSpacing.space8) {
-            Text(model.title, bundle: model.bundle ?? .module)
-                .dbTypography(theme.typography.subtitle)
-                .foregroundStyle(theme.colors.primaryText)
-                .accessibilityAddTraits(.isHeader)
-            Text(model.message, bundle: model.bundle ?? .module)
-                .dbTypography(theme.typography.body)
-                .foregroundStyle(theme.colors.secondaryText)
+            if model.showsMascot {
+                mascot
+                message
+                    .frame(maxWidth: .infinity)
+                    .padding(DBSpacing.space12)
+                    .background(theme.colors.selection, in: .rect(cornerRadius: DBRadius.radius14))
+                    .overlay(alignment: .top) {
+                        speechTail
+                    }
+            } else {
+                message
+            }
             VStack(spacing: DBSpacing.space4) {
                 DBButton(model: .init(title: model.confirmTitle, bundle: model.bundle), onAction: onConfirm)
                     .accessibilityIdentifier("popup_confirm")
@@ -71,6 +78,34 @@ public struct DBPopup: View {
         .background(theme.colors.elevatedSurface, in: .rect(cornerRadius: DBRadius.radius24))
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
+    }
+
+    private var message: some View {
+        VStack(spacing: DBSpacing.space8) {
+            Text(model.title, bundle: model.bundle ?? .module)
+                .dbTypography(theme.typography.subtitle)
+                .foregroundStyle(theme.colors.primaryText)
+                .accessibilityAddTraits(.isHeader)
+            Text(model.message, bundle: model.bundle ?? .module)
+                .dbTypography(theme.typography.body)
+                .foregroundStyle(theme.colors.secondaryText)
+        }
+    }
+
+    private var mascot: some View {
+        DBImage(model: .init(imageName: "devbro_bird"))
+            .frame(width: DBSize.size105, height: DBSize.size105)
+            .padding(.bottom, DBSpacing.space8)
+            .accessibilityHidden(true)
+    }
+
+    private var speechTail: some View {
+        Rectangle()
+            .fill(theme.colors.selection)
+            .frame(width: DBSize.size16, height: DBSize.size16)
+            .rotationEffect(.degrees(45))
+            .offset(y: -DBSize.size8)
+            .accessibilityHidden(true)
     }
 }
 

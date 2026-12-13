@@ -8,9 +8,9 @@
 import SwiftUI
 import Foundation
 
-/// Renders Swift source with syntax highlighting and a share action.
+/// Renders Swift or Java source with syntax highlighting and a share action.
 ///
-/// Supply plain source or a fenced Swift block. The share sheet, which offers Copy,
+/// Supply plain source or a fenced block. The share sheet, which offers Copy,
 /// receives the same source shown in the view, with the surrounding fence removed.
 /// Long lines scroll horizontally.
 ///
@@ -36,7 +36,7 @@ public struct DBCodeVisualizer: View {
 
     /// Creates a viewer for a snippet.
     ///
-    /// - Parameter code: Plain Swift source, or a fenced block.
+    /// - Parameter code: Plain Swift or Java source, or a fenced block.
     public init(code: String) {
         self.code = code
     }
@@ -161,7 +161,7 @@ public struct DBCodeVisualizer: View {
             ),
             
             (
-                #"\b(?:import|public|private|fileprivate|internal|open|struct|class|enum|protocol|extension|func|var|let|some|any|return|if|else|switch|case|default|for|while|in|guard|self|Self|super|init|true|false|nil|static|mutating|async|await|throws|try)\b"#,
+                #"\b(?:import|public|private|fileprivate|internal|open|struct|class|enum|protocol|extension|func|var|let|some|any|return|if|else|switch|case|default|for|while|in|guard|self|Self|super|init|true|false|nil|static|mutating|async|await|throws|try|int|long|double|float|boolean|void|new|final|this|interface|extends|implements|record|synchronized|catch|throw)\b"#,
                 theme.keyword
             ),
             

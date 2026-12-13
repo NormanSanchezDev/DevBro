@@ -1,12 +1,21 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "quiz_instruction_single" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Select one answer" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Selecciona una respuesta" } } } },
+    "quiz_instruction_multiple" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Select all the correct answers" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Selecciona todas las respuestas correctas" } } } },
+    "quiz_phase_start" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Start phase" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Comenzar fase" } } } },
+    "quiz_phase1_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Phase 1 — Foundations" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Fase 1 — Fundamentos" } } } },
+    "quiz_phase1_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s get started, Bro! First we’ll see how you reason about code: variables and loops, data structures, objects and paradigms. It’s fine if you don’t know every answer, we want to discover how you think." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Vamos a comenzar, Bro! Primero veremos cómo razonas sobre código: variables y ciclos, estructuras de datos, objetos y paradigmas. No importa si no conoces todas las respuestas, queremos descubrir cómo piensas." } } } },
+    "quiz_phase2_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Phase 2 — Software design" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Fase 2 — Diseño de software" } } } },
+    "quiz_phase2_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "On to the next phase! Now we’ll see how you design software: principles, patterns, architecture and testing." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Vamos con la siguiente fase! Ahora veremos cómo diseñas software: principios, patrones, arquitectura y pruebas." } } } },
+    "quiz_phase3_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Phase 3 — Advanced engineering" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Fase 3 — Ingeniería avanzada" } } } },
+    "quiz_phase3_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s raise the bar a little! We’ll explore concurrency, algorithms, data persistence and architecture." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Subamos un poco el nivel! Exploraremos concurrencia, algoritmos, persistencia de datos y arquitectura." } } } },
+    "quiz_phase4_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Phase 4 — Engineering judgment" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Fase 4 — Criterio de ingeniería" } } } },
+    "quiz_phase4_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Last phase, Bro! Now we’ll see how you design systems and make engineering decisions in real situations." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Última fase, Bro! Ahora veremos cómo diseñas sistemas y tomas decisiones de ingeniería en situaciones reales." } } } },
     "tutorial_intro_confirm" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Got it!" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Entendido!" } } } },
     "tutorial_intro_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Follow these simple steps to learn how to answer your technical test." } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Sigue estos sencillos pasos para aprender a responder tu prueba técnica." } } } },
     "tutorial_intro_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s learn how to take your technical test!" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Aprendamos a hacer tu prueba técnica!" } } } },
     "flow_cancel" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } } } },
-    "quiz_ready_message" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Are you ready?" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Estás listo?" } } } },
-    "quiz_ready_title" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s start your test" } }, "es" : { "stringUnit" : { "state" : "translated", "value" : "Vamos a iniciar con tu test" } } } },
     "%@" : {
 
     },
@@ -298,18 +307,18 @@
         }
       }
     },
-    "assessment_progress %lld %lld" : {
+    "assessment_progress %lld %lld %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Question %lld · Phase %lld of 4"
+            "value" : "Phase %1$lld · Question %2$lld of %3$lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pregunta %lld · Fase %lld de 4"
+            "value" : "Fase %1$lld · Pregunta %2$lld de %3$lld"
           }
         }
       }
@@ -1293,22 +1302,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una función debe hacer `acciones` del `Objeto`."
-          }
-        }
-      }
-    },
-    "quiz.disclaimer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects the correct answer from below:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecciona la respuesta correcta:"
           }
         }
       }

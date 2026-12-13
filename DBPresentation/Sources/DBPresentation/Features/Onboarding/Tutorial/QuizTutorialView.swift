@@ -62,7 +62,6 @@ public struct QuizTutorialView: View {
                     ),
                     questionDescription: .init(
                         LocalizedStringKey(uiState.question.description),
-                        type: .title2,
                         textAlignment: .leading,
                         bundle: .module
                     ),
@@ -76,13 +75,16 @@ public struct QuizTutorialView: View {
         .padding(DBSpacing.medium)
     }
 
-    private var answers: [DBCheckModel] {
-        viewModel.uiState.question.options.enumerated().map { index, option in
-            DBCheckModel(
+    private var answers: [DBAnswerOptionCardModel] {
+        zip(viewModel.uiState.letters, viewModel.uiState.question.options).enumerated().map { index, pair in
+            let (letter, option) = pair
+            return DBAnswerOptionCardModel(
+                letter: letter,
                 title: .init(LocalizedStringKey(option.text), bundle: .module),
-                state: option.isChecked ? .checked : .unchecked,
-                onChange: { _ in viewModel.selectAnswer(at: index) }
-            )
+                isSelected: option.isChecked
+            ) {
+                viewModel.selectAnswer(at: index)
+            }
         }
     }
 

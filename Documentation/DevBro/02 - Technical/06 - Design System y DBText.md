@@ -107,6 +107,8 @@ No se usa UIKit, ni en producción ni en pruebas.
 
 ## Componentes de flujo
 
+- `DBAnswerOptionCard`: tarjeta de respuesta con letra, texto y estado seleccionado. La usa `DBQuestionCard`.
+- `DBPopup` con `showsMascot: true`: la mascota dice el título y el mensaje en un globo.
 - `DBFlowPage`: fondo, encabezado, contenido con scroll y acciones fijas abajo.
 - `DBActionBar`: márgenes y separación de los botones de una pantalla.
 - `DBFlowFeedback`: progreso y mensaje. Recibe claves y bundle, no errores de la app.

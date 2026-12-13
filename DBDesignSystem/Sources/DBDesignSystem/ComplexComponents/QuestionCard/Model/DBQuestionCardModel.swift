@@ -24,7 +24,7 @@ public struct DBQuestionCardModel {
     let questionDescription: DBTextModel?
     let questionCode: String?
     let disclaimer: DBTextModel
-    let answers: [DBCheckModel]
+    let answers: [DBAnswerOptionCardModel]
 
     /// Creates the card content.
     ///
@@ -34,14 +34,14 @@ public struct DBQuestionCardModel {
     ///   - questionDescription: Supporting context. `nil` hides it.
     ///   - questionCode: A snippet shown in a code viewer. `nil` hides it.
     ///   - disclaimer: The instruction above the answers.
-    ///   - answers: One control per answer, in display order.
+    ///   - answers: One card per answer, in display order.
     public init(
         caption: DBTextModel? = nil,
         questionTitle: DBTextModel,
         questionDescription: DBTextModel? = nil,
         questionCode: String? = nil,
         disclaimer: DBTextModel,
-        answers: [DBCheckModel]
+        answers: [DBAnswerOptionCardModel]
     ) {
         self.caption = caption
         self.questionTitle = questionTitle

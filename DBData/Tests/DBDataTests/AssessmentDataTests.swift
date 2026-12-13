@@ -25,15 +25,19 @@ func shippedBankIsCompleteAndBalanced(language: String) async throws {
         #expect(questions.filter { $0.difficulty == .introductory }.count == 2)
         #expect(questions.filter { $0.difficulty == .intermediate }.count == 3)
         #expect(questions.filter { $0.difficulty == .advanced }.count == 2)
+        let multiple = questions.filter(\.allowsMultipleSelection)
+        #expect(multiple.map(\.difficulty) == [.intermediate])
     }
+    let single = bank.questions.filter { !$0.allowsMultipleSelection }
     for letter in ["a", "b", "c", "d"] {
-        #expect((15...27).contains(bank.questions.filter { $0.correctOptionID == letter }.count))
+        #expect((12...24).contains(single.filter { $0.correctOptionIDs == [letter] }.count))
     }
+    #expect(bank.version == "2.0")
 }
 
 @Test func bankDropsBrokenAndRepeatedEntries() async throws {
-    let text = #"{"statement": "S", "options": ["1", "2", "3", "4"], "explanation": "E"}"#
-    let entry = #"{"id": "q", "difficulty": 1, "topic": "t", "correct": "a", "en": \#(text), "es": \#(text)}"#
+    let text = #"{"statement": "S", "context": "C", "options": ["1", "2", "3", "4"], "explanation": "E"}"#
+    let entry = #"{"id": "q", "difficulty": 1, "topic": "t", "correct": ["a"], "en": \#(text), "es": \#(text)}"#
     let file = Data("[\(entry), \(entry), {\"id\": \"broken\"}]".utf8)
     let repository = BankQuestionRepository { $0 == .concurrency ? file : nil }
     let bank = try await repository.bank(language: "en")
@@ -164,7 +168,7 @@ private func makeRecord() -> AssessmentRecord {
                              .init(area: .systemsDesign, answered: 0, correct: 0, score: nil)],
             recommendedLearningTopics: ["deadlocks"]
         ),
-        answers: [.init(questionID: "q", optionID: "a", area: .concurrency, difficulty: .advanced,
+        answers: [.init(questionID: "q", optionIDs: ["a"], area: .concurrency, difficulty: .advanced,
                         topic: "deadlocks", isCorrect: true)]
     )
 }

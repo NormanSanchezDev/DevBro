@@ -4,7 +4,9 @@ Evaluación de Software Engineering independiente del lenguaje. La puntuación y
 
 ## Recorrido
 
-Antes de la primera respuesta el quiz pide confirmación con un popup. Cancelar descarta el borrador de onboarding y vuelve a Welcome con la pila vacía. Al reanudar un quiz con respuestas no se pregunta.
+Cada fase empieza con un popup de la mascota que explica qué se evalúa. El botón "Comenzar fase" guarda `OnboardingProgress.introducedPhase`, así que no se repite al relanzar. Solo la introducción de la Fase 1 lleva Cancelar, que descarta el borrador de onboarding y vuelve a Welcome con la pila vacía.
+
+El progreso se muestra como "Fase 1 · Pregunta 4 de 8" y el contador reinicia en cada fase. Las respuestas son tarjetas A–D (`DBAnswerOptionCard`). La instrucción dice si se marca una o varias, y "Continuar" se activa con al menos una.
 
 ```text
 Banco (DBData) → StartAssessment → AnswerAssessment → CompleteAssessment
@@ -19,7 +21,7 @@ Banco (DBData) → StartAssessment → AnswerAssessment → CompleteAssessment
 
 ## Preguntas y adaptación
 
-Áreas (`KnowledgeArea`): 12. Cada pregunta tiene 4 opciones y una correcta.
+Áreas (`KnowledgeArea`): 12. Cada pregunta tiene 4 opciones y entre 1 y 3 correctas. Una pregunta de selección múltiple solo cuenta si se marcan exactamente todas las correctas, sin puntuación parcial.
 
 | Fase | Preguntas | Áreas | Dificultad base |
 | --- | --- | --- | --- |
@@ -100,12 +102,17 @@ Un archivo por área en `DBData/Sources/DBData/Resources/AssessmentBank/`. Cada 
   "id": "…",
   "difficulty": 1,
   "topic": "…",
-  "correct": "a",
-  "code": "pseudocódigo opcional",
+  "correct": ["a"],
+  "code": "Java opcional",
   "en": { "statement": "…", "context": "…", "options": ["…", "…", "…", "…"], "explanation": "…" },
   "es": { "statement": "…", "context": "…", "options": ["…", "…", "…", "…"], "explanation": "…" }
 }
 ```
+
+- `statement` dice qué hay que responder. `context` es obligatorio: da el escenario sin delatar la respuesta.
+- `code` es Java corto, salvo en preguntas sobre un lenguaje concreto. Compila y ejecuta cada fragmento antes de publicarlo.
+- `correct` es una lista. Cada área tiene una pregunta de selección múltiple en dificultad 2.
+- La versión actual del banco es `2.0`.
 
 El repositorio descarta las preguntas inválidas o duplicadas. Si cambias preguntas, sube la versión en `BankQuestionRepository`: una sesión a medias de otra versión empieza de nuevo.
 

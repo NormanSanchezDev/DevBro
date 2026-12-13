@@ -38,3 +38,17 @@ import Testing
     let pair = try render("Cancelar")
     #expect(try single.pngData() != pair.pngData())
 }
+
+@MainActor
+@Test func popupWithMascotDrawsSomethingElse() throws {
+    func render(_ showsMascot: Bool) throws -> CGImage {
+        let model = DBPopupModel(title: "Título", message: "Mensaje", confirmTitle: "Comenzar", showsMascot: showsMascot)
+        let popup = DBPopup(model: model) {}
+            .frame(width: 320, height: 640)
+        return try #require(ImageRenderer(content: popup).cgImage)
+    }
+
+    let plain = try render(false)
+    let mascot = try render(true)
+    #expect(try plain.pngData() != mascot.pngData())
+}
