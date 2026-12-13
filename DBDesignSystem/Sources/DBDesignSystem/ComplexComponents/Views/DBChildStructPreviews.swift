@@ -11,11 +11,9 @@ struct ChildViewWithTwoButtons: View {
     var body: some View {
         DBChildView(
             header: .init(
-                model: .init(
-                    title: LocalizedStringKey("Dummy Title"),
-                    subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-                    bundle: .module
-                )
+                title: LocalizedStringKey("Dummy Title"),
+                subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
+                bundle: .module
             ),
             actions: (
                 primary: DBButtonModel.init(
@@ -39,11 +37,9 @@ struct ChildViewWithThreeButtons: View {
     var body: some View {
         DBChildView(
             header: .init(
-                model: .init(
-                    title: LocalizedStringKey("Dummy Title"),
-                    subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-                    bundle: .module
-                )
+                title: LocalizedStringKey("Dummy Title"),
+                subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
+                bundle: .module
             ),
             actions: (
                 primary: DBButtonModel.init(
@@ -69,11 +65,9 @@ struct ChildViewWithSingleButton: View {
     var body: some View {
         DBChildView(
             header: .init(
-                model: .init(
-                    title: LocalizedStringKey("Dummy Title"),
-                    subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-                    bundle: .module
-                )
+                title: LocalizedStringKey("Dummy Title"),
+                subtitle: LocalizedStringKey("Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
+                bundle: .module
             ),
             actions: (
                 primary: DBButtonModel.init(

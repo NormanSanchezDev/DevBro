@@ -42,6 +42,13 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBFlowFeedback``
 - ``DBFlowFeedbackModel``
 
+### Navigating between sections
+
+- ``DBTabBar``
+- ``DBTabBarModel``
+- ``DBTab``
+- ``DBSectionTab``
+
 ### Presenting and selecting cards
 
 - ``DBCard``

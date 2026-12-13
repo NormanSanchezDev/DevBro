@@ -1,6 +1,8 @@
 #!/bin/sh
 set -e
 
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
 blocked=$(git diff --cached --name-only --diff-filter=ACMR \
   | grep -E '(^|/)(\.agents|\.codex|\.claude)/|(^|/)(AGENTS|CLAUDE|GEMINI)\.md$|\.local\.xcconfig$|(^|/)\.env($|\.)|\.(p8|p12|pem|key|cer|mobileprovision)$' \
   | grep -v '\.env\.example$' || true)

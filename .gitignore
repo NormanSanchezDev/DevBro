@@ -25,6 +25,13 @@ GEMINI.md
 /rtk/
 /graphify-out/
 /graphify/
+.mcp.json
+.continue/
+.cortex/
+.qwen/
+.gemini/
+/skills/
+/skills-lock.json
 
 # Secrets and local build configuration
 *.local.xcconfig

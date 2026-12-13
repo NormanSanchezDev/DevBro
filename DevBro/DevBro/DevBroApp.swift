@@ -1,8 +1,29 @@
 import DBCore
 import DBData
+import DBDesignSystem
 import DBDomain
 import DBPresentation
 import SwiftUI
+
+private struct TabBarPreviewHarness: View {
+    @State private var selection = "home"
+
+    var body: some View {
+        DBDesignSystem.DBTabBar(
+            model: .init(
+                tabs: [
+                    .init(id: "home", "Inicio", icon: "house"),
+                    .init(id: "practice", "Práctica", icon: "brain"),
+                    .init(id: "bro", "Bro", icon: "apple.intelligence")
+                ],
+                bundle: .main
+            ),
+            selection: $selection
+        ) { tab in
+            Text(tab.title)
+        }
+    }
+}
 
 @main
 struct DevBroApp: App {
@@ -14,7 +35,9 @@ struct DevBroApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let dependencies {
+            if ProcessInfo.processInfo.environment["DEVBRO_TAB_PREVIEW"] != nil {
+                TabBarPreviewHarness()
+            } else if let dependencies {
                 RootView(dependencies: dependencies)
             } else {
                 AppConfigurationErrorView { dependencies = Self.assemble() }

@@ -8,12 +8,12 @@
 import SwiftUI
 
 public struct DBChildView<Content: View>: View {
-    let header: DBHeaderView?
+    let header: DBHeaderModel?
     let content: Content
     let actions: DBButtonActions?
     
     public init(
-        header: DBHeaderView? = nil,
+        header: DBHeaderModel? = nil,
         actions: DBButtonActions? = nil,
         @ViewBuilder content: () -> Content
     ) {
@@ -25,7 +25,9 @@ public struct DBChildView<Content: View>: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DBSpacing.small) {
-                if let header { header }
+                if let header {
+                    DBHeaderView(model: header)
+                }
                 content
                     .padding(.top, DBSpacing.medium)
             }
