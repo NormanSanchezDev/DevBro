@@ -20,44 +20,71 @@ public struct HowItWorksView: View {
 
     // MARK: - Body
     public var body: some View {
-        DBFlowPage(header: viewModel.uiState.header) {
-            content
-        } actions: {
-            actions
+        ScrollViewReader { proxy in
+            DBBackground {
+                ScrollView {
+                    content
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                actions
+            }
+            .onChange(of: viewModel.step) { _, step in
+                guard let step else { return }
+                withAnimation(reduceMotion ? nil : .smooth) {
+                    proxy.scrollTo(step.target, anchor: .center)
+                }
+            }
         }
+        .dbSpotlight(target: viewModel.step?.target, tip: viewModel.step?.tip) {
+            viewModel.showNextTip()
+        }
+        .dbPopup(viewModel.showsIntroduction ? viewModel.uiState.introduction : nil) {
+            viewModel.dismissIntroduction()
+        }
+        .navigationBarBackButtonHidden(viewModel.step != nil)
     }
 
     // MARK: - Content
-    @ViewBuilder
     private var content: some View {
         let uiState = viewModel.uiState
-        ProgressView(value: Double(uiState.step + 1), total: Double(HowItWorksUI.stepCount)) {
-            Text("intro_progress_count \(uiState.step + 1)", bundle: .module)
-        }
-        Group {
-            if let code = uiState.code {
-                DBCodeVisualizer(code: code)
-                    .frame(minHeight: DBSize.size105)
+
+        return DBQuestionCard(
+            model: .init(
+                questionTitle: uiState.questionTitle,
+                questionDescription: uiState.questionDescription,
+                questionCode: uiState.code,
+                disclaimer: uiState.disclaimer,
+                answers: answers
+            )
+        )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(DBSpacing.medium)
+    }
+
+    private var answers: [DBAnswerOptionCardModel] {
+        zip(viewModel.uiState.letters, viewModel.uiState.answers).enumerated().map { index, pair in
+            let (letter, answer) = pair
+            return DBAnswerOptionCardModel(
+                letter: letter,
+                title: .init("\(answer)"),
+                isSelected: viewModel.uiState.selectedAnswer == index,
+                identifier: "intro_answer_\(index)"
+            ) {
+                viewModel.selectAnswer(at: index)
             }
-            if let example = uiState.example {
-                DBText(model: example)
-            }
         }
-        .id(uiState.step)
-        .transition(.opacity)
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: uiState.step)
     }
 
     // MARK: - Actions
-    @ViewBuilder
     private var actions: some View {
-        DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
-        DBButton(model: viewModel.uiState.continueButton) {
-            Task { await viewModel.next() }
-        }
-        .disabled(viewModel.busy)
-        if !viewModel.uiState.isFirstStep {
-            DBButton(model: viewModel.uiState.previousButton, onAction: viewModel.previous)
+        DBActionBar {
+            DBFlowFeedback(model: .init(message: viewModel.feedback, busy: viewModel.busy))
+            DBButton(model: viewModel.uiState.continueButton) {
+                Task { await viewModel.finish() }
+            }
+            .disabled(!viewModel.canContinue)
+            .dbSpotlightTarget(HowItWorksStep.explore)
         }
     }
 }

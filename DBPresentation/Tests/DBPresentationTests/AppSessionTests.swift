@@ -75,12 +75,20 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
     #expect(model.router.path == [.programmingExperience, .howItWorks])
     #expect(model.progress.assessment == nil)
     let guide = HowItWorksViewModel(session: model)
-    await guide.next()
-    guide.previous()
-    #expect(guide.uiState.step == 0)
-    await guide.next()
-    await guide.next()
-    await guide.next()
+    #expect(guide.showsIntroduction)
+    await guide.finish()
+    #expect(model.router.current == .howItWorks)
+    guide.dismissIntroduction()
+    #expect(!guide.showsIntroduction)
+    while guide.step != nil {
+        #expect(guide.canContinue == (guide.step == .explore))
+        guide.showNextTip()
+    }
+    guide.selectAnswer(at: 9)
+    #expect(guide.uiState.selectedAnswer == nil)
+    guide.selectAnswer(at: 0)
+    #expect(guide.uiState.selectedAnswer == 0)
+    await guide.finish()
     #expect(model.router.current == .registration)
     await TouchPointRegistrationViewModel(session: model).next()
     #expect(model.router.current == .signUp)
@@ -252,10 +260,13 @@ actor TestProgress: OnboardingRepository {
     }
     try render(QuizTutorialView(viewModel: tutorial))
     let intro = HowItWorksViewModel(session: model)
-    for _ in 0..<3 {
+    try render(HowItWorksView(viewModel: intro))
+    intro.dismissIntroduction()
+    while intro.step != nil {
         try render(HowItWorksView(viewModel: intro))
-        await intro.next()
+        intro.showNextTip()
     }
+    try render(HowItWorksView(viewModel: intro))
     try render(TouchPointRegistrationView(viewModel: .init(session: model)))
 
     let form = SignInViewModel( session: model, useCases: fixture.dependencies.authentication,

@@ -74,7 +74,7 @@ public struct DBPopup: View {
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
         .padding(DBSpacing.space16)
-        .frame(maxWidth: DBSize.size280)
+        .frame(maxWidth: DBSize.size320)
         .background(theme.colors.elevatedSurface, in: .rect(cornerRadius: DBRadius.radius24))
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)

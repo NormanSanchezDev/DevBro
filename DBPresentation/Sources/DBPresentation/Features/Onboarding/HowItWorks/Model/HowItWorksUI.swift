@@ -8,33 +8,23 @@
 import DBDesignSystem
 
 public struct HowItWorksUI {
-    static let stepCount = 3
-
-    let step: Int
-    let header: DBHeaderModel
-    let code: String?
-    let example: DBTextModel?
+    let introduction = DBPopupModel(
+        title: "intro_practice",
+        message: "intro_practice_summary",
+        confirmTitle: "tutorial_intro_confirm",
+        bundle: .module,
+        showsMascot: true
+    )
+    let questionTitle = DBTextModel(
+        "intro_question_title", type: .title, isBold: true, textAlignment: .leading, bundle: .module
+    )
+    let questionDescription = DBTextModel("intro_question_description", textAlignment: .leading, bundle: .module)
+    let code = "int completed = 2;\nint goal = 3;\nint left = goal - completed;"
+    let disclaimer = DBTextModel("quiz_instruction_single", bundle: .module)
+    let letters = ["A", "B", "C"]
+    let answers = ["1", "2", "3"]
     let continueButton = DBButtonModel(title: "flow_continue", bundle: .module)
-    let previousButton = DBButtonModel(title: "flow_previous", type: .tertiary, bundle: .module)
+    var selectedAnswer: Int?
 
-    var isFirstStep: Bool { step == 0 }
-    var isLastStep: Bool { step == Self.stepCount - 1 }
-
-    init(step: Int = 0) {
-        self.step = step
-        switch step {
-        case 0:
-            header = .init(title: "intro_practice", subtitle: "intro_practice_summary", bundle: .module)
-            code = "let completed = 2\nlet goal = 3\nlet remaining = goal - completed"
-            example = nil
-        case 1:
-            header = .init(title: "intro_progress", subtitle: "intro_progress_summary", bundle: .module)
-            code = nil
-            example = .init("intro_progress_example", isMultiline: true, bundle: .module)
-        default:
-            header = .init(title: "intro_explore", subtitle: "intro_explore_summary", bundle: .module)
-            code = nil
-            example = .init("intro_explore_example", isMultiline: true, bundle: .module)
-        }
-    }
+    public init() {}
 }

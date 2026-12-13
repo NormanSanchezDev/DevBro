@@ -67,7 +67,7 @@ public struct DBCodeVisualizer: View {
                     .lineSpacing(DBSpacing.space4)
                     .textSelection(.enabled)
                     .padding(DBSpacing.space16)
-                    .padding(.trailing, DBSpacing.space48)
+                    .padding(.trailing, DBSpacing.space64)
                     .frame(
                         maxWidth: .infinity,
                         alignment: .leading
@@ -77,12 +77,15 @@ public struct DBCodeVisualizer: View {
             ShareLink(item: cleanedCode) {
                 Image(systemName: "clipboard")
                     .resizable()
-                    .frame(width: 16, height: 24)
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(dbTheme.colors.accent)
+                    .scaledToFit()
+                    .frame(width: DBSize.size20, height: DBSize.size20)
+                    .foregroundStyle(dbTheme.colors.accent)
+                    .frame(width: DBSize.minimumTouchTarget, height: DBSize.minimumTouchTarget)
+                    .contentShape(Circle())
             }
-            .frame(width: 60, height: 60)
-            .buttonStyle(.glass)
+            .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: .circle)
+            .dbSpotlightTarget(DBCodeVisualizerPart.copyButton)
             .accessibilityLabel(Text("code_share", bundle: .module))
             .padding(DBSpacing.space10)
         }

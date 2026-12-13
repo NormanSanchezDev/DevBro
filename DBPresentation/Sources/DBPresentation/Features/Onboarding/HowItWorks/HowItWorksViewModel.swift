@@ -12,6 +12,7 @@ import Observation
 public final class HowItWorksViewModel {
 
     public private(set) var uiState: HowItWorksUI = .init()
+    private(set) var tour: HowItWorksTour = .introduction
     let router: AppRouter
     private let session: AppSessionViewModel
 
@@ -24,17 +25,35 @@ public final class HowItWorksViewModel {
     var busy: Bool { session.saving }
     var feedback: FlowMessage? { session.error }
 
-    // MARK: - Actions
-    public func previous() {
-        guard !uiState.isFirstStep else { return }
-        uiState = .init(step: uiState.step - 1)
+    var showsIntroduction: Bool { tour == .introduction }
+
+    var step: HowItWorksStep? {
+        guard case .showing(let step) = tour else { return nil }
+        return step
     }
 
-    public func next() async {
-        if uiState.isLastStep {
-            await session.advance(from: .howItWorks, to: .registration)
-        } else {
-            uiState = .init(step: uiState.step + 1)
-        }
+    var canContinue: Bool {
+        !busy && (tour == .finished || step == .explore)
+    }
+
+    // MARK: - Actions
+    public func dismissIntroduction() {
+        guard tour == .introduction, let first = HowItWorksStep.allCases.first else { return }
+        tour = .showing(first)
+    }
+
+    public func showNextTip() {
+        guard let step else { return }
+        tour = step.next.map(HowItWorksTour.showing) ?? .finished
+    }
+
+    public func selectAnswer(at index: Int) {
+        guard uiState.answers.indices.contains(index) else { return }
+        uiState.selectedAnswer = index
+    }
+
+    public func finish() async {
+        guard tour == .finished else { return }
+        await session.advance(from: .howItWorks, to: .registration)
     }
 }

@@ -57,6 +57,7 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 - ``DBQuestionCard``
 - ``DBQuestionCardModel``
 - ``DBQuestionCardPart``
+- ``DBCodeVisualizerPart``
 
 ### Presenting results
 

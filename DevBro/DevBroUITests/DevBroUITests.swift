@@ -56,6 +56,7 @@ final class DevBroUITests: XCTestCase {
         ).firstMatch
         beginner.tap()
         XCTAssertTrue(app.staticTexts["Aprende al practicar"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["popup_confirm"].exists)
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(question.waitForExistence(timeout: 5))
         XCTAssertFalse(beginner.isSelected)
@@ -210,13 +211,22 @@ final class DevBroUITests: XCTestCase {
         if !beginner.isHittable { app.swipeUp() }
         beginner.tap()
 
-        for title in ["Aprende al practicar", "Retoma tu aprendizaje", "Explora con Apple Intelligence"] {
+        let gotIt = app.buttons["popup_confirm"]
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Aprende al practicar"].exists)
+        keepScreenshot(of: app, named: "Popup para principiantes")
+        gotIt.tap()
+        let tipButton = app.buttons["spotlight_continue"]
+        let titles = ["La pregunta", "La descripción", "El ejemplo", "Copiar el código", "Practica", "Retoma tu aprendizaje", "Explora con Apple Intelligence"]
+        for (index, title) in titles.enumerated() {
             XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
-            let next = app.buttons["Continuar"]
-            XCTAssertTrue(next.exists)
-            if !next.isHittable { app.swipeUp() }
-            next.tap()
+            XCTAssertTrue(tipButton.isHittable)
+            keepScreenshot(of: app, named: "Principiante paso \(index + 1)")
+            tipButton.tap()
         }
+        XCTAssertTrue(tipButton.waitForNonExistence(timeout: 5))
+        keepScreenshot(of: app, named: "Principiante terminado")
+        app.buttons["Continuar"].tap()
 
         let ready = app.staticTexts["Casi todo listo"]
         XCTAssertTrue(ready.waitForExistence(timeout: 5))
@@ -229,6 +239,14 @@ final class DevBroUITests: XCTestCase {
         app.buttons["Crear cuenta"].tap()
         XCTAssertTrue(app.staticTexts["Revisa tu correo y contraseña."].waitForExistence(timeout: 5))
         try app.performAccessibilityAudit(for: [.sufficientElementDescription, .trait, .hitRegion])
+    }
+
+    @MainActor
+    private func keepScreenshot(of app: XCUIApplication, named name: String) {
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = name
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 
     @MainActor
