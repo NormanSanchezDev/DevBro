@@ -175,6 +175,11 @@ struct FoundationModelsExecution: IntelligenceModelExecution {
         ).content
     }
 
+    func teach(_ brief: LessonBrief) async throws -> TeacherLesson {
+        let session = LanguageModelSession(profile: TeacherProfile())
+        return try await session.respond(to: brief.prompt, generating: TeacherLesson.self).content
+    }
+
     private static func logToolEvent(_ event: ToolEvent) {
         let logger = Logger(subsystem: "DevBro.DBCore", category: "Intelligence")
         switch event {

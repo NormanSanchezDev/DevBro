@@ -300,6 +300,16 @@ private actor ModelStub: IntelligenceModelExecution {
         "\(language): \(summary)"
     }
 
+    func teach(_ brief: LessonBrief) async throws -> TeacherLesson {
+        TeacherLesson(
+            explanation: [brief.prompt],
+            analogy: "Analogy",
+            example: "Example",
+            scene: [.init(symbol: .box, caption: "Box")],
+            mission: "Mission"
+        )
+    }
+
     private(set) var conversationContexts: [ConversationContext] = []
 
     func converse(
@@ -382,6 +392,20 @@ private struct TestGate: Sendable {
     ))
     await #expect(throws: IntelligenceError.modelUnavailable(.deviceNotEligible)) {
         try await unavailable.explainAssessment("Level: junior", language: "Spanish")
+    }
+}
+
+@Test func teachingReusesCoreAvailabilityAndExecution() async throws {
+    let brief = LessonBrief(
+        title: "Algorithms", topic: "Steps", objectives: [], facts: [], learner: "new", language: "English"
+    )
+    let core = BroIntelligenceCore(orchestrator: .init(model: ModelStub(), catalog: .standard))
+    #expect(try await core.teach(brief).explanation == [brief.prompt])
+    let unavailable = BroIntelligenceCore(orchestrator: .init(
+        model: ModelStub(unavailability: .modelUnavailable(.deviceNotEligible)), catalog: .standard
+    ))
+    await #expect(throws: IntelligenceError.modelUnavailable(.deviceNotEligible)) {
+        try await unavailable.teach(brief)
     }
 }
 

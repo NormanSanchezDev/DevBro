@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ai-1", "difficulty": "easy",
+    "es": {"title": "¿Qué es la inteligencia artificial?", "topic": "IA", "objectives": ["Reconocer usos de la IA"], "ideas": ["La inteligencia artificial son programas que hacen tareas que parecen necesitar pensar.", "Puede reconocer fotos, entender voz o recomendar canciones.", "No siente ni entiende como una persona."]},
+    "en": {"title": "What is artificial intelligence?", "topic": "AI", "objectives": ["Recognize uses of AI"], "ideas": ["Artificial intelligence is programs that do tasks that seem to need thinking.", "It can recognize photos, understand voice or suggest songs.", "It does not feel or understand like a person."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "ai", "es": "Usa IA", "en": "Uses AI"},
+      {"id": "no", "es": "No usa IA", "en": "Does not use AI"}
+    ], "items": [
+      {"id": "a", "category": "ai", "es": "Un teléfono que reconoce tu cara", "en": "A phone that recognizes your face"},
+      {"id": "b", "category": "ai", "es": "Un asistente que entiende tu voz", "en": "An assistant that understands your voice"},
+      {"id": "c", "category": "ai", "es": "Una app que reconoce plantas en fotos", "en": "An app that recognizes plants in photos"},
+      {"id": "d", "category": "no", "es": "Un martillo", "en": "A hammer"},
+      {"id": "e", "category": "no", "es": "Un interruptor de luz", "en": "A light switch"},
+      {"id": "f", "category": "no", "es": "Un reloj de arena", "en": "An hourglass"}
+    ]}
+  },
+  {
+    "id": "ai-2", "difficulty": "easy",
+    "es": {"title": "Aprender con ejemplos", "topic": "Aprendizaje automático", "objectives": ["Ordenar cómo aprende un modelo"], "ideas": ["En el aprendizaje automático la computadora aprende de muchos ejemplos.", "Los ejemplos con su respuesta la ayudan a encontrar patrones.", "Después usa esos patrones con cosas nuevas."]},
+    "en": {"title": "Learning from examples", "topic": "Machine learning", "objectives": ["Order how a model learns"], "ideas": ["In machine learning the computer learns from many examples.", "Examples with their answer help it find patterns.", "Then it uses those patterns with new things."]},
+    "exercise": {"kind": "order", "sample": 4, "steps": [
+      {"id": "a", "es": "Juntar muchas fotos de gatos y perros", "en": "Gather many photos of cats and dogs"},
+      {"id": "b", "es": "Poner a cada foto su nombre", "en": "Give each photo its name"},
+      {"id": "c", "es": "El modelo busca patrones", "en": "The model looks for patterns"},
+      {"id": "d", "es": "Mostrarle una foto nueva", "en": "Show it a new photo"},
+      {"id": "e", "es": "El modelo dice si es gato o perro", "en": "The model says cat or dog"}
+    ]}
+  },
+  {
+    "id": "ai-3", "difficulty": "medium",
+    "es": {"title": "Clasificar", "topic": "Clasificación", "objectives": ["Agrupar ejemplos como lo haría un modelo"], "ideas": ["Clasificar es poner cada cosa en un grupo.", "El modelo mira características como forma, color o tamaño.", "Cada grupo tiene un nombre llamado etiqueta."]},
+    "en": {"title": "Classifying", "topic": "Classification", "objectives": ["Group examples like a model would"], "ideas": ["Classifying is putting each thing in a group.", "The model looks at features such as shape, color or size.", "Each group has a name called a label."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "animal", "es": "Animal", "en": "Animal"},
+      {"id": "fruit", "es": "Fruta", "en": "Fruit"}
+    ], "items": [
+      {"id": "a", "category": "animal", "es": "Tiene orejas y ladra", "en": "Has ears and barks"},
+      {"id": "b", "category": "animal", "es": "Tiene plumas y vuela", "en": "Has feathers and flies"},
+      {"id": "c", "category": "animal", "es": "Tiene aletas y nada", "en": "Has fins and swims"},
+      {"id": "d", "category": "fruit", "es": "Amarilla y se pela", "en": "Yellow and you peel it"},
+      {"id": "e", "category": "fruit", "es": "Redonda, roja y con semillas", "en": "Round, red and with seeds"},
+      {"id": "f", "category": "fruit", "es": "Pequeña, morada y en racimo", "en": "Small, purple and in a bunch"}
+    ]}
+  },
+  {
+    "id": "ai-4", "difficulty": "medium",
+    "es": {"title": "Entrenar y probar", "topic": "Evaluación", "objectives": ["Entender por qué se prueba con ejemplos nuevos"], "ideas": ["Entrenar es mostrar ejemplos para que el modelo aprenda.", "Probar es usar ejemplos que no ha visto.", "Así sabemos si aprendió o solo memorizó."]},
+    "en": {"title": "Training and testing", "topic": "Evaluation", "objectives": ["Understand why testing uses new examples"], "ideas": ["Training is showing examples so the model learns.", "Testing is using examples it has not seen.", "That way we know if it learned or just memorized."]},
+    "exercise": {"kind": "choice", "sample": 2, "questions": [
+      {"id": "a", "correct": 1, "es": {"prompt": "¿Con qué fotos conviene probar al modelo?", "options": ["Las mismas del entrenamiento", "Fotos que nunca vio", "Ninguna"]}, "en": {"prompt": "Which photos should test the model?", "options": ["The same as in training", "Photos it never saw", "None"]}},
+      {"id": "b", "correct": 0, "es": {"prompt": "Acierta las fotos que ya vio y falla las nuevas. ¿Qué hizo?", "options": ["Memorizó", "Aprendió muy bien", "Se apagó"]}, "en": {"prompt": "It gets the seen photos right and the new ones wrong. What did it do?", "options": ["It memorized", "It learned very well", "It turned off"]}},
+      {"id": "c", "correct": 2, "es": {"prompt": "¿Qué ayuda a que un modelo aprenda mejor?", "options": ["Un solo ejemplo", "Ejemplos con nombres equivocados", "Muchos ejemplos variados y correctos"]}, "en": {"prompt": "What helps a model learn better?", "options": ["A single example", "Examples with wrong names", "Many varied and correct examples"]}}
+    ]}
+  },
+  {
+    "id": "ai-5", "difficulty": "hard",
+    "es": {"title": "Errores y sesgos", "topic": "IA responsable", "objectives": ["Saber que la IA se puede equivocar"], "ideas": ["La IA puede equivocarse aunque suene segura.", "Si los ejemplos son injustos o incompletos, el modelo aprende eso.", "Las personas deben revisar las decisiones importantes."]},
+    "en": {"title": "Mistakes and bias", "topic": "Responsible AI", "objectives": ["Know that AI can be wrong"], "ideas": ["AI can be wrong even when it sounds sure.", "If the examples are unfair or incomplete, the model learns that.", "People must check important decisions."]},
+    "exercise": {"kind": "choice", "sample": 2, "questions": [
+      {"id": "a", "correct": 2, "es": {"prompt": "Un modelo solo vio perros blancos. ¿Qué puede pasar con un perro negro?", "options": ["Lo reconoce siempre", "Se vuelve blanco", "Puede no reconocerlo"]}, "en": {"prompt": "A model only saw white dogs. What may happen with a black dog?", "options": ["It always recognizes it", "The dog turns white", "It may not recognize it"]}},
+      {"id": "b", "correct": 0, "es": {"prompt": "La IA te da una respuesta importante. ¿Qué haces?", "options": ["Revisarla con una persona", "Creerla siempre", "Borrar la app"]}, "en": {"prompt": "AI gives you an important answer. What do you do?", "options": ["Check it with a person", "Always believe it", "Delete the app"]}},
+      {"id": "c", "correct": 1, "es": {"prompt": "¿Cómo se ayuda a que un modelo sea más justo?", "options": ["Con menos ejemplos", "Con ejemplos variados de todo tipo", "Con ejemplos iguales"]}, "en": {"prompt": "How do you help a model be fairer?", "options": ["With fewer examples", "With varied examples of all kinds", "With identical examples"]}}
+    ]}
+  }
+]

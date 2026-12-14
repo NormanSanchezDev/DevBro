@@ -31,6 +31,13 @@ request can't run.
 - ``IntelligenceRequest``
 - ``IntelligenceError``
 
+### Teaching a lesson
+
+- ``LessonBrief``
+- ``TeacherLesson``
+- ``TeacherSceneElement``
+- ``TeacherSymbol``
+
 ### Keeping a conversation
 
 - ``ConversationContext``

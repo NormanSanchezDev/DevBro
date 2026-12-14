@@ -1,0 +1,170 @@
+{
+  "es": {
+    "definition": [
+      "Un algoritmo es una secuencia finita y ordenada de instrucciones que resuelve un problema o cumple una tarea.",
+      "Finita: en algún momento termina. Ordenada: cambiar el orden puede cambiar o romper el resultado."
+    ],
+    "analogy": "Se parece a una receta, con una diferencia: una computadora no adivina lo que quisiste decir, hace exactamente lo escrito.",
+    "concepts": [
+      {"term": "Entrada", "text": "Los datos que el algoritmo recibe. Por ejemplo, dos calificaciones."},
+      {"term": "Pasos", "text": "Instrucciones precisas que se ejecutan una tras otra, de arriba hacia abajo."},
+      {"term": "Salida", "text": "El resultado que entrega al terminar."}
+    ],
+    "examples": [
+      {
+        "id": "average", "title": "Ejemplo real: un promedio",
+        "mission": "Calcula el promedio de dos calificaciones.",
+        "code": "let nota1 = 8;\nlet nota2 = 10;\nlet suma = nota1 + nota2;\nlet promedio = suma / 2;\nconsole.log(promedio);",
+        "explanation": [
+          "Las dos primeras líneas son la entrada.",
+          "Las dos siguientes son el proceso: primero se suma y después se divide, porque `promedio` necesita `suma`.",
+          "`console.log` muestra la salida: 9."
+        ],
+        "trace": [
+          {"line": 1, "values": "nota1 = 8", "note": "Primera entrada."},
+          {"line": 2, "values": "nota2 = 10", "note": "Segunda entrada."},
+          {"line": 3, "values": "suma = 18", "note": "Usa los dos valores ya guardados."},
+          {"line": 4, "values": "promedio = 9", "note": "Divide la suma entre 2."},
+          {"line": 5, "values": "Salida: 9", "note": "El algoritmo termina."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-average", "kind": "predict", "title": "Compruébalo",
+      "mission": "Ahora la segunda calificación es 6. ¿Qué muestra este código?",
+      "code": "let nota1 = 8;\nlet nota2 = 6;\nlet suma = nota1 + nota2;\nlet promedio = suma / 2;\nconsole.log(promedio);",
+      "instructions": "Toca una respuesta.",
+      "explanation": "8 + 6 es 14 y 14 entre 2 es 7. Los pasos no cambian, cambia la entrada.",
+      "correct": "seven",
+      "options": [
+        {"id": "seven", "text": "7", "feedback": ""},
+        {"id": "eight", "text": "8", "feedback": "Repite los pasos: primero suma 8 + 6 y después divide entre 2."},
+        {"id": "fourteen", "text": "14", "feedback": "14 es la suma. Falta el paso que divide entre 2."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "order-steps", "kind": "arrange", "title": "Ordena el algoritmo",
+        "mission": "Calcula cuánto pagar por dos entradas de cine más el cargo por servicio.",
+        "instructions": "Arrastra cada línea a su paso, o toca una línea y después el paso.",
+        "hint": "Una línea solo puede usar valores que ya se crearon antes.",
+        "explanation": "Cada paso usa el resultado del anterior: precio, total, total con cargo y por último se muestra.",
+        "template": "{one}\n{two}\n{three}\n{four}",
+        "slots": [
+          {"id": "one", "label": "Paso 1", "answerID": "price", "feedback": "El primer paso no puede depender de nada: es la entrada."},
+          {"id": "two", "label": "Paso 2", "answerID": "double", "feedback": "Antes de sumar el cargo necesitas el total de las dos entradas."},
+          {"id": "three", "label": "Paso 3", "answerID": "fee", "feedback": "El cargo se suma a `total`, así que `total` ya debe existir."},
+          {"id": "four", "label": "Paso 4", "answerID": "show", "feedback": "Se muestra el resultado cuando ya está calculado."}
+        ],
+        "blocks": [
+          {"id": "show", "text": "console.log(pago);"},
+          {"id": "double", "text": "let total = precio * 2;"},
+          {"id": "price", "text": "let precio = 40;"},
+          {"id": "fee", "text": "let pago = total + 5;"}
+        ]
+      },
+      {
+        "id": "find-order-bug", "kind": "fix", "title": "Encuentra el error",
+        "mission": "Este algoritmo debería mostrar el total, pero se detiene con un error.",
+        "instructions": "Elige la causa y toca «Comprobar».",
+        "hint": "Lee de arriba hacia abajo: ¿qué existe cuando se ejecuta la primera línea?",
+        "code": "let total = precio + envio;\nlet precio = 40;\nlet envio = 5;\nconsole.log(total);",
+        "explanation": "Las instrucciones se ejecutan en orden: `precio` y `envio` deben crearse antes de sumarlos.",
+        "correct": "before",
+        "options": [
+          {"id": "print", "text": "console.log no puede mostrar números", "feedback": "`console.log` sí muestra números. El problema aparece antes de llegar a esa línea."},
+          {"id": "before", "text": "Usa precio y envio antes de crearlos", "feedback": ""},
+          {"id": "sum", "text": "Falta sumar dos veces", "feedback": "Una sola suma basta. Revisa el orden de las líneas."}
+        ]
+      }
+    ],
+    "summary": [
+      "Un algoritmo recibe una entrada, ejecuta pasos ordenados y produce una salida.",
+      "El orden importa porque cada paso puede depender de los anteriores."
+    ]
+  },
+  "en": {
+    "definition": [
+      "An algorithm is a finite, ordered sequence of instructions that solves a problem or gets a task done.",
+      "Finite: it ends at some point. Ordered: changing the order can change or break the result."
+    ],
+    "analogy": "It is like a recipe, with one difference: a computer does not guess what you meant, it does exactly what is written.",
+    "concepts": [
+      {"term": "Input", "text": "The data the algorithm receives. For example, two grades."},
+      {"term": "Steps", "text": "Precise instructions that run one after another, from top to bottom."},
+      {"term": "Output", "text": "The result it gives when it finishes."}
+    ],
+    "examples": [
+      {
+        "id": "average", "title": "Real example: an average",
+        "mission": "Work out the average of two grades.",
+        "code": "let grade1 = 8;\nlet grade2 = 10;\nlet sum = grade1 + grade2;\nlet average = sum / 2;\nconsole.log(average);",
+        "explanation": [
+          "The first two lines are the input.",
+          "The next two are the process: first add, then divide, because `average` needs `sum`.",
+          "`console.log` shows the output: 9."
+        ],
+        "trace": [
+          {"line": 1, "values": "grade1 = 8", "note": "First input."},
+          {"line": 2, "values": "grade2 = 10", "note": "Second input."},
+          {"line": 3, "values": "sum = 18", "note": "Uses the two values already kept."},
+          {"line": 4, "values": "average = 9", "note": "Divides the sum by 2."},
+          {"line": 5, "values": "Output: 9", "note": "The algorithm ends."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-average", "kind": "predict", "title": "Check it",
+      "mission": "Now the second grade is 6. What does this code show?",
+      "code": "let grade1 = 8;\nlet grade2 = 6;\nlet sum = grade1 + grade2;\nlet average = sum / 2;\nconsole.log(average);",
+      "instructions": "Tap an answer.",
+      "explanation": "8 + 6 is 14 and 14 divided by 2 is 7. The steps stay, the input changes.",
+      "correct": "seven",
+      "options": [
+        {"id": "seven", "text": "7", "feedback": ""},
+        {"id": "eight", "text": "8", "feedback": "Run the steps again: first add 8 + 6, then divide by 2."},
+        {"id": "fourteen", "text": "14", "feedback": "14 is the sum. The step that divides by 2 is missing."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "order-steps", "kind": "arrange", "title": "Order the algorithm",
+        "mission": "Work out what to pay for two cinema tickets plus the service fee.",
+        "instructions": "Drag each line to its step, or tap a line and then the step.",
+        "hint": "A line can only use values that were created before it.",
+        "explanation": "Each step uses the result of the one before: price, total, total with fee and finally it is shown.",
+        "template": "{one}\n{two}\n{three}\n{four}",
+        "slots": [
+          {"id": "one", "label": "Step 1", "answerID": "price", "feedback": "The first step cannot depend on anything: it is the input."},
+          {"id": "two", "label": "Step 2", "answerID": "double", "feedback": "Before adding the fee you need the total of both tickets."},
+          {"id": "three", "label": "Step 3", "answerID": "fee", "feedback": "The fee is added to `total`, so `total` must already exist."},
+          {"id": "four", "label": "Step 4", "answerID": "show", "feedback": "The result is shown once it has been worked out."}
+        ],
+        "blocks": [
+          {"id": "show", "text": "console.log(payment);"},
+          {"id": "double", "text": "let total = price * 2;"},
+          {"id": "price", "text": "let price = 40;"},
+          {"id": "fee", "text": "let payment = total + 5;"}
+        ]
+      },
+      {
+        "id": "find-order-bug", "kind": "fix", "title": "Find the bug",
+        "mission": "This algorithm should show the total, but it stops with an error.",
+        "instructions": "Choose the cause and tap “Check”.",
+        "hint": "Read from top to bottom: what exists when the first line runs?",
+        "code": "let total = price + shipping;\nlet price = 40;\nlet shipping = 5;\nconsole.log(total);",
+        "explanation": "Instructions run in order: `price` and `shipping` must be created before adding them.",
+        "correct": "before",
+        "options": [
+          {"id": "print", "text": "console.log cannot show numbers", "feedback": "`console.log` does show numbers. The problem happens before that line."},
+          {"id": "before", "text": "It uses price and shipping before creating them", "feedback": ""},
+          {"id": "sum", "text": "It needs to add twice", "feedback": "One addition is enough. Check the order of the lines."}
+        ]
+      }
+    ],
+    "summary": [
+      "An algorithm receives an input, runs ordered steps and produces an output.",
+      "Order matters because a step can depend on the ones before it."
+    ]
+  }
+}

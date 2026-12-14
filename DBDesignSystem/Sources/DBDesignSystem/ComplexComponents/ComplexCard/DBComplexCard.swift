@@ -83,7 +83,12 @@ public struct DBComplexCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DBSpacing.space20)
-        .dbBackgroundStyle(model.backgroundStyle)
+        .background {
+            if let artwork = model.artwork {
+                DBArtworkBackground(artwork: artwork)
+            }
+        }
+        .dbBackgroundStyle(model.artwork == nil ? model.backgroundStyle : .surface)
         .clipShape(shape)
         .overlay {
             shape
@@ -188,7 +193,7 @@ public struct DBComplexCard: View {
 
     // MARK: - Colors
 
-    private var isFilled: Bool { model.backgroundStyle != .surface }
+    private var isFilled: Bool { model.artwork != nil || model.backgroundStyle != .surface }
     private var titleColor: Color { isFilled ? theme.colors.onPrimary : theme.colors.primaryText }
     private var accentColor: Color { isFilled ? theme.colors.onPrimary : theme.colors.accent }
     private var detailColor: Color { isFilled ? theme.colors.onPrimary.opacity(0.85) : theme.colors.secondaryText }

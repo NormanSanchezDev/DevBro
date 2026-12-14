@@ -1,0 +1,73 @@
+[
+  {
+    "id": "engineering-1", "difficulty": "easy",
+    "es": {"title": "¿Dónde viven los datos?", "topic": "Almacenamiento", "objectives": ["Distinguir lugares que guardan datos"], "ideas": ["Los datos se guardan en archivos o en bases de datos.", "Guardar en orden ayuda a encontrarlos rápido.", "Una copia de seguridad protege si algo se pierde."]},
+    "en": {"title": "Where does data live?", "topic": "Storage", "objectives": ["Tell which places keep data"], "ideas": ["Data is kept in files or in databases.", "Keeping it in order helps to find it quickly.", "A backup copy protects you if something is lost."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "keeps", "es": "Guarda datos", "en": "Keeps data"},
+      {"id": "not", "es": "No guarda datos", "en": "Does not keep data"}
+    ], "items": [
+      {"id": "a", "category": "keeps", "es": "Una base de datos", "en": "A database"},
+      {"id": "b", "category": "keeps", "es": "Un archivo con tus notas", "en": "A file with your notes"},
+      {"id": "c", "category": "keeps", "es": "La memoria del teléfono", "en": "The phone storage"},
+      {"id": "d", "category": "not", "es": "Una almohada", "en": "A pillow"},
+      {"id": "e", "category": "not", "es": "Un vaso de agua", "en": "A glass of water"},
+      {"id": "f", "category": "not", "es": "Una pelota", "en": "A ball"}
+    ]}
+  },
+  {
+    "id": "engineering-2", "difficulty": "easy",
+    "es": {"title": "Tuberías de datos", "topic": "Pipelines", "objectives": ["Ordenar el viaje de un dato"], "ideas": ["Una tubería de datos mueve información de un lugar a otro.", "Los datos pasan por varios pasos en orden.", "Funciona sola una y otra vez."]},
+    "en": {"title": "Data pipelines", "topic": "Pipelines", "objectives": ["Order the journey of a piece of data"], "ideas": ["A data pipeline moves information from one place to another.", "Data goes through several steps in order.", "It runs by itself again and again."]},
+    "exercise": {"kind": "order", "sample": 4, "steps": [
+      {"id": "a", "es": "Un sensor mide la temperatura", "en": "A sensor measures the temperature"},
+      {"id": "b", "es": "El dato entra en la tubería", "en": "The reading enters the pipeline"},
+      {"id": "c", "es": "Se revisa que tenga sentido", "en": "It is checked to make sense"},
+      {"id": "d", "es": "Se guarda en la base de datos", "en": "It is saved in the database"},
+      {"id": "e", "es": "Alguien lo ve en una gráfica", "en": "Someone sees it in a chart"}
+    ]}
+  },
+  {
+    "id": "engineering-3", "difficulty": "medium",
+    "es": {"title": "ETL: sacar, cambiar, guardar", "topic": "ETL", "objectives": ["Reconocer extraer, transformar y cargar"], "ideas": ["Extraer es sacar los datos de donde están.", "Transformar es limpiarlos o cambiar su forma.", "Cargar es guardarlos en su destino."]},
+    "en": {"title": "ETL: take, change, save", "topic": "ETL", "objectives": ["Recognize extract, transform and load"], "ideas": ["Extract is taking the data from where it is.", "Transform is cleaning it or changing its shape.", "Load is saving it where it goes."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "extract", "es": "Extraer", "en": "Extract"},
+      {"id": "transform", "es": "Transformar", "en": "Transform"},
+      {"id": "load", "es": "Cargar", "en": "Load"}
+    ], "items": [
+      {"id": "a", "category": "extract", "es": "Leer la lista de la tienda", "en": "Read the shop list"},
+      {"id": "b", "category": "extract", "es": "Recoger las respuestas de un formulario", "en": "Collect the answers of a form"},
+      {"id": "c", "category": "transform", "es": "Quitar nombres repetidos", "en": "Remove repeated names"},
+      {"id": "d", "category": "transform", "es": "Pasar todo a centímetros", "en": "Turn everything into centimeters"},
+      {"id": "e", "category": "load", "es": "Guardar la tabla final", "en": "Save the final table"},
+      {"id": "f", "category": "load", "es": "Escribir en la base de datos", "en": "Write into the database"}
+    ]}
+  },
+  {
+    "id": "engineering-4", "difficulty": "medium",
+    "es": {"title": "Calidad de datos", "topic": "Calidad", "objectives": ["Elegir qué revisar en los datos"], "ideas": ["Un buen dato está completo, es correcto y no está repetido.", "Las revisiones automáticas avisan cuando algo falla.", "Es mejor detectar el error antes de usar el dato."]},
+    "en": {"title": "Data quality", "topic": "Quality", "objectives": ["Choose what to check in data"], "ideas": ["Good data is complete, correct and not repeated.", "Automatic checks warn when something fails.", "It is better to catch the mistake before using the data."]},
+    "exercise": {"kind": "choice", "sample": 2, "questions": [
+      {"id": "a", "correct": 0, "es": {"prompt": "Ana aparece dos veces en la lista de la clase. ¿Qué problema hay?", "options": ["Está repetida", "Está incompleta", "Todo está bien"]}, "en": {"prompt": "Ana shows up twice in the class list. What is the problem?", "options": ["She is repeated", "It is incomplete", "All is fine"]}},
+      {"id": "b", "correct": 1, "es": {"prompt": "Un niño no tiene nombre en la lista. ¿Qué problema hay?", "options": ["Está repetido", "Está incompleto", "Todo está bien"]}, "en": {"prompt": "A child has no name on the list. What is the problem?", "options": ["It is repeated", "It is incomplete", "All is fine"]}},
+      {"id": "c", "correct": 2, "es": {"prompt": "¿Cuándo conviene revisar los datos?", "options": ["Nunca", "Después de usarlos mucho", "Antes de usarlos"]}, "en": {"prompt": "When should data be checked?", "options": ["Never", "After using it a lot", "Before using it"]}}
+    ]}
+  },
+  {
+    "id": "engineering-5", "difficulty": "hard",
+    "es": {"title": "Por lotes o en tiempo real", "topic": "Procesamiento", "objectives": ["Distinguir procesar juntos o al instante"], "ideas": ["Por lotes se juntan muchos datos y se procesan a una hora fija.", "En tiempo real cada dato se procesa apenas llega.", "Se elige según qué tan urgente es la respuesta."]},
+    "en": {"title": "In batches or in real time", "topic": "Processing", "objectives": ["Tell processing together from processing instantly"], "ideas": ["In batches, lots of data is gathered and processed at a set time.", "In real time, each piece is processed as soon as it arrives.", "You choose by how urgent the answer is."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "batch", "es": "Puede esperar (lotes)", "en": "Can wait (batch)"},
+      {"id": "live", "es": "Al instante (tiempo real)", "en": "Right away (real time)"}
+    ], "items": [
+      {"id": "a", "category": "batch", "es": "Contar las ventas al final del día", "en": "Count the sales at the end of the day"},
+      {"id": "b", "category": "batch", "es": "Hacer el boletín de cada mes", "en": "Write the monthly report card"},
+      {"id": "c", "category": "batch", "es": "Copia de seguridad por la noche", "en": "Back up at night"},
+      {"id": "d", "category": "live", "es": "Avisar que hay humo en la casa", "en": "Warn that there is smoke at home"},
+      {"id": "e", "category": "live", "es": "Mostrar dónde va el autobús ahora", "en": "Show where the bus is now"},
+      {"id": "f", "category": "live", "es": "Sumar puntos mientras juegas", "en": "Add points while you play"}
+    ]}
+  }
+]

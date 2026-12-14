@@ -1,0 +1,69 @@
+[
+  {
+    "id": "mobile-1", "difficulty": "easy",
+    "es": {"title": "¿Qué es una app?", "topic": "Apps", "objectives": ["Reconocer qué es una app"], "ideas": ["Una app es un programa que se usa en un teléfono o una tableta.", "La persona toca la pantalla y la app responde.", "Cada app sirve para algo, como tomar fotos o jugar."]},
+    "en": {"title": "What is an app?", "topic": "Apps", "objectives": ["Recognize what an app is"], "ideas": ["An app is a program used on a phone or a tablet.", "The person touches the screen and the app answers.", "Each app is for something, like taking photos or playing."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "app", "es": "Es una app", "en": "It is an app"},
+      {"id": "thing", "es": "Es un objeto", "en": "It is an object"}
+    ], "items": [
+      {"id": "a", "category": "app", "es": "Calculadora del teléfono", "en": "Phone calculator"},
+      {"id": "b", "category": "app", "es": "Juego en la tableta", "en": "Game on the tablet"},
+      {"id": "c", "category": "app", "es": "Mapa del teléfono", "en": "Phone map"},
+      {"id": "d", "category": "thing", "es": "Una cuchara", "en": "A spoon"},
+      {"id": "e", "category": "thing", "es": "Una pelota", "en": "A ball"},
+      {"id": "f", "category": "thing", "es": "Un zapato", "en": "A shoe"}
+    ]}
+  },
+  {
+    "id": "mobile-2", "difficulty": "easy",
+    "es": {"title": "Las piezas de una pantalla", "topic": "Componentes", "objectives": ["Distinguir textos, imágenes y botones"], "ideas": ["Una pantalla se arma con piezas llamadas componentes.", "Un botón se toca para hacer algo.", "Un texto se lee y una imagen se mira."]},
+    "en": {"title": "The pieces of a screen", "topic": "Components", "objectives": ["Tell texts, images and buttons apart"], "ideas": ["A screen is built with pieces called components.", "A button is touched to do something.", "A text is read and an image is looked at."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "button", "es": "Botón", "en": "Button"},
+      {"id": "text", "es": "Texto", "en": "Text"},
+      {"id": "image", "es": "Imagen", "en": "Image"}
+    ], "items": [
+      {"id": "a", "category": "button", "es": "\"Jugar\" que se puede tocar", "en": "\"Play\" that can be touched"},
+      {"id": "b", "category": "button", "es": "\"Enviar\" que se puede tocar", "en": "\"Send\" that can be touched"},
+      {"id": "c", "category": "text", "es": "El título de un cuento", "en": "The title of a story"},
+      {"id": "d", "category": "text", "es": "Las instrucciones escritas", "en": "The written instructions"},
+      {"id": "e", "category": "image", "es": "La foto de un gato", "en": "The photo of a cat"},
+      {"id": "f", "category": "image", "es": "El dibujo de un sol", "en": "The drawing of a sun"}
+    ]}
+  },
+  {
+    "id": "mobile-3", "difficulty": "medium",
+    "es": {"title": "Ir de una pantalla a otra", "topic": "Navegación", "objectives": ["Seguir el camino entre pantallas"], "ideas": ["Navegar es pasar de una pantalla a otra.", "Al tocar algo se abre una pantalla nueva.", "El botón de volver regresa a la pantalla anterior."]},
+    "en": {"title": "Going from screen to screen", "topic": "Navigation", "objectives": ["Follow the way between screens"], "ideas": ["Navigating is going from one screen to another.", "Touching something opens a new screen.", "The back button returns to the previous screen."]},
+    "exercise": {"kind": "order", "sample": 4, "steps": [
+      {"id": "a", "es": "Abrir la app de cuentos", "en": "Open the story app"},
+      {"id": "b", "es": "Ver la lista de cuentos", "en": "See the list of stories"},
+      {"id": "c", "es": "Tocar el cuento del dragón", "en": "Touch the dragon story"},
+      {"id": "d", "es": "Leer el cuento del dragón", "en": "Read the dragon story"},
+      {"id": "e", "es": "Tocar volver para ver la lista", "en": "Touch back to see the list"}
+    ]}
+  },
+  {
+    "id": "mobile-4", "difficulty": "medium",
+    "es": {"title": "Estado: lo que la app recuerda", "topic": "Estado", "objectives": ["Entender que la pantalla cambia cuando cambia el dato"], "ideas": ["El estado es lo que la app recuerda en este momento.", "Cuando el estado cambia, la pantalla se actualiza.", "Un contador que sube es un ejemplo de estado."]},
+    "en": {"title": "State: what the app remembers", "topic": "State", "objectives": ["Understand that the screen changes when the data changes"], "ideas": ["State is what the app remembers right now.", "When the state changes, the screen updates.", "A counter that goes up is an example of state."]},
+    "exercise": {"kind": "choice", "sample": 2, "questions": [
+      {"id": "a", "correct": 1, "es": {"prompt": "El contador dice 2. Tocas sumar una vez. ¿Qué dice ahora?", "options": ["2", "3", "1"]}, "en": {"prompt": "The counter says 2. You touch add once. What does it say now?", "options": ["2", "3", "1"]}},
+      {"id": "b", "correct": 0, "es": {"prompt": "Un corazón está vacío. Tocas me gusta. ¿Cómo se ve?", "options": ["Lleno", "Vacío", "Desaparece"]}, "en": {"prompt": "A heart is empty. You touch like. How does it look?", "options": ["Filled", "Empty", "It disappears"]}},
+      {"id": "c", "correct": 2, "es": {"prompt": "La luz de la app está apagada y tocas el interruptor. ¿Cómo queda?", "options": ["Apagada", "Rota", "Encendida"]}, "en": {"prompt": "The app light is off and you touch the switch. How is it now?", "options": ["Off", "Broken", "On"]}}
+    ]}
+  },
+  {
+    "id": "mobile-5", "difficulty": "hard",
+    "es": {"title": "Traer datos de internet", "topic": "Datos remotos", "objectives": ["Ordenar cómo una app pide información"], "ideas": ["Muchas apps piden información a otra computadora por internet.", "Mientras llega la respuesta, la app muestra que está cargando.", "Cuando llega, la app la muestra en la pantalla."]},
+    "en": {"title": "Getting data from the internet", "topic": "Remote data", "objectives": ["Order how an app asks for information"], "ideas": ["Many apps ask another computer for information over the internet.", "While the answer is on its way, the app shows it is loading.", "When it arrives, the app shows it on the screen."]},
+    "exercise": {"kind": "order", "sample": 4, "steps": [
+      {"id": "a", "es": "Tocas \"ver el clima\"", "en": "You touch \"see the weather\""},
+      {"id": "b", "es": "La app envía la pregunta", "en": "The app sends the question"},
+      {"id": "c", "es": "La app muestra que está cargando", "en": "The app shows it is loading"},
+      {"id": "d", "es": "Llega la respuesta", "en": "The answer arrives"},
+      {"id": "e", "es": "Ves el sol en la pantalla", "en": "You see the sun on the screen"}
+    ]}
+  }
+]

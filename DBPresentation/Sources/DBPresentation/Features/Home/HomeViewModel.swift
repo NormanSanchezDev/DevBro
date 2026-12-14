@@ -38,9 +38,13 @@ final class HomeViewModel {
         level = try? await assessments.latest(for: user.id)?.result.estimatedLevel
     }
 
-    /// Selects the section that serves the card's topic.
+    /// Selects the section that serves the card's topic, or opens the school.
     func open(_ card: HomeCard) {
-        router.select(card.destination)
+        if let destination = card.destination {
+            router.select(destination)
+        } else {
+            router.openSchool()
+        }
     }
 
     func openChat() {

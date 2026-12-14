@@ -110,6 +110,14 @@ struct BroOrchestrator: Sendable {
         return explanation
     }
 
+    func teach(_ brief: LessonBrief) async throws -> TeacherLesson {
+        try Task.checkCancellation()
+        try model.checkAvailability()
+        let lesson = try await model.teach(brief)
+        try Task.checkCancellation()
+        return lesson
+    }
+
     private func resolve(_ analysis: RequestAnalysis) throws -> (IntelligenceRequest.Route, String) {
         switch analysis.disposition {
         case .needsInformation, .unsupported:

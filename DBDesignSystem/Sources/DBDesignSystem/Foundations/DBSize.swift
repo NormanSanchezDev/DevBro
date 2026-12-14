@@ -19,11 +19,13 @@ public enum DBSize {
     public static let size16: CGFloat = 16
     public static let size20: CGFloat = 20
     public static let size24: CGFloat = 24
+    public static let size30: CGFloat = 30
     public static let size38: CGFloat = 38
     public static let size40: CGFloat = 40
     /// The smallest comfortable size of an interactive element.
     public static let minimumTouchTarget: CGFloat = 44
     public static let size52: CGFloat = 52
+    public static let size60: CGFloat = 60
     public static let size68: CGFloat = 68
     public static let size105: CGFloat = 105
     public static let size113: CGFloat = 113

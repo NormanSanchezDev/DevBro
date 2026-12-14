@@ -25,6 +25,7 @@ func sessionFixture(progress: OnboardingProgress = .init(), authenticated: Bool 
         assessment: .init(bank: TestBank(), local: assessments, remote: remote, insight: TestInsight()),
         practice: AppDependencies.preview.practice,
         assistant: AppDependencies.preview.assistant,
+        school: AppDependencies.preview.school,
         providers: [.google],
         confirmationURL: URL(string: "devbro://auth/confirm")!,
         oauthURL: URL(string: "devbro://auth/oauth")!

@@ -18,9 +18,13 @@ enum HomeCard: CaseIterable, Identifiable {
 
     var id: Self { self }
 
-    /// The section that pressing the card opens.
-    var destination: MainTab {
-        self == .skills ? .quizzes : .bro
+    /// The section that pressing the card opens, or `nil` for the programming school.
+    var destination: MainTab? {
+        switch self {
+        case .learnProgramming: nil
+        case .skills: .quizzes
+        case .advancedConcepts, .realProblems, .stayUpdated: .bro
+        }
     }
 
     var model: DBComplexCardModel {

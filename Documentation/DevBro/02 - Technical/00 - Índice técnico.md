@@ -15,6 +15,7 @@ DevBro es una app iOS con seis paquetes Swift locales, MVVM en la presentación 
 9. [[09 - Evaluación de habilidades]]
 10. [[10 - Registro e inicio de sesión]]
 11. [[11 - Flujo principal, chat y memoria]]
+12. [[12 - Escuela de programación]]
 
 ## Reglas que no se negocian
 

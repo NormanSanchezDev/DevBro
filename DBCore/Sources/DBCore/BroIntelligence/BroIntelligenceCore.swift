@@ -186,4 +186,28 @@ public struct BroIntelligenceCore: Sendable {
     public func explainAssessment(_ summary: String, language: String) async throws -> String {
         try await orchestrator.explainAssessment(summary, language: language)
     }
+
+    /// Asks Teacher to explain a lesson in words a child understands, in a request-local
+    /// session, so every visit gets a new explanation. Teacher never corrects answers.
+    ///
+    /// - Parameter brief: The verified material of the lesson.
+    /// - Returns: The explanation, its scene and the invitation to practice.
+    /// - Throws: An ``IntelligenceError`` if the model is unavailable, a Foundation
+    ///   Models error, or `CancellationError`.
+    ///
+    /// ## Example
+    ///
+    /// ```swift
+    /// let lesson = try await intelligence.teach(LessonBrief(
+    ///     title: "What is an algorithm?",
+    ///     topic: "Algorithms",
+    ///     objectives: ["Recognize an algorithm"],
+    ///     facts: ["An algorithm is a list of steps in order."],
+    ///     learner: "new to programming",
+    ///     language: "English"
+    /// ))
+    /// ```
+    public func teach(_ brief: LessonBrief) async throws -> TeacherLesson {
+        try await orchestrator.teach(brief)
+    }
 }

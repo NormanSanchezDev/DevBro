@@ -1,0 +1,250 @@
+{
+  "es": {
+    "definition": [
+      "Un ciclo, también llamado *bucle* o *loop*, es una estructura que ejecuta una acción repetidamente sin escribir la misma instrucción muchas veces."
+    ],
+    "analogy": "Quieres oír una canción cinco veces. En lugar de presionar «Reproducir» cada vez que termina, activas la repetición automática.",
+    "concepts": [
+      {"term": "Acción", "text": "Lo que se repite. Por ejemplo, lanzar una bola de fuego."},
+      {"term": "Control de la repetición", "text": "Una variable o estado que cambia entre vueltas (iteraciones). En un `for` suele ser un contador."},
+      {"term": "Condición", "text": "Decide si se continúa o se termina. Si nunca deja de ser verdadera, el ciclo se ejecuta indefinidamente."},
+      {"term": "for", "text": "Se usa habitualmente cuando sabes cuántas repeticiones necesitas."},
+      {"term": "while", "text": "Se usa cuando necesitas repetir mientras se cumpla una condición; quizá no sepas cuántas veces ocurrirá."}
+    ],
+    "examples": [
+      {
+        "id": "for", "title": "Ejemplo real: for",
+        "mission": "El jefe de un videojuego lanza cinco bolas de fuego antes de la pelea.",
+        "code": "for (let i = 0; i < 5; i++) {\n  lanzarBolaDeFuego();\n}",
+        "explanation": [
+          "`let i = 0` se ejecuta una sola vez: el contador empieza en 0.",
+          "`i < 5` se comprueba antes de cada vuelta. Si es falsa, el ciclo termina.",
+          "`i++` suma 1 al final de cada vuelta.",
+          "El ataque ocurre exactamente cinco veces: con `i` igual a 0, 1, 2, 3 y 4."
+        ],
+        "trace": [
+          {"line": 1, "values": "i = 0", "note": "Se crea el contador. 0 < 5 es verdadero."},
+          {"line": 2, "values": "i = 0 · ataques: 1", "note": "Primera bola de fuego."},
+          {"line": 2, "values": "i = 1 · ataques: 2", "note": "i++ sumó 1. 1 < 5 es verdadero."},
+          {"line": 2, "values": "i = 2 · ataques: 3", "note": "2 < 5 es verdadero."},
+          {"line": 2, "values": "i = 3 · ataques: 4", "note": "3 < 5 es verdadero."},
+          {"line": 2, "values": "i = 4 · ataques: 5", "note": "4 < 5 es verdadero. Última vuelta."},
+          {"line": 1, "values": "i = 5 · ataques: 5", "note": "5 < 5 es falso: el ciclo termina."}
+        ]
+      },
+      {
+        "id": "while", "title": "Ejemplo real: while",
+        "mission": "Un personaje recibe daño de veneno mientras le quede vida.",
+        "code": "let vida = 30;\nwhile (vida > 0) {\n  restarVida(10);\n}",
+        "explanation": [
+          "`restarVida(10)` le quita 10 al valor de `vida`.",
+          "La condición `vida > 0` se vuelve a evaluar antes de cada vuelta.",
+          "Si nada cambiara `vida`, la condición seguiría verdadera y el ciclo no terminaría nunca.",
+          "Es un ejemplo simplificado: muestra la lógica, no espera entre un golpe y otro."
+        ],
+        "trace": [
+          {"line": 1, "values": "vida = 30", "note": "El personaje empieza con 30 de vida."},
+          {"line": 2, "values": "vida = 30", "note": "30 > 0 es verdadero: entra al ciclo."},
+          {"line": 3, "values": "vida = 20", "note": "El veneno quita 10."},
+          {"line": 3, "values": "vida = 10", "note": "20 > 0 es verdadero: quita otros 10."},
+          {"line": 3, "values": "vida = 0", "note": "10 > 0 es verdadero: último golpe."},
+          {"line": 2, "values": "vida = 0", "note": "0 > 0 es falso: el ciclo termina."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-jumps", "kind": "predict", "title": "Compruébalo",
+      "mission": "Predice cuántas veces salta el personaje.",
+      "instructions": "Toca una respuesta.",
+      "code": "for (let i = 0; i < 3; i++) {\n  saltar();\n}",
+      "explanation": "`i` toma los valores 0, 1 y 2. Al llegar a 3, `3 < 3` es falso: son 3 saltos.",
+      "correct": "three",
+      "options": [
+        {"id": "two", "text": "2 veces", "feedback": "Cuenta también la vuelta en la que `i` es 0."},
+        {"id": "three", "text": "3 veces", "feedback": ""},
+        {"id": "four", "text": "4 veces", "feedback": "Cuando `i` vale 3 la condición `i < 3` ya es falsa, así que no hay cuarta vuelta."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "build-for", "kind": "arrange", "title": "Construye el ciclo",
+        "mission": "Arma un `for` que lance exactamente cinco bolas de fuego.",
+        "instructions": "Arrastra cada bloque a su ranura, o toca un bloque y después la ranura. Sobran dos bloques.",
+        "hint": "Un `for` se lee así: dónde empieza, hasta cuándo sigue y cómo avanza.",
+        "explanation": "El contador empieza en 0, sigue mientras sea menor que 5 y suma 1 en cada vuelta: la acción ocurre cinco veces.",
+        "template": "for ({start}; {condition}; {update}) {\n  {action}\n}",
+        "slots": [
+          {"id": "start", "label": "Inicio", "answerID": "init", "feedback": "En «Inicio» va la creación del contador, y solo se ejecuta una vez."},
+          {"id": "condition", "label": "Condición", "answerID": "less", "feedback": "En «Condición» va la comparación. Con el contador en 0, para cinco vueltas debe ser `i < 5`."},
+          {"id": "update", "label": "Actualización", "answerID": "increment", "feedback": "En «Actualización» el contador debe avanzar hacia el límite; si retrocede, el ciclo no termina."},
+          {"id": "action", "label": "Acción", "answerID": "fire", "feedback": "En «Acción» va lo que se repite."}
+        ],
+        "blocks": [
+          {"id": "less", "text": "i < 5"},
+          {"id": "fire", "text": "lanzarBolaDeFuego();"},
+          {"id": "decrement", "text": "i--"},
+          {"id": "init", "text": "let i = 0"},
+          {"id": "lessEqual", "text": "i <= 5"},
+          {"id": "increment", "text": "i++"}
+        ]
+      },
+      {
+        "id": "complete-limit", "kind": "complete", "title": "Completa el código",
+        "mission": "Falta un número para que el jefe ataque exactamente cinco veces.",
+        "instructions": "Elige el número y toca «Comprobar».",
+        "hint": "El contador empieza en 0. Escribe los valores que toma `i` antes de llegar al límite y cuéntalos.",
+        "code": "for (let i = 0; i < ___; i++) {\n  lanzarBolaDeFuego();\n}",
+        "explanation": "Con `i < 5`, `i` vale 0, 1, 2, 3 y 4: son exactamente cinco ataques.",
+        "correct": "five",
+        "options": [
+          {"id": "four", "text": "4", "feedback": "Con `i < 4`, `i` vale 0, 1, 2 y 3: solo cuatro ataques."},
+          {"id": "five", "text": "5", "feedback": ""},
+          {"id": "six", "text": "6", "feedback": "Con `i < 6`, `i` vale del 0 al 5: son seis ataques, uno de más."}
+        ]
+      },
+      {
+        "id": "poison-condition", "kind": "decide", "title": "Elige la condición correcta",
+        "mission": "El veneno debe actuar mientras al personaje le quede vida.",
+        "instructions": "Elige la condición y toca «Comprobar».",
+        "hint": "«Le quede vida» significa que `vida` todavía es mayor que un valor.",
+        "code": "let vida = 30;\nwhile (___) {\n  restarVida(10);\n}",
+        "explanation": "`vida > 0` es verdadera mientras queda vida y pasa a falsa al llegar a 0, así que el ciclo termina solo.",
+        "correct": "positive",
+        "options": [
+          {"id": "zero", "text": "vida == 0", "feedback": "Con `vida` en 30, `30 == 0` es falso desde el principio: el veneno nunca actuaría."},
+          {"id": "positive", "text": "vida > 0", "feedback": ""},
+          {"id": "negative", "text": "vida < 0", "feedback": "`30 < 0` es falso: el ciclo no se ejecuta ni una vez mientras queda vida."}
+        ]
+      }
+    ],
+    "summary": [
+      "Usaste `for` para repetir una acción un número conocido de veces.",
+      "Usaste `while` para mantener una acción mientras se cumple una condición.",
+      "Definir cuándo se detiene un ciclo evita que se ejecute para siempre."
+    ]
+  },
+  "en": {
+    "definition": [
+      "A loop is a structure that runs an action repeatedly without writing the same instruction many times."
+    ],
+    "analogy": "You want to hear a song five times. Instead of pressing Play every time it ends, you turn repeat on.",
+    "concepts": [
+      {"term": "Action", "text": "What gets repeated. For example, launching a fireball."},
+      {"term": "Loop control", "text": "A variable or state that changes between rounds (iterations). In a `for` it is usually a counter."},
+      {"term": "Condition", "text": "Decides whether to go on or stop. If it never stops being true, the loop runs forever."},
+      {"term": "for", "text": "Usually used when you know how many repetitions you need."},
+      {"term": "while", "text": "Used when you need to repeat as long as a condition holds; you may not know how many times."}
+    ],
+    "examples": [
+      {
+        "id": "for", "title": "Real example: for",
+        "mission": "A video game boss launches five fireballs before the fight.",
+        "code": "for (let i = 0; i < 5; i++) {\n  launchFireball();\n}",
+        "explanation": [
+          "`let i = 0` runs only once: the counter starts at 0.",
+          "`i < 5` is checked before every round. When it is false, the loop ends.",
+          "`i++` adds 1 at the end of every round.",
+          "The attack happens exactly five times: with `i` equal to 0, 1, 2, 3 and 4."
+        ],
+        "trace": [
+          {"line": 1, "values": "i = 0", "note": "The counter is created. 0 < 5 is true."},
+          {"line": 2, "values": "i = 0 · attacks: 1", "note": "First fireball."},
+          {"line": 2, "values": "i = 1 · attacks: 2", "note": "i++ added 1. 1 < 5 is true."},
+          {"line": 2, "values": "i = 2 · attacks: 3", "note": "2 < 5 is true."},
+          {"line": 2, "values": "i = 3 · attacks: 4", "note": "3 < 5 is true."},
+          {"line": 2, "values": "i = 4 · attacks: 5", "note": "4 < 5 is true. Last round."},
+          {"line": 1, "values": "i = 5 · attacks: 5", "note": "5 < 5 is false: the loop ends."}
+        ]
+      },
+      {
+        "id": "while", "title": "Real example: while",
+        "mission": "A character takes poison damage while there is health left.",
+        "code": "let health = 30;\nwhile (health > 0) {\n  loseHealth(10);\n}",
+        "explanation": [
+          "`loseHealth(10)` takes 10 away from `health`.",
+          "The condition `health > 0` is checked again before every round.",
+          "If nothing changed `health`, the condition would stay true and the loop would never end.",
+          "This is a simplified example: it shows the logic, without waiting between hits."
+        ],
+        "trace": [
+          {"line": 1, "values": "health = 30", "note": "The character starts with 30 health."},
+          {"line": 2, "values": "health = 30", "note": "30 > 0 is true: the loop starts."},
+          {"line": 3, "values": "health = 20", "note": "The poison takes 10."},
+          {"line": 3, "values": "health = 10", "note": "20 > 0 is true: 10 more."},
+          {"line": 3, "values": "health = 0", "note": "10 > 0 is true: last hit."},
+          {"line": 2, "values": "health = 0", "note": "0 > 0 is false: the loop ends."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-jumps", "kind": "predict", "title": "Check it",
+      "mission": "Predict how many times the character jumps.",
+      "instructions": "Tap an answer.",
+      "code": "for (let i = 0; i < 3; i++) {\n  jump();\n}",
+      "explanation": "`i` takes the values 0, 1 and 2. At 3, `3 < 3` is false: that is 3 jumps.",
+      "correct": "three",
+      "options": [
+        {"id": "two", "text": "2 times", "feedback": "Count the round where `i` is 0 too."},
+        {"id": "three", "text": "3 times", "feedback": ""},
+        {"id": "four", "text": "4 times", "feedback": "When `i` is 3 the condition `i < 3` is already false, so there is no fourth round."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "build-for", "kind": "arrange", "title": "Build the loop",
+        "mission": "Put together a `for` that launches exactly five fireballs.",
+        "instructions": "Drag each block to its slot, or tap a block and then the slot. Two blocks are left over.",
+        "hint": "A `for` reads like this: where it starts, how long it goes on and how it moves forward.",
+        "explanation": "The counter starts at 0, goes on while it is below 5 and adds 1 each round: the action happens five times.",
+        "template": "for ({start}; {condition}; {update}) {\n  {action}\n}",
+        "slots": [
+          {"id": "start", "label": "Start", "answerID": "init", "feedback": "“Start” holds the creation of the counter, and it runs only once."},
+          {"id": "condition", "label": "Condition", "answerID": "less", "feedback": "“Condition” holds the comparison. Starting at 0, five rounds need `i < 5`."},
+          {"id": "update", "label": "Update", "answerID": "increment", "feedback": "In “Update” the counter must move towards the limit; going backwards never ends."},
+          {"id": "action", "label": "Action", "answerID": "fire", "feedback": "“Action” holds what gets repeated."}
+        ],
+        "blocks": [
+          {"id": "less", "text": "i < 5"},
+          {"id": "fire", "text": "launchFireball();"},
+          {"id": "decrement", "text": "i--"},
+          {"id": "init", "text": "let i = 0"},
+          {"id": "lessEqual", "text": "i <= 5"},
+          {"id": "increment", "text": "i++"}
+        ]
+      },
+      {
+        "id": "complete-limit", "kind": "complete", "title": "Complete the code",
+        "mission": "A number is missing for the boss to attack exactly five times.",
+        "instructions": "Choose the number and tap “Check”.",
+        "hint": "The counter starts at 0. Write down the values of `i` before the limit and count them.",
+        "code": "for (let i = 0; i < ___; i++) {\n  launchFireball();\n}",
+        "explanation": "With `i < 5`, `i` is 0, 1, 2, 3 and 4: exactly five attacks.",
+        "correct": "five",
+        "options": [
+          {"id": "four", "text": "4", "feedback": "With `i < 4`, `i` is 0, 1, 2 and 3: only four attacks."},
+          {"id": "five", "text": "5", "feedback": ""},
+          {"id": "six", "text": "6", "feedback": "With `i < 6`, `i` goes from 0 to 5: six attacks, one too many."}
+        ]
+      },
+      {
+        "id": "poison-condition", "kind": "decide", "title": "Choose the right condition",
+        "mission": "The poison has to act while the character has health left.",
+        "instructions": "Choose the condition and tap “Check”.",
+        "hint": "“Has health left” means `health` is still greater than some value.",
+        "code": "let health = 30;\nwhile (___) {\n  loseHealth(10);\n}",
+        "explanation": "`health > 0` is true while there is health and becomes false at 0, so the loop ends by itself.",
+        "correct": "positive",
+        "options": [
+          {"id": "zero", "text": "health == 0", "feedback": "With `health` at 30, `30 == 0` is false from the start: the poison would never act."},
+          {"id": "positive", "text": "health > 0", "feedback": ""},
+          {"id": "negative", "text": "health < 0", "feedback": "`30 < 0` is false: the loop does not run even once while there is health."}
+        ]
+      }
+    ],
+    "summary": [
+      "You used `for` to repeat an action a known number of times.",
+      "You used `while` to keep an action going while a condition holds.",
+      "Defining when a loop stops keeps it from running forever."
+    ]
+  }
+}

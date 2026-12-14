@@ -31,14 +31,19 @@ public struct DBCodeVisualizer: View {
     /// The source as supplied, including any surrounding fence.
     public let code: String
 
+    private let highlightedLine: Int?
+
     @Environment(\.colorScheme)
     private var colorScheme
 
     /// Creates a viewer for a snippet.
     ///
-    /// - Parameter code: Plain Swift or Java source, or a fenced block.
-    public init(code: String) {
+    /// - Parameters:
+    ///   - code: Plain Swift, Java or JavaScript source, or a fenced block.
+    ///   - highlightedLine: The line, starting at one, marked as the one running.
+    public init(code: String, highlightedLine: Int? = nil) {
         self.code = code
+        self.highlightedLine = highlightedLine
     }
     
     private var theme: SwiftSyntaxTheme {
@@ -57,13 +62,7 @@ public struct DBCodeVisualizer: View {
                 showsIndicators: true
             ) {
                 Text(highlightSwift(cleanedCode))
-                    .font(
-                        .system(
-                            size: 13,
-                            weight: .regular,
-                            design: .monospaced
-                        )
-                    )
+                    .font(.system(.footnote, design: .monospaced))
                     .lineSpacing(DBSpacing.space4)
                     .textSelection(.enabled)
                     .padding(DBSpacing.space16)
@@ -73,7 +72,8 @@ public struct DBCodeVisualizer: View {
                         alignment: .leading
                     )
             }
-            
+            .defaultScrollAnchor(.topLeading)
+
             ShareLink(item: cleanedCode) {
                 Image(systemName: "clipboard")
                     .resizable()
@@ -137,6 +137,14 @@ public struct DBCodeVisualizer: View {
         )
     }
     
+    /// The range of a line, starting at one, or `nil` when the source is shorter.
+    static func range(ofLine number: Int, in source: String) -> Range<String.Index>? {
+        let lines = source.split(separator: "\n", omittingEmptySubsequences: false)
+        guard lines.indices.contains(number - 1) else { return nil }
+        let line = lines[number - 1]
+        return line.startIndex..<line.endIndex
+    }
+
     // MARK: - Syntax Highlighting
     
     private func highlightSwift(
@@ -164,7 +172,7 @@ public struct DBCodeVisualizer: View {
             ),
             
             (
-                #"\b(?:import|public|private|fileprivate|internal|open|struct|class|enum|protocol|extension|func|var|let|some|any|return|if|else|switch|case|default|for|while|in|guard|self|Self|super|init|true|false|nil|static|mutating|async|await|throws|try|int|long|double|float|boolean|void|new|final|this|interface|extends|implements|record|synchronized|catch|throw)\b"#,
+                #"\b(?:import|public|private|fileprivate|internal|open|struct|class|enum|protocol|extension|func|var|let|some|any|return|if|else|switch|case|default|for|while|in|guard|self|Self|super|init|function|const|true|false|nil|static|mutating|async|await|throws|try|int|long|double|float|boolean|void|new|final|this|interface|extends|implements|record|synchronized|catch|throw)\b"#,
                 theme.keyword
             ),
             
@@ -223,7 +231,13 @@ public struct DBCodeVisualizer: View {
                 result[attributedRange].foregroundColor = color
             }
         }
-        
+
+        if let highlightedLine,
+           let line = Self.range(ofLine: highlightedLine, in: source),
+           let marked = Range(line, in: result) {
+            result[marked].backgroundColor = dbTheme.colors.selection
+        }
+
         return result
     }
 }

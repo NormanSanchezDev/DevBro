@@ -1,0 +1,186 @@
+{
+  "es": {
+    "definition": [
+      "Un condicional ejecuta un bloque de código solo cuando una condición es verdadera.",
+      "Con `else` defines qué ocurre cuando es falsa."
+    ],
+    "analogy": "Es como la entrada a un concierto: con boleto pasas; sin boleto, esperas afuera.",
+    "concepts": [
+      {"term": "Condición", "text": "Una expresión que da `true` o `false`. Usa comparaciones como `>`, `<`, `>=` o `===`."},
+      {"term": "if", "text": "Su bloque entre llaves se ejecuta solo si la condición es verdadera."},
+      {"term": "else", "text": "Su bloque se ejecuta cuando la condición es falsa."},
+      {"term": "else if", "text": "Prueba otra condición, en orden. Solo se ejecuta el primer bloque que se cumpla."}
+    ],
+    "examples": [
+      {
+        "id": "battery", "title": "Ejemplo real: la batería",
+        "mission": "Un teléfono activa el ahorro cuando queda poca batería.",
+        "code": "let bateria = 15;\nif (bateria < 20) {\n  console.log(\"Activa el ahorro\");\n} else {\n  console.log(\"Todo bien\");\n}",
+        "explanation": [
+          "La condición `bateria < 20` se evalúa primero.",
+          "Como `15 < 20` es verdadero, se ejecuta el bloque del `if`.",
+          "El bloque del `else` se salta por completo."
+        ],
+        "trace": [
+          {"line": 1, "values": "bateria = 15", "note": "Se guarda el nivel de batería."},
+          {"line": 2, "values": "15 < 20 → true", "note": "La condición se cumple."},
+          {"line": 3, "values": "Salida: Activa el ahorro", "note": "Solo se ejecuta este bloque."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-limit", "kind": "predict", "title": "Compruébalo",
+      "mission": "La batería está en 20. ¿Qué muestra este código?",
+      "code": "let bateria = 20;\nif (bateria < 20) {\n  console.log(\"Activa el ahorro\");\n} else {\n  console.log(\"Todo bien\");\n}",
+      "instructions": "Toca una respuesta.",
+      "explanation": "`20 < 20` es falso, porque 20 no es menor que 20. Se ejecuta el `else`.",
+      "correct": "fine",
+      "options": [
+        {"id": "save", "text": "Activa el ahorro", "feedback": "`<` significa estrictamente menor: 20 no es menor que 20."},
+        {"id": "fine", "text": "Todo bien", "feedback": ""},
+        {"id": "both", "text": "Los dos mensajes", "feedback": "Con `if` y `else` siempre se ejecuta un solo bloque."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "complete-pass", "kind": "complete", "title": "Completa la condición",
+        "mission": "Se aprueba con 6 o más.",
+        "instructions": "Elige el operador y toca «Comprobar».",
+        "hint": "Prueba con `nota` igual a 6: la condición debe ser verdadera.",
+        "code": "if (nota ___ 6) {\n  console.log(\"Aprobado\");\n}",
+        "explanation": "`>=` significa mayor o igual: incluye el 6 y todo lo que está arriba.",
+        "correct": "atLeast",
+        "options": [
+          {"id": "greater", "text": ">", "feedback": "`6 > 6` es falso: quien saca 6 quedaría reprobado."},
+          {"id": "atLeast", "text": ">=", "feedback": ""},
+          {"id": "less", "text": "<", "feedback": "`<` aprobaría justo a quienes sacan menos de 6."}
+        ]
+      },
+      {
+        "id": "predict-chain", "kind": "predict", "title": "Predice el resultado",
+        "mission": "La temperatura cumple más de una condición.",
+        "instructions": "Elige la salida y toca «Comprobar».",
+        "hint": "Las condiciones se revisan en orden y se detienen en la primera verdadera.",
+        "code": "let temperatura = 35;\nif (temperatura > 30) {\n  console.log(\"Calor\");\n} else if (temperatura > 20) {\n  console.log(\"Templado\");\n} else {\n  console.log(\"Frío\");\n}",
+        "explanation": "`35 > 30` es verdadero, así que se ejecuta ese bloque y el resto de la cadena se salta.",
+        "correct": "hot",
+        "options": [
+          {"id": "hot", "text": "Calor", "feedback": ""},
+          {"id": "two", "text": "Calor y Templado", "feedback": "Aunque `35 > 20` también es verdadero, `else if` ya no se revisa."},
+          {"id": "warm", "text": "Templado", "feedback": "La primera condición que se cumple es `temperatura > 30`."}
+        ]
+      },
+      {
+        "id": "fix-equals", "kind": "fix", "title": "Corrige el error",
+        "mission": "Este juego declara ganador aunque los puntos no sean 100.",
+        "instructions": "Elige la línea correcta y toca «Comprobar».",
+        "hint": "Un solo `=` guarda un valor; no compara.",
+        "code": "let puntos = 10;\nif (puntos = 100) {\n  console.log(\"Ganaste\");\n}",
+        "explanation": "`===` compara sin modificar nada. `=` habría guardado 100 en `puntos`.",
+        "correct": "strict",
+        "options": [
+          {"id": "arrow", "text": "if (puntos => 100) {", "feedback": "`=>` crea una función; no compara valores."},
+          {"id": "strict", "text": "if (puntos === 100) {", "feedback": ""},
+          {"id": "noParens", "text": "if puntos === 100 {", "feedback": "En JavaScript la condición va entre paréntesis."}
+        ]
+      }
+    ],
+    "summary": [
+      "Usaste `if` y `else` para elegir qué bloque se ejecuta.",
+      "En una cadena `else if` gana la primera condición verdadera.",
+      "Para comparar se usa `===`; `=` asigna."
+    ]
+  },
+  "en": {
+    "definition": [
+      "A conditional runs a block of code only when a condition is true.",
+      "With `else` you define what happens when it is false."
+    ],
+    "analogy": "It is like a concert door: with a ticket you get in; without one, you wait outside.",
+    "concepts": [
+      {"term": "Condition", "text": "An expression that gives `true` or `false`. It uses comparisons such as `>`, `<`, `>=` or `===`."},
+      {"term": "if", "text": "Its block between braces runs only when the condition is true."},
+      {"term": "else", "text": "Its block runs when the condition is false."},
+      {"term": "else if", "text": "Tries another condition, in order. Only the first block that holds runs."}
+    ],
+    "examples": [
+      {
+        "id": "battery", "title": "Real example: the battery",
+        "mission": "A phone turns on power saving when the battery is low.",
+        "code": "let battery = 15;\nif (battery < 20) {\n  console.log(\"Turn on saving\");\n} else {\n  console.log(\"All good\");\n}",
+        "explanation": [
+          "The condition `battery < 20` is checked first.",
+          "Since `15 < 20` is true, the `if` block runs.",
+          "The `else` block is skipped entirely."
+        ],
+        "trace": [
+          {"line": 1, "values": "battery = 15", "note": "The battery level is kept."},
+          {"line": 2, "values": "15 < 20 → true", "note": "The condition holds."},
+          {"line": 3, "values": "Output: Turn on saving", "note": "Only this block runs."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-limit", "kind": "predict", "title": "Check it",
+      "mission": "The battery is at 20. What does this code show?",
+      "code": "let battery = 20;\nif (battery < 20) {\n  console.log(\"Turn on saving\");\n} else {\n  console.log(\"All good\");\n}",
+      "instructions": "Tap an answer.",
+      "explanation": "`20 < 20` is false, because 20 is not less than 20. The `else` runs.",
+      "correct": "fine",
+      "options": [
+        {"id": "save", "text": "Turn on saving", "feedback": "`<` means strictly less: 20 is not less than 20."},
+        {"id": "fine", "text": "All good", "feedback": ""},
+        {"id": "both", "text": "Both messages", "feedback": "With `if` and `else` exactly one block runs."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "complete-pass", "kind": "complete", "title": "Complete the condition",
+        "mission": "A grade of 6 or more passes.",
+        "instructions": "Choose the operator and tap “Check”.",
+        "hint": "Try `grade` equal to 6: the condition must be true.",
+        "code": "if (grade ___ 6) {\n  console.log(\"Passed\");\n}",
+        "explanation": "`>=` means greater or equal: it includes 6 and everything above.",
+        "correct": "atLeast",
+        "options": [
+          {"id": "greater", "text": ">", "feedback": "`6 > 6` is false: a 6 would fail."},
+          {"id": "atLeast", "text": ">=", "feedback": ""},
+          {"id": "less", "text": "<", "feedback": "`<` would pass exactly those below 6."}
+        ]
+      },
+      {
+        "id": "predict-chain", "kind": "predict", "title": "Predict the result",
+        "mission": "The temperature meets more than one condition.",
+        "instructions": "Choose the output and tap “Check”.",
+        "hint": "Conditions are checked in order and stop at the first true one.",
+        "code": "let temperature = 35;\nif (temperature > 30) {\n  console.log(\"Hot\");\n} else if (temperature > 20) {\n  console.log(\"Warm\");\n} else {\n  console.log(\"Cold\");\n}",
+        "explanation": "`35 > 30` is true, so that block runs and the rest of the chain is skipped.",
+        "correct": "hot",
+        "options": [
+          {"id": "hot", "text": "Hot", "feedback": ""},
+          {"id": "two", "text": "Hot and Warm", "feedback": "Although `35 > 20` is also true, the `else if` is no longer checked."},
+          {"id": "warm", "text": "Warm", "feedback": "The first condition that holds is `temperature > 30`."}
+        ]
+      },
+      {
+        "id": "fix-equals", "kind": "fix", "title": "Fix the bug",
+        "mission": "This game declares a winner even when the points are not 100.",
+        "instructions": "Choose the right line and tap “Check”.",
+        "hint": "A single `=` stores a value; it does not compare.",
+        "code": "let points = 10;\nif (points = 100) {\n  console.log(\"You win\");\n}",
+        "explanation": "`===` compares without changing anything. `=` would have stored 100 in `points`.",
+        "correct": "strict",
+        "options": [
+          {"id": "arrow", "text": "if (points => 100) {", "feedback": "`=>` creates a function; it does not compare values."},
+          {"id": "strict", "text": "if (points === 100) {", "feedback": ""},
+          {"id": "noParens", "text": "if points === 100 {", "feedback": "In JavaScript the condition goes between parentheses."}
+        ]
+      }
+    ],
+    "summary": [
+      "You used `if` and `else` to choose which block runs.",
+      "In an `else if` chain the first true condition wins.",
+      "`===` compares; `=` assigns."
+    ]
+  }
+}

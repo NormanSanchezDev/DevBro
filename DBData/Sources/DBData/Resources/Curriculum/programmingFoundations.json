@@ -1,0 +1,27 @@
+[
+  {
+    "id": "foundations-1", "difficulty": "easy",
+    "es": {"title": "Algoritmos: pasos precisos", "topic": "Algoritmos", "objectives": ["Identificar entrada, pasos y salida", "Ordenar instrucciones que dependen unas de otras"], "ideas": ["Un algoritmo es una secuencia finita y ordenada de instrucciones que resuelve un problema.", "Recibe una entrada, ejecuta pasos y produce una salida.", "Cambiar el orden de los pasos puede cambiar o romper el resultado."]},
+    "en": {"title": "Algorithms: precise steps", "topic": "Algorithms", "objectives": ["Identify input, steps and output", "Order instructions that depend on each other"], "ideas": ["An algorithm is a finite, ordered sequence of instructions that solves a problem.", "It receives an input, runs steps and produces an output.", "Changing the order of the steps can change or break the result."]}
+  },
+  {
+    "id": "foundations-2", "difficulty": "easy",
+    "es": {"title": "Variables y tipos de datos", "topic": "Variables", "objectives": ["Declarar una variable y cambiar su valor", "Distinguir number, string y boolean"], "ideas": ["Una variable es un nombre que apunta a un valor guardado en memoria.", "let crea la variable y el signo igual le asigna un valor.", "number es un número, string es texto entre comillas y boolean es true o false."]},
+    "en": {"title": "Variables and data types", "topic": "Variables", "objectives": ["Declare a variable and change its value", "Tell number, string and boolean apart"], "ideas": ["A variable is a name that points to a value kept in memory.", "let creates the variable and the equals sign assigns it a value.", "number is a number, string is text between quotes and boolean is true or false."]}
+  },
+  {
+    "id": "foundations-3", "difficulty": "medium",
+    "es": {"title": "Condicionales: if y else", "topic": "Condicionales", "objectives": ["Leer una condición que es true o false", "Elegir qué bloque se ejecuta"], "ideas": ["if ejecuta un bloque solo cuando su condición es true.", "else define qué ocurre cuando la condición es false.", "En una cadena con else if solo se ejecuta el primer bloque cuya condición se cumple."]},
+    "en": {"title": "Conditionals: if and else", "topic": "Conditionals", "objectives": ["Read a condition that is true or false", "Choose which block runs"], "ideas": ["if runs a block only when its condition is true.", "else defines what happens when the condition is false.", "In an else if chain only the first block whose condition holds runs."]}
+  },
+  {
+    "id": "foundations-4", "difficulty": "medium",
+    "es": {"title": "Ciclos: for y while", "topic": "Ciclos", "objectives": ["Usar for cuando se conoce cuántas veces repetir", "Usar while mientras se cumpla una condición", "Evitar ciclos que no terminan"], "ideas": ["Un ciclo repite una acción sin escribir la misma instrucción muchas veces.", "for suele usarse con un contador cuando se sabe cuántas repeticiones hay.", "while repite mientras una condición sea true y necesita que algo cambie para terminar."]},
+    "en": {"title": "Loops: for and while", "topic": "Loops", "objectives": ["Use for when the number of repetitions is known", "Use while as long as a condition holds", "Avoid loops that never end"], "ideas": ["A loop repeats an action without writing the same instruction many times.", "for is usually used with a counter when the number of repetitions is known.", "while repeats as long as a condition is true and needs something to change to end."]}
+  },
+  {
+    "id": "foundations-5", "difficulty": "hard",
+    "es": {"title": "Funciones: parámetros y return", "topic": "Funciones", "objectives": ["Definir una función y llamarla", "Pasar datos con parámetros y devolver resultados"], "ideas": ["Una función es un bloque de código con nombre que realiza una tarea.", "Definirla no la ejecuta: se ejecuta cuando se llama.", "Los parámetros reciben datos y return devuelve el resultado."]},
+    "en": {"title": "Functions: parameters and return", "topic": "Functions", "objectives": ["Define a function and call it", "Pass data with parameters and return results"], "ideas": ["A function is a named block of code that performs a task.", "Defining it does not run it: it runs when it is called.", "Parameters receive data and return gives the result back."]}
+  }
+]

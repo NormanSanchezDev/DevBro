@@ -3386,6 +3386,349 @@
         }
       }
     },
+    "school.card.ai_and_machine_learning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "AI and machine learning" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "IA y aprendizaje automático" } }
+      }
+    },
+    "school.card.backend_development" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backend development" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desarrollo backend" } }
+      }
+    },
+    "school.card.data_engineering" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Data engineering" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ingeniería de datos" } }
+      }
+    },
+    "school.card.data_science" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Data science" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ciencia de datos" } }
+      }
+    },
+    "school.card.mobile_development" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Mobile development" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desarrollo móvil" } }
+      }
+    },
+    "school.card.programming_foundations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Programming foundations" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Fundamentos de programación" } }
+      }
+    },
+    "school.close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerrar" } }
+      }
+    },
+    "school.exercise.check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobar" } }
+      }
+    },
+    "school.exercise.choice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Answer the questions" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Responde las preguntas" } }
+      }
+    },
+    "school.exercise.classify" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Put each one in its place" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pon cada cosa en su lugar" } }
+      }
+    },
+    "school.exercise.failed.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "We couldn’t save your level. Try again." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No pudimos guardar tu nivel. Inténtalo otra vez." } }
+      }
+    },
+    "school.exercise.failed.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Something went wrong" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Algo salió mal" } }
+      }
+    },
+    "school.exercise.order" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap the steps in order" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca los pasos en orden" } }
+      }
+    },
+    "school.exercise.passed.action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back to the path" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Volver al camino" } }
+      }
+    },
+    "school.exercise.passed.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You got everything right. You can keep going." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acertaste todo. Puedes seguir avanzando." } }
+      }
+    },
+    "school.exercise.passed.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Level completed!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Nivel superado!" } }
+      }
+    },
+    "school.exercise.retry.action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try again" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Intentar otra vez" } }
+      }
+    },
+    "school.exercise.retry.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check the marked ones and try again." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Revisa los marcados e inténtalo de nuevo." } }
+      }
+    },
+    "school.exercise.retry.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Almost!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Casi!" } }
+      }
+    },
+    "school.exercise.wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check this one" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Revisa este" } }
+      }
+    },
+    "school.lesson.analogy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "It is like…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Es como…" } }
+      }
+    },
+    "school.lesson.example" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "For example" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Por ejemplo" } }
+      }
+    },
+    "school.lesson.offline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Teacher is not available right now. These are the key ideas." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Teacher no está disponible ahora. Estas son las ideas clave." } }
+      }
+    },
+    "school.guided.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Atrás" } }
+      }
+    },
+    "school.guided.challenge %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Challenge %1$lld of %2$lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reto %1$lld de %2$lld" } }
+      }
+    },
+    "school.guided.continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } }
+      }
+    },
+    "school.guided.correct" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Correct!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Correcto!" } }
+      }
+    },
+    "school.guided.definition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Definition" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Definición" } }
+      }
+    },
+    "school.guided.explain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Explain it another way" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explícamelo de otra forma" } }
+      }
+    },
+    "school.guided.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hint" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pista" } }
+      }
+    },
+    "school.guided.hint_show" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show hint" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ver pista" } }
+      }
+    },
+    "school.guided.how" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "How it works" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cómo funciona" } }
+      }
+    },
+    "school.guided.incorrect" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Todavía no" } }
+      }
+    },
+    "school.guided.learned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What you learned" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Lo que aprendiste" } }
+      }
+    },
+    "school.guided.preview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your code" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu código" } }
+      }
+    },
+    "school.guided.retry_save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save again" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guardar otra vez" } }
+      }
+    },
+    "school.guided.step %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Part %1$lld of %2$lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Parte %1$lld de %2$lld" } }
+      }
+    },
+    "school.guided.teacher" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Teacher (AI)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Teacher (IA)" } }
+      }
+    },
+    "school.guided.teacher_unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Teacher is not available right now." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Teacher no está disponible ahora." } }
+      }
+    },
+    "school.guided.trace_next" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next step" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siguiente paso" } }
+      }
+    },
+    "school.guided.trace_restart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Run again" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ejecutar otra vez" } }
+      }
+    },
+    "school.guided.trace_start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Run step by step" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ejecutar paso a paso" } }
+      }
+    },
+    "school.guided.trace_step %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Step %1$lld of %2$lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Paso %1$lld de %2$lld" } }
+      }
+    },
+    "school.lesson.picture" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pictures of the idea" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La idea en dibujos" } }
+      }
+    },
+    "school.lesson.practice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Let’s practice!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡A practicar!" } }
+      }
+    },
+    "school.lesson.preparing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Teacher is preparing your lesson…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Teacher está preparando tu lección…" } }
+      }
+    },
+    "school.path.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "We couldn’t open this course." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No pudimos abrir este curso." } }
+      }
+    },
+    "school.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Come learn with us. Your Bro is happy to meet you!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ven a aprender con nosotros. ¡Tu Bro se alegra de conocerte!" } }
+      }
+    },
+    "school.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Welcome to Programming School" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bienvenido a la escuela de programación" } }
+      }
+    },
     "settings_account" : {
       "localizations" : {
         "en" : {

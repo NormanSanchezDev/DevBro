@@ -26,6 +26,9 @@ struct MainContainerView: View {
                 stack(for: section)
             }
         }
+        .fullScreenCover(isPresented: $router.isShowingSchool) {
+            SchoolContainerView(viewModel: .init(user: viewModel.user), dependencies: dependencies)
+        }
     }
 
     // MARK: - Navigation

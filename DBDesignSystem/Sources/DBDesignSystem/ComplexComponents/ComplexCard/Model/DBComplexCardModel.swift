@@ -39,6 +39,8 @@ public struct DBComplexCardModel {
     public let bundle: Bundle?
     /// Runs when the close button is pressed. `nil` hides the button.
     public let onClose: VoidClosure?
+    /// An illustrated background that replaces ``backgroundStyle``, if any.
+    public let artwork: DBCardArtwork?
 
     /// Creates the card configuration.
     ///
@@ -52,6 +54,7 @@ public struct DBComplexCardModel {
     ///   - bundle: The bundle that owns the text keys.
     ///   - onClose: Runs when the close button is pressed. Pass `nil` for a card
     ///     that cannot be closed.
+    ///   - artwork: An illustrated background that replaces `backgroundStyle`.
     public init(
         title: StringLocalized,
         subtitle: NullableString = nil,
@@ -60,8 +63,10 @@ public struct DBComplexCardModel {
         actions: DBButtonActions? = nil,
         backgroundStyle: DBBackgroundStyle = .surface,
         bundle: Bundle? = nil,
-        onClose: VoidClosure? = nil
+        onClose: VoidClosure? = nil,
+        artwork: DBCardArtwork? = nil
     ) {
+        self.artwork = artwork
         self.title = title
         self.subtitle = subtitle
         self.body = body

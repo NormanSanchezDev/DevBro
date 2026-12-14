@@ -1,0 +1,200 @@
+{
+  "es": {
+    "definition": [
+      "Una variable es un nombre que apunta a un valor guardado en memoria, para usarlo y cambiarlo después.",
+      "Cada valor tiene un tipo, que define qué se puede hacer con él."
+    ],
+    "analogy": "Es como la etiqueta de un frasco: la etiqueta se queda y el contenido puede cambiar.",
+    "concepts": [
+      {"term": "Declarar", "text": "`let puntos = 0;` crea la variable y le da su primer valor."},
+      {"term": "Asignar", "text": "`puntos = 10;` reemplaza el valor. El signo `=` guarda, no compara."},
+      {"term": "number", "text": "Números, para contar y calcular: `7`, `2.5`."},
+      {"term": "string", "text": "Texto entre comillas: `\"Luna\"`."},
+      {"term": "boolean", "text": "Solo dos valores: `true` o `false`."}
+    ],
+    "examples": [
+      {
+        "id": "score", "title": "Ejemplo real: un marcador",
+        "mission": "Guarda quién juega, suma puntos y revisa si ya ganó.",
+        "code": "let jugador = \"Luna\";\nlet puntos = 0;\npuntos = puntos + 50;\nlet haGanado = puntos >= 100;\nconsole.log(jugador, puntos, haGanado);",
+        "explanation": [
+          "`jugador` es un string y `puntos` un number.",
+          "`puntos = puntos + 50` lee el valor actual, suma 50 y guarda el resultado.",
+          "`puntos >= 100` es una comparación: su resultado es un boolean."
+        ],
+        "trace": [
+          {"line": 1, "values": "jugador = \"Luna\"", "note": "Texto."},
+          {"line": 2, "values": "puntos = 0", "note": "Número."},
+          {"line": 3, "values": "puntos = 50", "note": "Se reemplaza el valor anterior."},
+          {"line": 4, "values": "haGanado = false", "note": "50 no llega a 100."},
+          {"line": 5, "values": "Salida: Luna 50 false", "note": "Muestra los tres valores."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-lives", "kind": "predict", "title": "Compruébalo",
+      "mission": "¿Cuánto vale `vidas` al final?",
+      "instructions": "Toca una respuesta.",
+      "code": "let vidas = 3;\nvidas = vidas - 1;",
+      "explanation": "Se lee 3, se resta 1 y se guarda 2 en la misma variable.",
+      "correct": "two",
+      "options": [
+        {"id": "one", "text": "1", "feedback": "Solo se resta 1 una vez."},
+        {"id": "two", "text": "2", "feedback": ""},
+        {"id": "three", "text": "3", "feedback": "La segunda línea reemplaza el valor anterior."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "complete-text", "kind": "complete", "title": "Completa el código",
+        "mission": "Guarda el texto Ana en la variable `nombre`.",
+        "instructions": "Elige el valor y toca «Comprobar».",
+        "hint": "Un texto necesita algo que marque dónde empieza y dónde termina.",
+        "code": "let nombre = ___;",
+        "explanation": "Las comillas convierten `Ana` en un string.",
+        "correct": "quoted",
+        "options": [
+          {"id": "bare", "text": "Ana", "feedback": "Sin comillas, `Ana` se busca como el nombre de otra variable y el programa falla."},
+          {"id": "quoted", "text": "\"Ana\"", "feedback": ""},
+          {"id": "number", "text": "5", "feedback": "`5` es un number, no el texto Ana."}
+        ]
+      },
+      {
+        "id": "predict-strings", "kind": "predict", "title": "Predice el resultado",
+        "mission": "Los tipos cambian lo que hace `+`.",
+        "instructions": "Elige la salida y toca «Comprobar».",
+        "hint": "Fíjate en las comillas: ¿son números o textos?",
+        "code": "let a = \"2\";\nlet b = \"3\";\nconsole.log(a + b);",
+        "explanation": "Con dos strings, `+` une los textos: \"2\" y \"3\" forman \"23\".",
+        "correct": "joined",
+        "options": [
+          {"id": "sum", "text": "5", "feedback": "Sería 5 con números sin comillas. Aquí son textos."},
+          {"id": "joined", "text": "23", "feedback": ""},
+          {"id": "error", "text": "Un error", "feedback": "Unir textos con `+` es válido."}
+        ]
+      },
+      {
+        "id": "build-counter", "kind": "arrange", "title": "Construye el contador",
+        "mission": "Empieza con 10 monedas, gana 5 y muestra el total.",
+        "instructions": "Arrastra cada línea a su paso, o toca una línea y después el paso. Sobra una.",
+        "hint": "`let` se usa una sola vez: al crear la variable.",
+        "explanation": "Primero se declara, después se actualiza y al final se muestra.",
+        "template": "{declare}\n{update}\n{show}",
+        "slots": [
+          {"id": "declare", "label": "Declarar", "answerID": "create", "feedback": "Declarar es crear la variable con `let` y su valor inicial."},
+          {"id": "update", "label": "Actualizar", "answerID": "add", "feedback": "La variable ya existe: se actualiza sin volver a escribir `let`."},
+          {"id": "show", "label": "Mostrar", "answerID": "print", "feedback": "Al final se muestra el valor ya actualizado."}
+        ],
+        "blocks": [
+          {"id": "add", "text": "monedas = monedas + 5;"},
+          {"id": "print", "text": "console.log(monedas);"},
+          {"id": "again", "text": "let monedas = monedas + 5;"},
+          {"id": "create", "text": "let monedas = 10;"}
+        ]
+      }
+    ],
+    "summary": [
+      "Declaraste variables con `let` y cambiaste su valor con `=`.",
+      "El tipo importa: `+` suma números y une textos."
+    ]
+  },
+  "en": {
+    "definition": [
+      "A variable is a name that points to a value kept in memory, so it can be used and changed later.",
+      "Every value has a type, which defines what can be done with it."
+    ],
+    "analogy": "It is like the label on a jar: the label stays and the content can change.",
+    "concepts": [
+      {"term": "Declare", "text": "`let points = 0;` creates the variable and gives it its first value."},
+      {"term": "Assign", "text": "`points = 10;` replaces the value. The `=` sign stores, it does not compare."},
+      {"term": "number", "text": "Numbers, to count and calculate: `7`, `2.5`."},
+      {"term": "string", "text": "Text between quotes: `\"Luna\"`."},
+      {"term": "boolean", "text": "Only two values: `true` or `false`."}
+    ],
+    "examples": [
+      {
+        "id": "score", "title": "Real example: a scoreboard",
+        "mission": "Keep who is playing, add points and check whether they won.",
+        "code": "let player = \"Luna\";\nlet points = 0;\npoints = points + 50;\nlet hasWon = points >= 100;\nconsole.log(player, points, hasWon);",
+        "explanation": [
+          "`player` is a string and `points` a number.",
+          "`points = points + 50` reads the current value, adds 50 and stores the result.",
+          "`points >= 100` is a comparison: its result is a boolean."
+        ],
+        "trace": [
+          {"line": 1, "values": "player = \"Luna\"", "note": "Text."},
+          {"line": 2, "values": "points = 0", "note": "Number."},
+          {"line": 3, "values": "points = 50", "note": "The old value is replaced."},
+          {"line": 4, "values": "hasWon = false", "note": "50 does not reach 100."},
+          {"line": 5, "values": "Output: Luna 50 false", "note": "Shows the three values."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-lives", "kind": "predict", "title": "Check it",
+      "mission": "What is `lives` worth at the end?",
+      "instructions": "Tap an answer.",
+      "code": "let lives = 3;\nlives = lives - 1;",
+      "explanation": "3 is read, 1 is subtracted and 2 is stored in the same variable.",
+      "correct": "two",
+      "options": [
+        {"id": "one", "text": "1", "feedback": "1 is subtracted only once."},
+        {"id": "two", "text": "2", "feedback": ""},
+        {"id": "three", "text": "3", "feedback": "The second line replaces the old value."}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "complete-text", "kind": "complete", "title": "Complete the code",
+        "mission": "Store the text Ana in the variable `name`.",
+        "instructions": "Choose the value and tap “Check”.",
+        "hint": "A text needs something that marks where it starts and ends.",
+        "code": "let name = ___;",
+        "explanation": "The quotes make `Ana` a string.",
+        "correct": "quoted",
+        "options": [
+          {"id": "bare", "text": "Ana", "feedback": "Without quotes, `Ana` is looked up as another variable and the program fails."},
+          {"id": "quoted", "text": "\"Ana\"", "feedback": ""},
+          {"id": "number", "text": "5", "feedback": "`5` is a number, not the text Ana."}
+        ]
+      },
+      {
+        "id": "predict-strings", "kind": "predict", "title": "Predict the result",
+        "mission": "Types change what `+` does.",
+        "instructions": "Choose the output and tap “Check”.",
+        "hint": "Look at the quotes: are these numbers or texts?",
+        "code": "let a = \"2\";\nlet b = \"3\";\nconsole.log(a + b);",
+        "explanation": "With two strings, `+` joins the texts: \"2\" and \"3\" make \"23\".",
+        "correct": "joined",
+        "options": [
+          {"id": "sum", "text": "5", "feedback": "It would be 5 with numbers without quotes. These are texts."},
+          {"id": "joined", "text": "23", "feedback": ""},
+          {"id": "error", "text": "An error", "feedback": "Joining texts with `+` is valid."}
+        ]
+      },
+      {
+        "id": "build-counter", "kind": "arrange", "title": "Build the counter",
+        "mission": "Start with 10 coins, earn 5 and show the total.",
+        "instructions": "Drag each line to its step, or tap a line and then the step. One is left over.",
+        "hint": "`let` is used only once: when the variable is created.",
+        "explanation": "First it is declared, then updated and finally shown.",
+        "template": "{declare}\n{update}\n{show}",
+        "slots": [
+          {"id": "declare", "label": "Declare", "answerID": "create", "feedback": "Declaring creates the variable with `let` and its first value."},
+          {"id": "update", "label": "Update", "answerID": "add", "feedback": "The variable already exists: update it without writing `let` again."},
+          {"id": "show", "label": "Show", "answerID": "print", "feedback": "At the end the updated value is shown."}
+        ],
+        "blocks": [
+          {"id": "add", "text": "coins = coins + 5;"},
+          {"id": "print", "text": "console.log(coins);"},
+          {"id": "again", "text": "let coins = coins + 5;"},
+          {"id": "create", "text": "let coins = 10;"}
+        ]
+      }
+    ],
+    "summary": [
+      "You declared variables with `let` and changed their value with `=`.",
+      "Types matter: `+` adds numbers and joins texts."
+    ]
+  }
+}

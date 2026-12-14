@@ -25,6 +25,8 @@ final class MainRouter {
     private(set) var returnTab: MainTab = .home
     private var paths: [MainTab: [MainRoute]] = [:]
     private(set) var conversationToResume: UUID?
+    /// Whether the programming school covers the flow. It has its own router.
+    var isShowingSchool = false
 
     /// The visible section as the value that the tab bar selects.
     var selection: String {
@@ -39,6 +41,10 @@ final class MainRouter {
 
     func select(_ tab: MainTab) {
         self.tab = tab
+    }
+
+    func openSchool() {
+        isShowingSchool = true
     }
 
     func leaveChat() {

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "backend-1", "difficulty": "easy",
+    "es": {"title": "Cliente y servidor", "topic": "Arquitectura web", "objectives": ["Distinguir quién pide y quién responde"], "ideas": ["El cliente es quien pide algo, como tu teléfono.", "El servidor es una computadora que responde a los pedidos.", "Se comunican por una red como internet."]},
+    "en": {"title": "Client and server", "topic": "Web architecture", "objectives": ["Tell who asks and who answers"], "ideas": ["The client is who asks for something, like your phone.", "The server is a computer that answers the requests.", "They talk over a network such as the internet."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "client", "es": "Cliente (pide)", "en": "Client (asks)"},
+      {"id": "server", "es": "Servidor (responde)", "en": "Server (answers)"}
+    ], "items": [
+      {"id": "a", "category": "client", "es": "Un niño pide una pizza", "en": "A child orders a pizza"},
+      {"id": "b", "category": "client", "es": "Tu teléfono pide un video", "en": "Your phone asks for a video"},
+      {"id": "c", "category": "client", "es": "El navegador pide una página", "en": "The browser asks for a page"},
+      {"id": "d", "category": "server", "es": "La cocina entrega la pizza", "en": "The kitchen delivers the pizza"},
+      {"id": "e", "category": "server", "es": "Una computadora envía el video", "en": "A computer sends the video"},
+      {"id": "f", "category": "server", "es": "La biblioteca entrega el libro", "en": "The library hands over the book"}
+    ]}
+  },
+  {
+    "id": "backend-2", "difficulty": "medium",
+    "es": {"title": "Pedidos HTTP", "topic": "HTTP", "objectives": ["Elegir el tipo de pedido correcto"], "ideas": ["HTTP es la forma en que cliente y servidor se hablan en la web.", "GET pide ver algo y POST envía algo nuevo.", "DELETE pide borrar algo.", "El código 200 significa que todo salió bien y 404 que no se encontró."]},
+    "en": {"title": "HTTP requests", "topic": "HTTP", "objectives": ["Choose the right kind of request"], "ideas": ["HTTP is how client and server talk on the web.", "GET asks to see something and POST sends something new.", "DELETE asks to erase something.", "Code 200 means all went well and 404 means it was not found."]},
+    "exercise": {"kind": "choice", "sample": 3, "questions": [
+      {"id": "a", "correct": 0, "es": {"prompt": "Quieres ver una foto. ¿Qué pedido haces?", "options": ["GET", "POST", "DELETE"]}, "en": {"prompt": "You want to see a photo. Which request do you make?", "options": ["GET", "POST", "DELETE"]}},
+      {"id": "b", "correct": 1, "es": {"prompt": "Quieres enviar un dibujo nuevo. ¿Qué pedido haces?", "options": ["GET", "POST", "DELETE"]}, "en": {"prompt": "You want to send a new drawing. Which request do you make?", "options": ["GET", "POST", "DELETE"]}},
+      {"id": "c", "correct": 2, "es": {"prompt": "Quieres borrar un mensaje. ¿Qué pedido haces?", "options": ["GET", "POST", "DELETE"]}, "en": {"prompt": "You want to erase a message. Which request do you make?", "options": ["GET", "POST", "DELETE"]}},
+      {"id": "d", "correct": 1, "es": {"prompt": "El servidor responde 404. ¿Qué significa?", "options": ["Todo salió bien", "No lo encontró", "Lo borró"]}, "en": {"prompt": "The server answers 404. What does it mean?", "options": ["All went well", "It was not found", "It was erased"]}}
+    ]}
+  },
+  {
+    "id": "backend-3", "difficulty": "medium",
+    "es": {"title": "APIs: el mesero", "topic": "APIs", "objectives": ["Ordenar cómo viaja un pedido por una API"], "ideas": ["Una API es una lista de cosas que se le pueden pedir a un programa.", "Funciona como un mesero: lleva el pedido y trae la respuesta.", "El cliente no necesita saber cómo se cocina."]},
+    "en": {"title": "APIs: the waiter", "topic": "APIs", "objectives": ["Order how a request travels through an API"], "ideas": ["An API is a list of things you can ask a program for.", "It works like a waiter: it takes the order and brings back the answer.", "The client does not need to know how it is cooked."]},
+    "exercise": {"kind": "order", "sample": 4, "steps": [
+      {"id": "a", "es": "El cliente mira el menú", "en": "The client reads the menu"},
+      {"id": "b", "es": "El cliente hace el pedido", "en": "The client places the order"},
+      {"id": "c", "es": "El mesero lleva el pedido a la cocina", "en": "The waiter takes the order to the kitchen"},
+      {"id": "d", "es": "La cocina prepara la comida", "en": "The kitchen prepares the food"},
+      {"id": "e", "es": "El mesero trae la comida", "en": "The waiter brings the food"}
+    ]}
+  },
+  {
+    "id": "backend-4", "difficulty": "medium",
+    "es": {"title": "Bases de datos", "topic": "Persistencia", "objectives": ["Entender tablas, filas y columnas"], "ideas": ["Una base de datos guarda información de forma ordenada.", "Una tabla tiene filas y columnas.", "Cada fila es una cosa y cada columna es un dato de esa cosa."]},
+    "en": {"title": "Databases", "topic": "Persistence", "objectives": ["Understand tables, rows and columns"], "ideas": ["A database keeps information in order.", "A table has rows and columns.", "Each row is one thing and each column is a fact about that thing."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "row", "es": "Fila (una cosa)", "en": "Row (one thing)"},
+      {"id": "column", "es": "Columna (un dato)", "en": "Column (a fact)"}
+    ], "items": [
+      {"id": "a", "category": "row", "es": "El perro Toby completo", "en": "The whole dog Toby"},
+      {"id": "b", "category": "row", "es": "La gata Mía completa", "en": "The whole cat Mia"},
+      {"id": "c", "category": "row", "es": "El pez Coco completo", "en": "The whole fish Coco"},
+      {"id": "d", "category": "column", "es": "Nombre", "en": "Name"},
+      {"id": "e", "category": "column", "es": "Edad", "en": "Age"},
+      {"id": "f", "category": "column", "es": "Color", "en": "Color"}
+    ]}
+  },
+  {
+    "id": "backend-5", "difficulty": "hard",
+    "es": {"title": "Identidad y seguridad", "topic": "Autenticación", "objectives": ["Distinguir hábitos seguros de inseguros"], "ideas": ["Autenticar es comprobar quién eres.", "Autorizar es decidir qué puedes hacer.", "Una contraseña es un secreto que no se comparte."]},
+    "en": {"title": "Identity and security", "topic": "Authentication", "objectives": ["Tell safe habits from unsafe ones"], "ideas": ["Authenticating is checking who you are.", "Authorizing is deciding what you may do.", "A password is a secret that is not shared."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "safe", "es": "Seguro", "en": "Safe"},
+      {"id": "unsafe", "es": "Peligroso", "en": "Unsafe"}
+    ], "items": [
+      {"id": "a", "category": "safe", "es": "Guardar tu contraseña en secreto", "en": "Keep your password secret"},
+      {"id": "b", "category": "safe", "es": "Usar una contraseña larga", "en": "Use a long password"},
+      {"id": "c", "category": "safe", "es": "Cerrar sesión en una computadora prestada", "en": "Sign out on a borrowed computer"},
+      {"id": "d", "category": "unsafe", "es": "Usar 1234 como contraseña", "en": "Use 1234 as a password"},
+      {"id": "e", "category": "unsafe", "es": "Decir tu contraseña a un desconocido", "en": "Tell a stranger your password"},
+      {"id": "f", "category": "unsafe", "es": "Pegar la contraseña en la pantalla", "en": "Stick the password on the screen"}
+    ]}
+  }
+]

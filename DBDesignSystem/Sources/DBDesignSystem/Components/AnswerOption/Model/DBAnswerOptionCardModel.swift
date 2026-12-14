@@ -24,6 +24,7 @@ public struct DBAnswerOptionCardModel {
     let title: DBTextModel
     let isSelected: Bool
     let identifier: String?
+    let outcome: DBAnswerOutcome?
     let action: () -> Void
 
     /// Creates the content of one answer.
@@ -33,18 +34,21 @@ public struct DBAnswerOptionCardModel {
     ///   - title: The answer.
     ///   - isSelected: Whether the answer is currently chosen.
     ///   - identifier: An accessibility identifier for the card.
+    ///   - outcome: The correction of the chosen answer. `nil` while it has not been checked.
     ///   - action: Runs when the card is pressed.
     public init(
         letter: String,
         title: DBTextModel,
         isSelected: Bool,
         identifier: String? = nil,
+        outcome: DBAnswerOutcome? = nil,
         action: @escaping () -> Void
     ) {
         self.letter = letter
         self.title = title
         self.isSelected = isSelected
         self.identifier = identifier
+        self.outcome = outcome
         self.action = action
     }
 }

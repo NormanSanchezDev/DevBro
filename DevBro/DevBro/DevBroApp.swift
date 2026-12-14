@@ -43,6 +43,9 @@ struct DevBroApp: App {
         var chatFile = support.appending(
             path: GlobalConstants.chatStorePath
         )
+        var schoolFile = support.appending(
+            path: GlobalConstants.schoolProgressFilePath
+        )
         #if DEBUG
         if let id = ProcessInfo.processInfo
             .environment[GlobalConstants.environmentVariableUITestRun]
@@ -59,6 +62,9 @@ struct DevBroApp: App {
                 )
                 chatFile = FileManager.default.temporaryDirectory.appending(
                     path: GlobalConstants.getTemporaryChatPath(id)
+                )
+                schoolFile = FileManager.default.temporaryDirectory.appending(
+                    path: GlobalConstants.getTemporarySchoolPath(id)
                 )
             }
         #endif
@@ -150,6 +156,16 @@ struct DevBroApp: App {
                 memory: chat,
                 assistant: BroIntelligenceAssistantRepository(core: intelligence),
                 embedding: BroEmbeddingRepository()
+            ),
+            school: .init(
+                curriculum: BundledCurriculumRepository(),
+                tutor: BroIntelligenceTutorRepository(core: intelligence),
+                progress: LevelProgressRepositoryImpl(
+                    source: AssessmentFileDataSource(file: schoolFile)
+                ),
+                remote: LevelProgressRemoteRepositoryImpl(
+                    source: SupabaseLevelProgressDataSource(client: client)
+                )
             ),
             providers: configuration.providers,
             confirmationURL: configuration.supabase.confirmationURL,

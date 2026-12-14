@@ -1,6 +1,85 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "answer_correct" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Correct" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Correcto" } }
+      }
+    },
+    "answer_incorrect" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Incorrect" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Incorrecto" } }
+      }
+    },
+    "arrange_block_hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap, then tap a slot to place it" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca y después toca una ranura para colocarlo" } }
+      }
+    },
+    "arrange_empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Empty slot" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ranura vacía" } }
+      }
+    },
+    "learning_path_completed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completado"
+          }
+        }
+      }
+    },
+    "learning_path_current" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponible"
+          }
+        }
+      }
+    },
+    "learning_path_locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueado"
+          }
+        }
+      }
+    },
     "complex_card_close" : {
       "extractionState" : "manual",
       "localizations" : {

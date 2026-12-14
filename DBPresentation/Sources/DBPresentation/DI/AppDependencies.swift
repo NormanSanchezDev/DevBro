@@ -17,6 +17,7 @@ public struct AppDependencies {
     let assessment: AssessmentUseCases
     let practice: PracticeUseCases
     let assistant: AssistantUseCases
+    let school: SchoolUseCases
     let providers: [AuthProvider]
     let callbackURLs: [URL]
 
@@ -28,6 +29,7 @@ public struct AppDependencies {
         assessment: AssessmentUseCases,
         practice: PracticeUseCases,
         assistant: AssistantUseCases,
+        school: SchoolUseCases,
         providers: [AuthProvider],
         confirmationURL: URL,
         oauthURL: URL
@@ -39,6 +41,7 @@ public struct AppDependencies {
         self.assessment = assessment
         self.practice = practice
         self.assistant = assistant
+        self.school = school
         self.providers = providers
         callbackURLs = [confirmationURL, oauthURL]
     }

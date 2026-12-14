@@ -51,10 +51,10 @@ public struct DBAnswerOptionCard: View {
             }
             .padding(DBSpacing.space12)
             .frame(maxWidth: .infinity, minHeight: DBSize.minimumTouchTarget, alignment: .leading)
-            .background(model.isSelected ? theme.colors.selection : theme.colors.elevatedSurface, in: shape)
+            .background(fill, in: shape)
             .overlay {
                 shape.strokeBorder(
-                    model.isSelected ? theme.colors.action : theme.colors.border,
+                    stroke,
                     lineWidth: model.isSelected ? DBSize.selectionBorder : DBSize.hairline
                 )
             }
@@ -62,19 +62,52 @@ public struct DBAnswerOptionCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(model.isSelected ? .isSelected : [])
+        .accessibilityValue(outcomeLabel)
         .accessibilityIdentifier(model.identifier ?? "")
+    }
+
+    private var fill: Color {
+        switch model.outcome {
+        case .correct: theme.colors.successBackground
+        case .incorrect: theme.colors.warningBackground
+        case nil: model.isSelected ? theme.colors.selection : theme.colors.elevatedSurface
+        }
+    }
+
+    private var stroke: Color {
+        switch model.outcome {
+        case .correct: theme.colors.successText
+        case .incorrect: theme.colors.error
+        case nil: model.isSelected ? theme.colors.action : theme.colors.border
+        }
+    }
+
+    private var outcomeLabel: Text {
+        switch model.outcome {
+        case .correct: Text("answer_correct", bundle: .module)
+        case .incorrect: Text("answer_incorrect", bundle: .module)
+        case nil: Text(verbatim: "")
+        }
     }
 
     private var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: DBRadius.radius14, style: .continuous)
     }
 
+    @ViewBuilder
     private var badge: some View {
-        Text(verbatim: model.letter)
-            .dbTypography(theme.typography.label)
-            .foregroundStyle(model.isSelected ? theme.colors.onAction : theme.colors.secondaryText)
-            .frame(width: badgeSize, height: badgeSize)
-            .background(model.isSelected ? theme.colors.action : theme.colors.surface, in: .circle)
+        if let outcome = model.outcome {
+            Image(systemName: outcome == .correct ? "checkmark" : "xmark")
+                .foregroundStyle(stroke)
+                .frame(width: badgeSize, height: badgeSize)
+                .accessibilityHidden(true)
+        } else {
+            Text(verbatim: model.letter)
+                .dbTypography(theme.typography.label)
+                .foregroundStyle(model.isSelected ? theme.colors.onAction : theme.colors.secondaryText)
+                .frame(width: badgeSize, height: badgeSize)
+                .background(model.isSelected ? theme.colors.action : theme.colors.surface, in: .circle)
+        }
     }
 }
 

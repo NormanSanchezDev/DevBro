@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "DBCore", package: "DBCore"),
                 .product(name: "Supabase", package: "supabase-swift"),
             ],
-            resources: [.copy("Resources/AssessmentBank")],
+            resources: [.copy("Resources/AssessmentBank"), .copy("Resources/Curriculum")],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],

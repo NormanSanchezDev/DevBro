@@ -1,0 +1,200 @@
+{
+  "es": {
+    "definition": [
+      "Una función es un bloque de código con nombre que realiza una tarea.",
+      "La defines una vez y la llamas cuantas veces la necesites. Definirla no la ejecuta."
+    ],
+    "analogy": "Es como una licuadora: le pones fruta, siempre hace el mismo proceso y te entrega el jugo.",
+    "concepts": [
+      {"term": "Definición", "text": "`function saludar(nombre) { … }` describe qué hace la función."},
+      {"term": "Parámetros", "text": "Los nombres entre paréntesis que reciben los datos."},
+      {"term": "Llamada", "text": "`saludar(\"Ana\")` ejecuta la función con ese dato."},
+      {"term": "return", "text": "Devuelve un resultado a quien llamó y termina la función."}
+    ],
+    "examples": [
+      {
+        "id": "double", "title": "Ejemplo real: duplicar",
+        "mission": "Crea una función que duplique cualquier número y úsala.",
+        "code": "function duplicar(numero) {\n  return numero * 2;\n}\nlet resultado = duplicar(4);\nconsole.log(resultado);",
+        "explanation": [
+          "Las líneas 1 a 3 solo definen la función.",
+          "`duplicar(4)` la llama: `numero` vale 4 dentro de ella.",
+          "`return` devuelve 8, que se guarda en `resultado`."
+        ],
+        "trace": [
+          {"line": 4, "values": "duplicar(4)", "note": "Aquí empieza la ejecución de la función."},
+          {"line": 1, "values": "numero = 4", "note": "El parámetro recibe el dato."},
+          {"line": 2, "values": "return 8", "note": "Calcula y devuelve."},
+          {"line": 4, "values": "resultado = 8", "note": "La llamada se reemplaza por lo devuelto."},
+          {"line": 5, "values": "Salida: 8", "note": "Se muestra el resultado."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-nested", "kind": "predict", "title": "Compruébalo",
+      "mission": "Una función recibe lo que devuelve otra llamada. ¿Qué muestra este código?",
+      "code": "function duplicar(numero) {\n  return numero * 2;\n}\nconsole.log(duplicar(duplicar(2)));",
+      "instructions": "Toca una respuesta.",
+      "explanation": "Primero la llamada de adentro devuelve 4, y después `duplicar(4)` devuelve 8.",
+      "correct": "eight",
+      "options": [
+        {"id": "four", "text": "4", "feedback": "Ese es el resultado de la llamada de adentro. Falta la de afuera."},
+        {"id": "six", "text": "6", "feedback": "`duplicar` multiplica por 2, no suma 2."},
+        {"id": "eight", "text": "8", "feedback": ""}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "build-sum", "kind": "arrange", "title": "Construye la función",
+        "mission": "Crea una función que sume dos números y llámala con 2 y 3.",
+        "instructions": "Arrastra cada bloque a su ranura, o toca un bloque y después la ranura. Sobran dos.",
+        "hint": "La definición empieza con `function`; la llamada pasa valores concretos.",
+        "explanation": "La definición nombra los parámetros, `return` entrega la suma y la llamada guarda el resultado.",
+        "template": "{header} {\n  {body}\n}\n{call}",
+        "slots": [
+          {"id": "header", "label": "Definición", "answerID": "define", "feedback": "La definición empieza con `function`, el nombre y los parámetros."},
+          {"id": "body", "label": "Cuerpo", "answerID": "return", "feedback": "El cuerpo debe devolver la suma con `return`; mostrarla no la entrega a quien llama."},
+          {"id": "call", "label": "Llamada", "answerID": "call", "feedback": "La llamada usa valores concretos y guarda lo que devuelve."}
+        ],
+        "blocks": [
+          {"id": "call", "text": "let total = sumar(2, 3);"},
+          {"id": "noKeyword", "text": "sumar(a, b)"},
+          {"id": "return", "text": "return a + b;"},
+          {"id": "define", "text": "function sumar(a, b)"},
+          {"id": "log", "text": "console.log(a + b);"}
+        ]
+      },
+      {
+        "id": "complete-return", "kind": "complete", "title": "Completa la función",
+        "mission": "La función debe entregar el área a quien la llama.",
+        "instructions": "Elige la palabra y toca «Comprobar».",
+        "hint": "Necesitas la palabra que devuelve un valor.",
+        "code": "function area(base, altura) {\n  ___ base * altura;\n}",
+        "explanation": "`return` entrega el resultado para guardarlo o usarlo después.",
+        "correct": "return",
+        "options": [
+          {"id": "let", "text": "let", "feedback": "`let` crea una variable y necesita un nombre; no entrega nada."},
+          {"id": "return", "text": "return", "feedback": ""},
+          {"id": "function", "text": "function", "feedback": "`function` sirve para definir otra función."}
+        ]
+      },
+      {
+        "id": "predict-greeting", "kind": "predict", "title": "Predice el resultado",
+        "mission": "El parámetro toma el valor de la llamada.",
+        "instructions": "Elige la salida y toca «Comprobar».",
+        "hint": "Dentro de la función, `nombre` vale lo que se pasó entre paréntesis.",
+        "code": "function saludar(nombre) {\n  return \"Hola, \" + nombre;\n}\nconsole.log(saludar(\"Leo\"));",
+        "explanation": "`nombre` recibe \"Leo\" y `+` une los dos textos.",
+        "correct": "leo",
+        "options": [
+          {"id": "literal", "text": "Hola, nombre", "feedback": "`nombre` sin comillas es el parámetro, así que se usa su valor."},
+          {"id": "leo", "text": "Hola, Leo", "feedback": ""},
+          {"id": "nothing", "text": "No muestra nada", "feedback": "`console.log` muestra lo que la función devuelve."}
+        ]
+      }
+    ],
+    "summary": [
+      "Definiste funciones y las llamaste.",
+      "Los parámetros reciben datos y `return` entrega el resultado."
+    ]
+  },
+  "en": {
+    "definition": [
+      "A function is a named block of code that performs a task.",
+      "You define it once and call it as many times as you need. Defining it does not run it."
+    ],
+    "analogy": "It is like a blender: you put fruit in, it always does the same process and gives you the juice.",
+    "concepts": [
+      {"term": "Definition", "text": "`function greet(name) { … }` describes what the function does."},
+      {"term": "Parameters", "text": "The names between parentheses that receive the data."},
+      {"term": "Call", "text": "`greet(\"Ana\")` runs the function with that data."},
+      {"term": "return", "text": "Gives a result back to the caller and ends the function."}
+    ],
+    "examples": [
+      {
+        "id": "double", "title": "Real example: doubling",
+        "mission": "Create a function that doubles any number and use it.",
+        "code": "function double(number) {\n  return number * 2;\n}\nlet result = double(4);\nconsole.log(result);",
+        "explanation": [
+          "Lines 1 to 3 only define the function.",
+          "`double(4)` calls it: `number` is 4 inside it.",
+          "`return` gives 8 back, which is stored in `result`."
+        ],
+        "trace": [
+          {"line": 4, "values": "double(4)", "note": "The function starts running here."},
+          {"line": 1, "values": "number = 4", "note": "The parameter receives the data."},
+          {"line": 2, "values": "return 8", "note": "Works it out and returns it."},
+          {"line": 4, "values": "result = 8", "note": "The call is replaced by what it returned."},
+          {"line": 5, "values": "Output: 8", "note": "The result is shown."}
+        ]
+      }
+    ],
+    "check": {
+      "id": "check-nested", "kind": "predict", "title": "Check it",
+      "mission": "A function receives what another call returns. What does this code show?",
+      "code": "function double(number) {\n  return number * 2;\n}\nconsole.log(double(double(2)));",
+      "instructions": "Tap an answer.",
+      "explanation": "The inner call returns 4 first, and then `double(4)` returns 8.",
+      "correct": "eight",
+      "options": [
+        {"id": "four", "text": "4", "feedback": "That is the result of the inner call. The outer one is missing."},
+        {"id": "six", "text": "6", "feedback": "`double` multiplies by 2, it does not add 2."},
+        {"id": "eight", "text": "8", "feedback": ""}
+      ]
+    },
+    "challenges": [
+      {
+        "id": "build-sum", "kind": "arrange", "title": "Build the function",
+        "mission": "Create a function that adds two numbers and call it with 2 and 3.",
+        "instructions": "Drag each block to its slot, or tap a block and then the slot. Two are left over.",
+        "hint": "The definition starts with `function`; the call passes real values.",
+        "explanation": "The definition names the parameters, `return` hands the sum back and the call stores it.",
+        "template": "{header} {\n  {body}\n}\n{call}",
+        "slots": [
+          {"id": "header", "label": "Definition", "answerID": "define", "feedback": "A definition starts with `function`, the name and the parameters."},
+          {"id": "body", "label": "Body", "answerID": "return", "feedback": "The body must hand the sum back with `return`; showing it does not give it to the caller."},
+          {"id": "call", "label": "Call", "answerID": "call", "feedback": "The call uses real values and stores what comes back."}
+        ],
+        "blocks": [
+          {"id": "call", "text": "let total = add(2, 3);"},
+          {"id": "noKeyword", "text": "add(a, b)"},
+          {"id": "return", "text": "return a + b;"},
+          {"id": "define", "text": "function add(a, b)"},
+          {"id": "log", "text": "console.log(a + b);"}
+        ]
+      },
+      {
+        "id": "complete-return", "kind": "complete", "title": "Complete the function",
+        "mission": "The function must hand the area to its caller.",
+        "instructions": "Choose the word and tap “Check”.",
+        "hint": "You need the word that gives a value back.",
+        "code": "function area(base, height) {\n  ___ base * height;\n}",
+        "explanation": "`return` hands the result back to store it or use it later.",
+        "correct": "return",
+        "options": [
+          {"id": "let", "text": "let", "feedback": "`let` creates a variable and needs a name; it hands nothing back."},
+          {"id": "return", "text": "return", "feedback": ""},
+          {"id": "function", "text": "function", "feedback": "`function` defines another function."}
+        ]
+      },
+      {
+        "id": "predict-greeting", "kind": "predict", "title": "Predict the result",
+        "mission": "The parameter takes the value of the call.",
+        "instructions": "Choose the output and tap “Check”.",
+        "hint": "Inside the function, `name` is whatever was passed between parentheses.",
+        "code": "function greet(name) {\n  return \"Hi, \" + name;\n}\nconsole.log(greet(\"Leo\"));",
+        "explanation": "`name` receives \"Leo\" and `+` joins both texts.",
+        "correct": "leo",
+        "options": [
+          {"id": "literal", "text": "Hi, name", "feedback": "`name` without quotes is the parameter, so its value is used."},
+          {"id": "leo", "text": "Hi, Leo", "feedback": ""},
+          {"id": "nothing", "text": "It shows nothing", "feedback": "`console.log` shows what the function returns."}
+        ]
+      }
+    ],
+    "summary": [
+      "You defined functions and called them.",
+      "Parameters receive data and `return` hands back the result."
+    ]
+  }
+}

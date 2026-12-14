@@ -1,0 +1,66 @@
+[
+  {
+    "id": "science-1", "difficulty": "easy",
+    "es": {"title": "¿Qué es un dato?", "topic": "Datos", "objectives": ["Reconocer datos a nuestro alrededor"], "ideas": ["Un dato es algo que anotamos sobre el mundo.", "Puede ser un número, una palabra o una fecha.", "Una opinión o un deseo no es una medición."]},
+    "en": {"title": "What is a piece of data?", "topic": "Data", "objectives": ["Recognize data around us"], "ideas": ["Data is something we write down about the world.", "It can be a number, a word or a date.", "An opinion or a wish is not a measurement."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "data", "es": "Se puede medir", "en": "Can be measured"},
+      {"id": "opinion", "es": "Es una opinión", "en": "Is an opinion"}
+    ], "items": [
+      {"id": "a", "category": "data", "es": "Hoy hace 25 grados", "en": "Today it is 25 degrees"},
+      {"id": "b", "category": "data", "es": "Mido 120 centímetros", "en": "I am 120 centimeters tall"},
+      {"id": "c", "category": "data", "es": "Hay 8 sillas", "en": "There are 8 chairs"},
+      {"id": "d", "category": "opinion", "es": "El azul es el mejor color", "en": "Blue is the best color"},
+      {"id": "e", "category": "opinion", "es": "La sopa es aburrida", "en": "Soup is boring"},
+      {"id": "f", "category": "opinion", "es": "Los gatos son más bonitos", "en": "Cats are prettier"}
+    ]}
+  },
+  {
+    "id": "science-2", "difficulty": "easy",
+    "es": {"title": "Juntar y ordenar datos", "topic": "Recolección", "objectives": ["Ordenar los pasos de una pequeña encuesta"], "ideas": ["Primero se piensa la pregunta.", "Después se preguntan y anotan las respuestas.", "Al final se cuentan y se comparan."]},
+    "en": {"title": "Gathering and sorting data", "topic": "Collection", "objectives": ["Order the steps of a small survey"], "ideas": ["First you think of the question.", "Then you ask and write down the answers.", "At the end you count and compare them."]},
+    "exercise": {"kind": "order", "sample": 4, "steps": [
+      {"id": "a", "es": "Pensar la pregunta: ¿qué fruta te gusta?", "en": "Think of the question: which fruit do you like?"},
+      {"id": "b", "es": "Preguntar a los amigos", "en": "Ask your friends"},
+      {"id": "c", "es": "Anotar cada respuesta", "en": "Write down each answer"},
+      {"id": "d", "es": "Contar las respuestas anotadas", "en": "Count the written answers"},
+      {"id": "e", "es": "Decir qué fruta ganó", "en": "Say which fruit won"}
+    ]}
+  },
+  {
+    "id": "science-3", "difficulty": "medium",
+    "es": {"title": "Limpiar los datos", "topic": "Limpieza", "objectives": ["Encontrar datos que están mal"], "ideas": ["A veces los datos tienen errores.", "Limpiar es corregir o quitar lo que no tiene sentido.", "Con datos sucios las respuestas salen mal."]},
+    "en": {"title": "Cleaning data", "topic": "Cleaning", "objectives": ["Find data that is wrong"], "ideas": ["Sometimes data has mistakes.", "Cleaning is fixing or removing what makes no sense.", "With dirty data the answers come out wrong."]},
+    "exercise": {"kind": "classify", "sample": 4, "categories": [
+      {"id": "ok", "es": "Tiene sentido", "en": "Makes sense"},
+      {"id": "wrong", "es": "Hay que revisarlo", "en": "Needs checking"}
+    ], "items": [
+      {"id": "a", "category": "ok", "es": "Edad de un niño: 8", "en": "Age of a child: 8"},
+      {"id": "b", "category": "ok", "es": "Patas de un perro: 4", "en": "Legs of a dog: 4"},
+      {"id": "c", "category": "ok", "es": "Días de la semana: 7", "en": "Days in a week: 7"},
+      {"id": "d", "category": "wrong", "es": "Edad de un niño: 300", "en": "Age of a child: 300"},
+      {"id": "e", "category": "wrong", "es": "Mes del año: 15", "en": "Month of the year: 15"},
+      {"id": "f", "category": "wrong", "es": "Manzanas en la cesta: menos 2", "en": "Apples in the basket: minus 2"}
+    ]}
+  },
+  {
+    "id": "science-4", "difficulty": "medium",
+    "es": {"title": "Promedios y gráficas", "topic": "Análisis", "objectives": ["Leer una gráfica sencilla", "Calcular un promedio pequeño"], "ideas": ["Una gráfica de barras compara cantidades: la barra más alta es la mayor.", "El promedio reparte el total en partes iguales.", "Se calcula sumando todo y dividiendo entre cuántos son."]},
+    "en": {"title": "Averages and charts", "topic": "Analysis", "objectives": ["Read a simple chart", "Work out a small average"], "ideas": ["A bar chart compares amounts: the tallest bar is the largest.", "The average shares the total in equal parts.", "You add everything and divide by how many there are."]},
+    "exercise": {"kind": "choice", "sample": 2, "questions": [
+      {"id": "a", "correct": 1, "es": {"prompt": "Ana tiene 2 canicas y Leo 4. ¿Cuál es el promedio?", "options": ["2", "3", "6"]}, "en": {"prompt": "Ana has 2 marbles and Leo has 4. What is the average?", "options": ["2", "3", "6"]}},
+      {"id": "b", "correct": 0, "es": {"prompt": "Barras: perros 5, gatos 3, peces 1. ¿Cuál es la más alta?", "options": ["Perros", "Gatos", "Peces"]}, "en": {"prompt": "Bars: dogs 5, cats 3, fish 1. Which is the tallest?", "options": ["Dogs", "Cats", "Fish"]}},
+      {"id": "c", "correct": 2, "es": {"prompt": "Tres cajas tienen 1, 2 y 3 lápices. ¿Cuál es el promedio?", "options": ["3", "6", "2"]}, "en": {"prompt": "Three boxes have 1, 2 and 3 pencils. What is the average?", "options": ["3", "6", "2"]}}
+    ]}
+  },
+  {
+    "id": "science-5", "difficulty": "hard",
+    "es": {"title": "Sacar conclusiones", "topic": "Conclusiones", "objectives": ["Concluir solo lo que los datos muestran"], "ideas": ["Una conclusión debe apoyarse en los datos.", "Dos cosas que pasan juntas no siempre son causa una de otra.", "Con muy pocos datos es fácil equivocarse."]},
+    "en": {"title": "Drawing conclusions", "topic": "Conclusions", "objectives": ["Conclude only what the data shows"], "ideas": ["A conclusion must be supported by the data.", "Two things that happen together do not always cause each other.", "With very little data it is easy to be wrong."]},
+    "exercise": {"kind": "choice", "sample": 2, "questions": [
+      {"id": "a", "correct": 0, "es": {"prompt": "10 de 12 niños eligieron helado de fresa. ¿Qué puedes decir?", "options": ["En este grupo ganó la fresa", "A todo el mundo le gusta la fresa", "La fresa es mejor"]}, "en": {"prompt": "10 of 12 children chose strawberry ice cream. What can you say?", "options": ["Strawberry won in this group", "Everyone likes strawberry", "Strawberry is better"]}},
+      {"id": "b", "correct": 2, "es": {"prompt": "En verano se venden más helados y hay más sol. ¿Los helados hacen salir el sol?", "options": ["Sí", "Solo los de fresa", "No, solo pasan al mismo tiempo"]}, "en": {"prompt": "In summer more ice cream is sold and it is sunnier. Does ice cream make the sun come out?", "options": ["Yes", "Only strawberry", "No, they just happen together"]}},
+      {"id": "c", "correct": 1, "es": {"prompt": "Preguntaste a 1 persona. ¿Sabes qué prefiere toda la escuela?", "options": ["Sí", "No, hacen falta más respuestas", "Sí, si es alta"]}, "en": {"prompt": "You asked 1 person. Do you know what the whole school prefers?", "options": ["Yes", "No, more answers are needed", "Yes, if they are tall"]}}
+    ]}
+  }
+]

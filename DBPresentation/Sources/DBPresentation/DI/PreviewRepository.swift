@@ -13,7 +13,50 @@ import SwiftUI
 struct PreviewRepository: AuthenticationRepository, OnboardingRepository,
     QuestionBankRepository, AssessmentRepository, AssessmentRemoteRepository, AssessmentInsightRepository,
     EmailDomainRepository, QuizRepository, ConversationRepository, MemoryRepository,
-    ChatAssistantRepository, TextEmbeddingRepository {
+    ChatAssistantRepository, TextEmbeddingRepository, CurriculumRepository, LessonTutorRepository,
+    LevelProgressRepository, LevelProgressRemoteRepository {
+
+    // MARK: - School
+    static let level = CourseLevel(
+        id: "preview", courseID: .programmingFoundations, order: 1, difficulty: .easy,
+        title: "Algorithms", topic: "Algorithms", objectives: [], keyIdeas: ["Steps in order."],
+        blueprint: .order(steps: [.init(id: "a", text: "First"), .init(id: "b", text: "Second")], sample: 2)
+    )
+    static let lesson = Lesson(
+        level: level,
+        explanation: .init(sentences: ["Steps in order."], source: .teacher),
+        exercise: .order(
+            steps: [.init(id: "b", text: "Second"), .init(id: "a", text: "First")], solution: ["a", "b"]
+        )
+    )
+    static let example = CodeExample(
+        id: "for", title: "for", mission: "Jump twice.", code: "for (let i = 0; i < 2; i++) {\n  jump();\n}",
+        explanation: ["`i` counts."], trace: [.init(line: 1, values: "i = 0", note: "Starts.")]
+    )
+    static let arrangeActivity = LessonActivity(
+        id: "build", kind: .arrange, title: "Build", mission: "Jump.", instructions: "Place the block.",
+        hint: "Call it.", explanation: "It jumps.",
+        interaction: .arrange(
+            template: "{action}",
+            slots: [.init(id: "action", label: "Action", answerID: "jump", feedback: "Call it.")],
+            blocks: [.init(id: "jump", text: "jump();")]
+        )
+    )
+    static let guide = LessonGuide(
+        definition: ["A loop repeats."], analogy: "A song on repeat.",
+        concepts: [.init(term: "Condition", text: "Decides.")], examples: [example],
+        challenges: [arrangeActivity], summary: ["Loops repeat."]
+    )
+    static let guidedLevel = CourseLevel(
+        id: "guided", courseID: .programmingFoundations, order: 1, difficulty: .easy,
+        title: "Loops", topic: "Loops", objectives: [], keyIdeas: [], guide: guide
+    )
+    func course(_ id: CourseID, language: String) async throws -> Course { .init(id: id, levels: [Self.level]) }
+    func explain(_ request: LessonRequest) async throws -> LessonExplanation { Self.lesson.explanation }
+    func records() async throws -> [LevelProgress] { [] }
+    func upsert(_ progress: LevelProgress) async throws {}
+    func submit(_ progress: LevelProgress) async throws {}
+    func all(for userID: UUID) async throws -> [LevelProgress] { [] }
 
     // MARK: - Practice
     func attempts(ownerID: UUID) async throws -> [QuizAttempt] { [] }
@@ -82,6 +125,7 @@ extension AppDependencies {
             assessment: .init(bank: repository, local: repository, remote: repository, insight: repository),
             practice: .init(bank: repository, quizzes: repository, assessments: repository, conversations: repository),
             assistant: .init(conversations: repository, memory: repository, assistant: repository, embedding: repository),
+            school: .init(curriculum: repository, tutor: repository, progress: repository, remote: repository),
             providers: [.google, .apple],
             confirmationURL: URL(filePath: "/preview/confirm"),
             oauthURL: URL(filePath: "/preview/oauth")
