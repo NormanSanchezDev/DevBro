@@ -26,6 +26,7 @@ import Testing
         }
     }
     try render(DBComplexCard(model: .init(title: "Title")))
+    try render(DBComplexCard(model: .init(title: "Title", bundle: .main, onClose: {})) { _ in })
     try render(DBAnimatedGradient())
 }
 

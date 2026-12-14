@@ -5,7 +5,7 @@
 //  Created by Norman Sánchez on 13/12/26.
 //
 
-/// Identifies the button of a ``DBComplexCard`` that was pressed.
+/// Identifies what was pressed on a ``DBComplexCard``.
 ///
 /// ## Example
 ///
@@ -17,6 +17,8 @@
 /// }
 /// ```
 public enum DBComplexCardAction: CaseIterable, Sendable {
+    /// The whole card, which is pressable when it has no buttons.
+    case card
     /// The main button of the card.
     case primary
     /// The supporting button.

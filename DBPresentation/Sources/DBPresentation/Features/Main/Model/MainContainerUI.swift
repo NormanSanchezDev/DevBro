@@ -20,7 +20,7 @@ struct MainContainerUI {
             .init(
                 id: "assistant",
                 "tab_section_assistant",
-                tabs: [.init(id: MainTab.bro.rawValue, "tab_bro", icon: "apple.intelligence")]
+                tabs: [.init(id: MainTab.bro.rawValue, "tab_bro", icon: "apple.intelligence", isProminent: true)]
             )
         ],
         bundle: .module

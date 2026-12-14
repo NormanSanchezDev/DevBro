@@ -7,7 +7,7 @@ import Testing
 func tabBarBuildsWithTabsAndSections(colorScheme: ColorScheme) throws {
     let model = DBTabBarModel(
         tabs: [DBTab(id: "home", "Home", icon: "house")],
-        sections: [DBSectionTab(id: "practice", "Practice", tabs: [DBTab(id: "quiz", "Quiz", icon: "brain")])],
+        sections: [DBSectionTab(id: "practice", "Practice", tabs: [DBTab(id: "quiz", "Quiz", icon: "brain", isProminent: true)])],
         bundle: .main
     )
     let bar = DBTabBar(model: model, selection: .constant("home")) { Text($0.id) }
@@ -19,5 +19,6 @@ func tabBarBuildsWithTabsAndSections(colorScheme: ColorScheme) throws {
 @Test func tabBarModelHasNoSectionsUnlessTheyAreGiven() {
     let model = DBTabBarModel(tabs: [DBTab(id: "home", "Home", icon: "house")], bundle: .main)
     #expect(model.sections.isEmpty)
+    #expect(model.tabs.allSatisfy { !$0.isProminent })
     #expect(model.tabs.map(\.id) == ["home"])
 }

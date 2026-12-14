@@ -1858,6 +1858,7 @@
       }
     },
     "home_open_bro" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1874,6 +1875,7 @@
       }
     },
     "home_open_quizzes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1885,23 +1887,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Practicar con un quiz"
-          }
-        }
-      }
-    },
-    "home.card.concepts.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask Bro"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preguntar a Bro"
           }
         }
       }
@@ -1957,23 +1942,6 @@
         }
       }
     },
-    "home.card.learn.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get started"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar"
-          }
-        }
-      }
-    },
     "home.card.learn.body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2021,23 +1989,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprende a programar"
-          }
-        }
-      }
-    },
-    "home.card.problems.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring a problem"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plantear un problema"
           }
         }
       }
@@ -2093,23 +2044,6 @@
         }
       }
     },
-    "home.card.skills.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take a quiz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hacer un quiz"
-          }
-        }
-      }
-    },
     "home.card.skills.body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2157,23 +2091,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Define tus habilidades"
-          }
-        }
-      }
-    },
-    "home.card.updated.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explore"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explorar"
           }
         }
       }

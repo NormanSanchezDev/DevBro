@@ -46,6 +46,13 @@ import Testing
     #expect(FlowMessage(assistant: CocoaError(.fileNoSuchFile)) == .assistantFailed)
 }
 
+@Test func broIsTheOnlyTabOfItsSectionAndTheOnlyProminentOne() {
+    let bar = MainContainerUI().tabBar
+    #expect(bar.sections.map { $0.sectionTabs.map(\.id) } == [[MainTab.bro.rawValue]])
+    let all = bar.tabs + bar.sections.flatMap(\.sectionTabs)
+    #expect(all.filter(\.isProminent).map(\.id) == [MainTab.bro.rawValue])
+}
+
 // MARK: - Practice
 
 @MainActor
@@ -223,8 +230,8 @@ import Testing
     for card in home.uiState.cards {
         home.open(card)
         #expect(flow.router.tab == (card == .skills ? .quizzes : .bro))
-        #expect(card.model.actions != nil && card.model.onClose == nil)
-        try render(DBComplexCard(model: card.model))
+        #expect(card.model.actions == nil && card.model.onClose == nil)
+        try render(DBComplexCard(model: card.model) { _ in home.open(card) })
     }
 }
 

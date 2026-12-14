@@ -7,11 +7,12 @@
 
 import SwiftUI
 
-/// A card that introduces a topic with a symbol, texts and up to three buttons.
+/// A card that introduces a topic with a symbol, texts and up to three optional buttons.
 ///
-/// The card takes the full available width and adds no outer margin. On a filled
-/// background (``DBBackgroundStyle/plane`` and ``DBBackgroundStyle/gradient``) texts
-/// and buttons switch to their light-on-color treatment.
+/// A card without buttons that receives an action is pressable as a whole. The card
+/// takes the full available width and adds no outer margin. On a filled background
+/// (``DBBackgroundStyle/plane`` and ``DBBackgroundStyle/gradient``) texts and buttons
+/// switch to their light-on-color treatment.
 ///
 /// ## Example
 ///
@@ -20,7 +21,6 @@ import SwiftUI
 ///     title: "main_title",
 ///     body: "main_detail",
 ///     systemImage: "sparkles",
-///     actions: (primary: .init(title: "flow_continue", bundle: .module), secondary: nil, tertiary: nil),
 ///     bundle: .module
 /// )) { _ in
 ///     viewModel.continueFlow()
@@ -31,20 +31,47 @@ public struct DBComplexCard: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private let model: DBComplexCardModel
-    private let onAction: (DBComplexCardAction) -> Void
+    private let onAction: ((DBComplexCardAction) -> Void)?
 
-    /// Creates a card from a model and reports the pressed button.
+    /// Creates a card from a model and reports what was pressed.
     ///
     /// - Parameters:
     ///   - model: The texts, symbol, buttons and background.
-    ///   - onAction: Runs with the button that was pressed.
-    public init(model: DBComplexCardModel, onAction: @escaping (DBComplexCardAction) -> Void = { _ in }) {
+    ///   - onAction: Runs with the pressed button, or with ``DBComplexCardAction/card``
+    ///     when a card without buttons is pressed. `nil` leaves such a card static.
+    public init(model: DBComplexCardModel, onAction: ((DBComplexCardAction) -> Void)? = nil) {
         self.model = model
         self.onAction = onAction
     }
 
     public var body: some View {
-        let shape = RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous)
+        card
+            .overlay(alignment: .topTrailing) {
+                if let onClose = model.onClose {
+                    closeButton(onClose)
+                        .padding(DBSpacing.space20)
+                }
+            }
+    }
+
+    // MARK: - Card
+
+    @ViewBuilder
+    private var card: some View {
+        if model.actions == nil, let onAction {
+            Button {
+                onAction(.card)
+            } label: {
+                surface
+                    .contentShape(shape)
+            }
+            .buttonStyle(.plain)
+        } else {
+            surface
+        }
+    }
+
+    private var surface: some View {
         VStack(alignment: .leading, spacing: DBSpacing.space12) {
             header
             texts
@@ -76,10 +103,8 @@ public struct DBComplexCard: View {
                     badge(systemImage)
                 }
                 Spacer()
-                if let onClose = model.onClose {
-                    closeButton(onClose)
-                }
             }
+            .frame(minHeight: DBSize.minimumTouchTarget)
         }
     }
 
@@ -151,8 +176,14 @@ public struct DBComplexCard: View {
 
     private func button(_ button: DBButtonModel, action: DBComplexCardAction) -> some View {
         DBButton(model: button) {
-            onAction(action)
+            onAction?(action)
         }
+    }
+
+    // MARK: - Shape
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: DBRadius.radius24, style: .continuous)
     }
 
     // MARK: - Colors

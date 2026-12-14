@@ -21,6 +21,8 @@ public struct DBTab: Identifiable {
     public let title: LocalizedStringKey
     /// The SF Symbol of the tab.
     public let icon: String
+    /// Whether the tab bar draws this tab apart from the others. Only one tab can be.
+    public let isProminent: Bool
 
     /// Creates a tab.
     ///
@@ -28,9 +30,11 @@ public struct DBTab: Identifiable {
     ///   - id: The stable value that the tab bar selects.
     ///   - title: The localized title of the tab.
     ///   - icon: The name of an SF Symbol.
-    public init(id: String, _ title: LocalizedStringKey, icon: String) {
+    ///   - isProminent: Whether the tab is drawn apart, using the system prominent role.
+    public init(id: String, _ title: LocalizedStringKey, icon: String, isProminent: Bool = false) {
         self.id = id
         self.title = title
         self.icon = icon
+        self.isProminent = isProminent
     }
 }

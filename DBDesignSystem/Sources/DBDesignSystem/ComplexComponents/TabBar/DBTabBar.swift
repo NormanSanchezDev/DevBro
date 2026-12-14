@@ -76,7 +76,7 @@ public struct DBTabBar<Content: View>: View {
     }
 
     private func destination(for tab: DBTab) -> some TabContent<String> {
-        Tab(value: tab.id) {
+        Tab(value: tab.id, role: tab.isProminent ? .prominent : nil) {
             content(tab)
         } label: {
             Label {
@@ -98,7 +98,7 @@ public struct DBTabBar<Content: View>: View {
             tabs: [
                 .init(id: "home", "Home", icon: "house"),
                 .init(id: "practice", "Practice", icon: "brain"),
-                .init(id: "bro", "Bro", icon: "apple.intelligence")
+                .init(id: "bro", "Bro", icon: "apple.intelligence", isProminent: true)
             ],
             bundle: .module
         ),

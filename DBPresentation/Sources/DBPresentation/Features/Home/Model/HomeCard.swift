@@ -18,7 +18,7 @@ enum HomeCard: CaseIterable, Identifiable {
 
     var id: Self { self }
 
-    /// The section that the card's button opens.
+    /// The section that pressing the card opens.
     var destination: MainTab {
         self == .skills ? .quizzes : .bro
     }
@@ -27,24 +27,20 @@ enum HomeCard: CaseIterable, Identifiable {
         switch self {
         case .learnProgramming:
             card(title: "home.card.learn.title", subtitle: "home.card.learn.subtitle",
-                 body: "home.card.learn.body", action: "home.card.learn.action",
+                 body: "home.card.learn.body",
                  systemImage: "chevron.left.forwardslash.chevron.right", style: .gradient)
         case .advancedConcepts:
             card(title: "home.card.concepts.title", subtitle: "home.card.concepts.subtitle",
-                 body: "home.card.concepts.body", action: "home.card.concepts.action",
-                 systemImage: "brain.head.profile")
+                 body: "home.card.concepts.body", systemImage: "brain.head.profile")
         case .skills:
             card(title: "home.card.skills.title", subtitle: "home.card.skills.subtitle",
-                 body: "home.card.skills.body", action: "home.card.skills.action",
-                 systemImage: "target", style: .plane)
+                 body: "home.card.skills.body", systemImage: "target", style: .plane)
         case .realProblems:
             card(title: "home.card.problems.title", subtitle: "home.card.problems.subtitle",
-                 body: "home.card.problems.body", action: "home.card.problems.action",
-                 systemImage: "puzzlepiece.extension")
+                 body: "home.card.problems.body", systemImage: "puzzlepiece.extension")
         case .stayUpdated:
             card(title: "home.card.updated.title", subtitle: "home.card.updated.subtitle",
-                 body: "home.card.updated.body", action: "home.card.updated.action",
-                 systemImage: "arrow.triangle.2.circlepath")
+                 body: "home.card.updated.body", systemImage: "arrow.triangle.2.circlepath")
         }
     }
 
@@ -52,17 +48,14 @@ enum HomeCard: CaseIterable, Identifiable {
         title: LocalizedStringKey,
         subtitle: LocalizedStringKey,
         body: LocalizedStringKey,
-        action: LocalizedStringKey,
         systemImage: String,
         style: DBBackgroundStyle = .surface
     ) -> DBComplexCardModel {
-        let button = DBButtonModel(title: action, type: style == .surface ? .primary : .secondary, bundle: .module)
-        return DBComplexCardModel(
+        DBComplexCardModel(
             title: title,
             subtitle: subtitle,
             body: body,
             systemImage: systemImage,
-            actions: (primary: button, secondary: nil, tertiary: nil),
             backgroundStyle: style,
             bundle: .module
         )
