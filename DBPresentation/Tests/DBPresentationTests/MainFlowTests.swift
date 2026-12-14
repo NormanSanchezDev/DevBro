@@ -5,6 +5,7 @@
 //  Created by Norman Sánchez on 13/12/26.
 //
 
+import DBDesignSystem
 import DBDomain
 import Foundation
 import SwiftUI
@@ -218,6 +219,13 @@ import Testing
     #expect(flow.router.tab == .quizzes)
     home.openChat()
     #expect(flow.router.tab == .bro)
+    #expect(home.uiState.cards.count == 5)
+    for card in home.uiState.cards {
+        home.open(card)
+        #expect(flow.router.tab == (card == .skills ? .quizzes : .bro))
+        #expect(card.model.actions != nil && card.model.onClose == nil)
+        try render(DBComplexCard(model: card.model))
+    }
 }
 
 @MainActor

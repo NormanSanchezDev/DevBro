@@ -52,6 +52,12 @@ Use ``DBTheme`` to resolve semantic colors and typography for the current appear
 
 ### Presenting and selecting cards
 
+- ``DBComplexCard``
+- ``DBComplexCardModel``
+- ``DBComplexCardAction``
+- ``DBBackgroundStyle``
+- ``DBBackgroundModifier``
+- ``DBAnimatedGradient``
 - ``DBCard``
 - ``DBCardModel``
 - ``DBCardType``

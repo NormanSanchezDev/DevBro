@@ -25,9 +25,11 @@ struct HomeView: View {
             if let recommendation = viewModel.learningLevel {
                 DBText(model: .init(recommendation, isMultiline: true, bundle: .module))
             }
-        } actions: {
-            DBButton(model: viewModel.uiState.chatButton) { viewModel.openChat() }
-            DBButton(model: viewModel.uiState.quizzesButton) { viewModel.openQuizzes() }
+            ForEach(viewModel.uiState.cards) { card in
+                DBComplexCard(model: card.model) { _ in
+                    viewModel.open(card)
+                }
+            }
         }
         .task { await viewModel.load() }
     }

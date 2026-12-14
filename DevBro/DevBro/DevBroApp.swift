@@ -66,9 +66,7 @@ struct DevBroApp: App {
             configuration: configuration.supabase
         )
         
-        let authentication: any AuthenticationRepository = ProcessInfo.processInfo.environment["DEVBRO_VERIFY_MAIN"] != nil
-            ? VerificationAuth()
-            : AuthenticationRepositoryImpl(
+        let authentication = AuthenticationRepositoryImpl(
             source: SupabaseAuthenticationDataSource(
                 client: client,
                 configuration: configuration.supabase
@@ -158,22 +156,4 @@ struct DevBroApp: App {
             oauthURL: configuration.supabase.oauthURL
         )
     }
-}
-
-private actor VerificationAuth: AuthenticationRepository {
-    private var signedIn = true
-    let session = AuthSession(
-        user: .init(id: UUID(uuidString: "11111111-1111-1111-1111-111111111111")!, email: "bro@devbro.app",
-                    displayName: "Bro", avatarURL: nil, isEmailVerified: true),
-        expiresAt: .distantFuture
-    )
-    func signIn(email: String, password: String) throws -> AuthSession { session }
-    func signUp(email: String, password: String) throws -> SignUpResult { .confirmationRequired(userID: session.user.id) }
-    func beginOAuth(_ provider: AuthProvider) -> URL { URL(string: "https://example.com")! }
-    func completeCallback(_ url: URL) throws -> AuthSession { session }
-    func signInWithApple(idToken: String, nonce: String) -> AuthSession { session }
-    func signOut() { signedIn = false }
-    func getCurrentSession() -> AuthSession? { signedIn ? session : nil }
-    nonisolated func observeAuthState() -> AsyncStream<AuthState> { AsyncStream { $0.finish() } }
-    func resendConfirmation(email: String) throws {}
 }

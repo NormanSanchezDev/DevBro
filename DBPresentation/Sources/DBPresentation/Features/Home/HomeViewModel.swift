@@ -38,6 +38,11 @@ final class HomeViewModel {
         level = try? await assessments.latest(for: user.id)?.result.estimatedLevel
     }
 
+    /// Selects the section that serves the card's topic.
+    func open(_ card: HomeCard) {
+        router.select(card.destination)
+    }
+
     func openChat() {
         router.select(.bro)
     }
