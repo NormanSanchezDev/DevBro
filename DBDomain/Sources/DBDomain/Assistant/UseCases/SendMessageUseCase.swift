@@ -24,6 +24,7 @@ public struct SendMessageUseCase: Sendable {
     private let assistant: any ChatAssistantRepository
     private let embedding: any TextEmbeddingRepository
     private let ranker: MemoryRanker
+    private let recall = ConversationRecall()
 
     public init(
         conversations: any ConversationRepository,
@@ -52,14 +53,19 @@ public struct SendMessageUseCase: Sendable {
             updatedAt: date
         )
         let history = try await conversations.messages(conversationID: current.id)
-            .dropFirst(current.summarizedCount)
-        let others = (try? await memory.memories(ownerID: ownerID))?
-            .filter { $0.conversationID != current.id } ?? []
-        let vector = others.isEmpty ? nil : await embedding.vector(for: text)
+        let remembered = (try? await memory.memories(ownerID: ownerID)) ?? []
+        let vector = remembered.isEmpty ? nil : await embedding.vector(for: text)
         let reply = try await assistant.reply(to: text, context: .init(
-            messages: Array(history),
+            messages: Array(history.dropFirst(current.summarizedCount)),
             summary: current.summary,
-            memories: ranker.rank(others, query: text, vector: vector).map(\.text)
+            excerpts: recall.excerpts(
+                for: text, vector: vector,
+                memories: remembered.filter { $0.conversationID == current.id },
+                older: Array(history.prefix(current.summarizedCount))
+            ),
+            memories: ranker.rank(
+                remembered.filter { $0.conversationID != current.id }, query: text, vector: vector
+            ).map(\.text)
         ))
         let question = ChatMessage(conversationID: current.id, role: .user, text: text, createdAt: date)
         let answer = ChatMessage(conversationID: current.id, role: .assistant, text: reply, createdAt: date.addingTimeInterval(0.001))

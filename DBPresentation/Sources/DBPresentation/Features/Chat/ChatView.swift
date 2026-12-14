@@ -69,6 +69,14 @@ struct ChatView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button {
+                viewModel.leave()
+            } label: {
+                Label { Text("chat_back", bundle: .module) } icon: { Image(systemName: "chevron.backward") }
+            }
+            .accessibilityIdentifier("chat_back")
+        }
         ToolbarItemGroup(placement: .topBarTrailing) {
             Button {
                 viewModel.openHistory()

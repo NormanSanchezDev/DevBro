@@ -58,6 +58,7 @@ struct MainContainerView: View {
         case .bro:
             ChatView(viewModel: .init(user: viewModel.user, session: viewModel.session,
                                       router: viewModel.router, assistant: dependencies.assistant))
+                .toolbarVisibility(.hidden, for: .tabBar)
         }
     }
 
@@ -71,6 +72,7 @@ struct MainContainerView: View {
         case .chatHistory:
             ChatHistoryView(viewModel: .init(user: viewModel.user, session: viewModel.session,
                                              router: viewModel.router, assistant: dependencies.assistant))
+                .toolbarVisibility(.hidden, for: .tabBar)
         }
     }
 }

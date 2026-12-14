@@ -512,3 +512,23 @@ private func aConversationAlwaysGetsAReply(analysis: RequestAnalysis) async thro
     #expect(FoundationModelsExecution.languageName(of: "Dame un ejemplo corto de eso, por favor") == "Spanish")
     #expect(FoundationModelsExecution.languageName(of: "Show me a short example of that, please") == "English")
 }
+
+@Test func budgetReservesTheResponseAndShortensLongTextsInsteadOfDroppingThem() async {
+    let budget = ContextBudget(contextSize: 800) { $0.count }
+    #expect(budget.responseTokens == 200)
+    let context = ConversationContext(
+        turns: [.init(speaker: .assistant, text: String(repeating: "a", count: 900))],
+        summary: String(repeating: "s", count: 400),
+        excerpts: [String(repeating: "e", count: 500), String(repeating: "f", count: 40)],
+        memories: [String(repeating: "m", count: 300), "short"]
+    )
+    let fitted = await budget.fit(context, prompt: "")
+    #expect(fitted.memories == ["short"])
+    #expect(fitted.excerpts == [String(repeating: "f", count: 40)])
+    let summary = fitted.summary ?? ""
+    let turn = fitted.turns.first?.text ?? ""
+    #expect(summary.hasSuffix("…") && summary.count < 400)
+    #expect(turn.hasSuffix("…") && turn.count < 900)
+    let used = 5 + 40 + summary.count + turn.count
+    #expect(used <= 800 - 200 - 100)
+}

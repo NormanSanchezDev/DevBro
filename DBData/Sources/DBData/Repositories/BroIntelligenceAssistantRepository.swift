@@ -22,6 +22,7 @@ public struct BroIntelligenceAssistantRepository: ChatAssistantRepository {
                     .init(speaker: $0.role == .user ? .user : .assistant, text: $0.text)
                 },
                 summary: context.summary,
+                excerpts: context.excerpts,
                 memories: context.memories
             ))
         } catch {

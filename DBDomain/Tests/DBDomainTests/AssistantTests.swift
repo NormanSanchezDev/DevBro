@@ -165,3 +165,52 @@ private actor ModelDouble: ChatAssistantRepository {
 private struct VectorDouble: TextEmbeddingRepository {
     func vector(for text: String) -> [Float]? { [1, 0] }
 }
+
+// MARK: - Long sessions
+
+@Test func rankerIgnoresSimilaritiesThatDoNotStandOut() {
+    let owner = UUID()
+    let close = memory(owner, "close", concepts: [], vector: [1, 0])
+    let others = (0..<5).map { memory(owner, "far \($0)", concepts: [], vector: [0.83, 0.55]) }
+    let ranked = MemoryRanker().rank(others + [close], query: "nada", vector: [1, 0])
+    #expect(ranked.map(\.id) == [close.id])
+}
+
+@Test func rankerNamesConceptsByWholeWords() {
+    let owner = UUID()
+    let design = memory(owner, "Draws interfaces", concepts: ["ui"], vector: nil)
+    let actors = memory(owner, "Studies actors", concepts: ["actors"], vector: nil)
+    #expect(MemoryRanker().rank([design], query: "quiero aprender", vector: nil).isEmpty)
+    #expect(MemoryRanker().rank([design, actors], query: "what is an actor", vector: nil).map(\.id) == [actors.id])
+}
+
+@Test func aResumedSessionRecallsTheSummarizedExchangeItAsksAbout() async throws {
+    let store = ChatStub()
+    let model = ModelDouble()
+    let owner = UUID()
+    let send = SendMessageUseCase(conversations: store, memory: store, assistant: model, embedding: VectorDouble())
+    let first = try await send.execute("¿Qué es un actor?", in: nil, ownerID: owner,
+                                       date: Date(timeIntervalSince1970: 100))
+    await store.add(MemoryItem(ownerID: owner, conversationID: first.conversation.id, text: "asked about actors",
+                               concepts: ["actor"], vector: nil, createdAt: first.answer.createdAt))
+    var compacted = first.conversation
+    compacted.summary = "summary"
+    compacted.summarizedCount = 2
+    _ = try await send.execute("otro ejemplo de actor", in: compacted, ownerID: owner,
+                               date: Date(timeIntervalSince1970: 200))
+    let context = try #require(await model.contexts.last)
+    #expect(context.messages.isEmpty && context.memories.isEmpty)
+    #expect(context.excerpts == ["Person: ¿Qué es un actor?\nDevBro: reply"])
+}
+
+@Test func compactionWorksThroughABacklogInBoundedBatches() async throws {
+    let store = ChatStub()
+    let conversation = Conversation(ownerID: UUID(), title: "t", createdAt: .now, updatedAt: .now)
+    let messages = (0..<30).map {
+        ChatMessage(conversationID: conversation.id, role: .user, text: "\($0)", createdAt: .now)
+    }
+    try await store.save(conversation, appending: messages)
+    let compact = CompactConversationUseCase(conversations: store, assistant: ModelDouble())
+    let compacted = try await compact.execute(conversation)
+    #expect(compacted.summary == "summary of 8" && compacted.summarizedCount == 8)
+}

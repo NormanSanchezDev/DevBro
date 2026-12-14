@@ -151,7 +151,7 @@ import Testing
     await chat.appear()
     #expect(chat.asksToResume)
     chat.openHistory()
-    #expect(!chat.asksToResume && chat.messages.isEmpty)
+    #expect(!chat.asksToResume && chat.messages.count == 2)
     #expect(flow.router[path: .bro] == [.chatHistory])
 
     let history = flow.historyViewModel()
@@ -211,6 +211,62 @@ import Testing
     flow.session.dismissNotice()
     await history.delete(.init(ownerID: flow.user.id, title: "t", createdAt: .now, updatedAt: .now))
     #expect(flow.session.notice == .storageFailed)
+}
+
+@MainActor
+@Test func backLeavesTheChatForTheSectionItCameFrom() {
+    let flow = MainFlowFixture()
+    flow.router.select(.quizzes)
+    flow.router.select(.bro)
+    let chat = flow.chatViewModel()
+    chat.leave()
+    #expect(flow.router.tab == .quizzes)
+}
+
+@MainActor
+@Test func eachSessionKeepsItsOwnUnsentText() async throws {
+    let flow = MainFlowFixture()
+    flow.router.select(.bro)
+    let chat = flow.chatViewModel()
+    await chat.appear()
+    chat.draft = "first"
+    await chat.send()
+    await chat.indexing?.value
+    let saved = try #require(chat.conversation)
+    chat.draft = "typed in the first"
+    chat.startNew()
+    #expect(chat.draft.isEmpty)
+    chat.draft = "typed in the new one"
+    flow.router.resume(saved.id)
+    #expect(await chat.resumeChosen())
+    #expect(chat.draft == "typed in the first" && chat.messages.count == 2)
+    chat.startNew()
+    #expect(chat.draft == "typed in the new one")
+}
+
+@MainActor
+@Test func anAnswerThatArrivesAfterSwitchingStaysInItsSession() async throws {
+    let flow = MainFlowFixture()
+    flow.router.select(.bro)
+    let chat = flow.chatViewModel()
+    await chat.appear()
+    chat.draft = "first"
+    await chat.send()
+    await chat.indexing?.value
+    let saved = try #require(chat.conversation)
+    await flow.store.holdReplies()
+    chat.draft = "second"
+    let sending = Task { await chat.send() }
+    await flow.store.waitForHeldReply()
+    chat.startNew()
+    #expect(chat.messages.isEmpty && !chat.sending)
+    flow.router.resume(saved.id)
+    #expect(await chat.resumeChosen())
+    #expect(chat.pendingQuestion == "second")
+    await flow.store.releaseReplies()
+    await sending.value
+    #expect(chat.messages.map(\.text) == ["first", "Re: first", "second", "Re: second"])
+    #expect(!chat.sending)
 }
 
 // MARK: - Home and settings
@@ -301,9 +357,22 @@ private actor MainFlowStore: QuizRepository, ConversationRepository, MemoryRepos
     private var saved: [Conversation] = []
     private var sent: [UUID: [ChatMessage]] = [:]
     private var remembered: [MemoryItem] = []
+    private var holding = false
+    private var held: CheckedContinuation<Void, Never>?
 
     func failStorage() { failingStorage = true }
     func failModel(_ error: AssistantError) { modelFailure = error }
+    func holdReplies() { holding = true }
+
+    func waitForHeldReply() async {
+        while held == nil { await Task.yield() }
+    }
+
+    func releaseReplies() {
+        holding = false
+        held?.resume()
+        held = nil
+    }
 
     private func check() throws {
         if failingStorage { throw CocoaError(.fileWriteNoPermission) }
@@ -346,7 +415,10 @@ private actor MainFlowStore: QuizRepository, ConversationRepository, MemoryRepos
         remembered = []
     }
 
-    func reply(to message: String, context: AssistantContext) throws -> String {
+    func reply(to message: String, context: AssistantContext) async throws -> String {
+        if holding {
+            await withCheckedContinuation { held = $0 }
+        }
         if let modelFailure { throw modelFailure }
         return "Re: \(message)"
     }

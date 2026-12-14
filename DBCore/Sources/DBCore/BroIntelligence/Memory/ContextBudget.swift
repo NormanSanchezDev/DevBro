@@ -5,43 +5,66 @@
 //  Created by Norman Sánchez on 13/12/26.
 //
 
-/// Trims a conversation context to what the model's window can hold, keeping room for the
-/// instructions and the response. Memories and summary get a bounded share; the recent
-/// turns take the rest, the newest first.
+/// Splits the model's window between the response, the instructions and the conversation.
+///
+/// A quarter is reserved for the response and an eighth for instructions and tools. Of the
+/// rest, memories, excerpts and summary get bounded shares and the recent turns take what
+/// is left, the newest first. A text that is too long is shortened, not dropped.
 struct ContextBudget: Sendable {
+    /// Below this a shortened text says too little to be worth its tokens.
+    private static let smallestClip = 32
+
     let contextSize: Int
     let count: @Sendable (String) async -> Int
 
-    func fit(_ context: ConversationContext, prompt: String) async -> ConversationContext {
-        let reserved = contextSize / 4 + contextSize / 8
-        var available = max(0, contextSize - reserved - (await count(prompt)))
+    /// The most tokens a response may use, so it never pushes the request out of the window.
+    var responseTokens: Int { contextSize / 4 }
 
-        var memories: [String] = []
-        var share = available / 5
-        for memory in context.memories {
-            let cost = await count(memory)
-            guard cost <= share else { break }
-            share -= cost
-            available -= cost
-            memories.append(memory)
-        }
+    func fit(_ context: ConversationContext, prompt: String) async -> ConversationContext {
+        var available = max(0, contextSize - responseTokens - contextSize / 8 - (await count(prompt)))
+
+        let memories = await whole(context.memories, share: available / 5)
+        available -= memories.cost
+        let excerpts = await whole(context.excerpts, share: available / 4)
+        available -= excerpts.cost
 
         var summary: String?
-        if let candidate = context.summary {
-            let cost = await count(candidate)
-            if cost <= available / 3 {
-                summary = candidate
-                available -= cost
-            }
+        if let candidate = context.summary, let fitted = await clip(candidate, to: available / 3) {
+            summary = fitted.text
+            available -= fitted.cost
         }
 
+        let turnLimit = available * 2 / 3
         var turns: [ConversationContext.Turn] = []
         for turn in context.turns.reversed() {
-            let cost = await count(turn.text)
-            guard cost <= available else { break }
-            available -= cost
-            turns.append(turn)
+            guard let fitted = await clip(turn.text, to: min(turnLimit, available)) else { break }
+            available -= fitted.cost
+            turns.append(.init(speaker: turn.speaker, text: fitted.text))
         }
-        return ConversationContext(turns: turns.reversed(), summary: summary, memories: memories)
+        return ConversationContext(
+            turns: turns.reversed(), summary: summary, excerpts: excerpts.texts, memories: memories.texts
+        )
+    }
+
+    /// The texts that fit complete in a share, in their order of relevance.
+    private func whole(_ texts: [String], share: Int) async -> (texts: [String], cost: Int) {
+        var kept: [String] = []
+        var spent = 0
+        for text in texts {
+            let cost = await count(text)
+            guard spent + cost <= share else { continue }
+            spent += cost
+            kept.append(text)
+        }
+        return (kept, spent)
+    }
+
+    private func clip(_ text: String, to limit: Int) async -> (text: String, cost: Int)? {
+        let cost = await count(text)
+        if cost <= limit { return (text, cost) }
+        guard limit >= Self.smallestClip else { return nil }
+        let shortened = String(text.prefix(text.count * limit / cost * 9 / 10)) + "…"
+        let shortenedCost = await count(shortened)
+        return shortenedCost <= limit ? (shortened, shortenedCost) : nil
     }
 }

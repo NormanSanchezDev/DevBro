@@ -6,7 +6,8 @@
 //
 
 /// What came before a message: the recent turns of the conversation, the summary of the
-/// older ones and facts remembered from other conversations.
+/// older ones, the excerpts of them that relate to the message and facts remembered from
+/// other conversations.
 ///
 /// ## Example
 ///
@@ -63,6 +64,8 @@ public struct ConversationContext: Sendable, Equatable {
     public let turns: [Turn]
     /// The condensed older part of the conversation.
     public let summary: String?
+    /// Older exchanges of this conversation that relate to the message, the oldest first.
+    public let excerpts: [String]
     /// Facts about the person, the most relevant first.
     public let memories: [String]
 
@@ -71,10 +74,14 @@ public struct ConversationContext: Sendable, Equatable {
     /// - Parameters:
     ///   - turns: The recent turns, the oldest first.
     ///   - summary: The condensed older part, if any.
+    ///   - excerpts: Older exchanges related to the message.
     ///   - memories: Facts from other conversations, the most relevant first.
-    public init(turns: [Turn] = [], summary: String? = nil, memories: [String] = []) {
+    public init(
+        turns: [Turn] = [], summary: String? = nil, excerpts: [String] = [], memories: [String] = []
+    ) {
         self.turns = turns
         self.summary = summary
+        self.excerpts = excerpts
         self.memories = memories
     }
 }

@@ -14,11 +14,15 @@ import Observation
 final class MainRouter {
     var tab: MainTab = .home {
         didSet {
-            if tab == .bro, oldValue != .bro { chatVisits += 1 }
+            guard tab == .bro, oldValue != .bro else { return }
+            returnTab = oldValue
+            chatVisits += 1
         }
     }
     /// How many times the chat section was entered. Each visit offers to resume a session.
     private(set) var chatVisits = 0
+    /// The section to go back to from the chat, which covers the tab bar.
+    private(set) var returnTab: MainTab = .home
     private var paths: [MainTab: [MainRoute]] = [:]
     private(set) var conversationToResume: UUID?
 
@@ -35,6 +39,10 @@ final class MainRouter {
 
     func select(_ tab: MainTab) {
         self.tab = tab
+    }
+
+    func leaveChat() {
+        tab = returnTab
     }
 
     /// Adds a destination to the visible section.
